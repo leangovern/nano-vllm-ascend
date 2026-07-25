@@ -235,8 +235,12 @@ class ModelRunner:
             torch_dtype = dtype_map.get(torch_dtype, torch.float16)
 
         block_bytes = (2 * num_layers * self.block_size * num_kv_heads * head_dim * torch_dtype.itemsize)
-        available_mem = total * config.gpu_memory_utilization - used - peak + current
-        config.num_kvcache_blocks = int(available_mem) // block_bytes
+        if config.num_kvcache_blocks > 0:
+            # 显式指定块数（调试/卸载测试制造淘汰压力用），跳过按显存反推
+            logger.info(f"num_kvcache_blocks explicitly set: {config.num_kvcache_blocks}")
+        else:
+            available_mem = total * config.gpu_memory_utilization - used - peak + current
+            config.num_kvcache_blocks = int(available_mem) // block_bytes
         assert config.num_kvcache_blocks > 0, "Failed to allocate any KV cache blocks due to insufficient memory."
         logger.info(f"Total NPU Mem: {total / 1024 ** 2:.2f} MB")
         logger.info(f"Used NPU Mem (Weights): {used / 1024 ** 2:.2f} MB")

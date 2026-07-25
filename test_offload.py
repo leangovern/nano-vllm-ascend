@@ -103,11 +103,11 @@ def test_t1t2():
     from nanovllm import LLM
 
     PREFIX_LEN = 600                       # > 2 个 block（block_size=256）
-    N_FILL = 24                            # 无关长请求数，制造淘汰压力
+    N_FILL = 48                            # 无关长请求数，制造淘汰压力（总需求 ≫ 64 块）
 
     common = dict(
         enforce_eager=True,
-        gpu_memory_utilization=0.4,        # 压小 HBM 块数，确保淘汰发生
+        num_kvcache_blocks=65,             # 显式小池（64 可用块 + 1 dummy），精确制造淘汰压力
         max_model_len=2048,
         skip_warmup=True,
     )
@@ -117,7 +117,7 @@ def test_t1t2():
               "从图灵测试到达特茅斯会议，从专家系统到深度学习，") * 40
     qA = prefix + " 请用一句话总结上文。"
     qB = prefix + " 请列举上文提到的三个关键节点。"
-    fillers = [f"请详细论述主题{i}的历史与现状，" + "展开" * 300 for i in range(N_FILL)]
+    fillers = [f"请详细论述主题{i}的历史与现状，" + "展开" * 500 for i in range(N_FILL)]
 
     # ---- 对照组：offload 关闭 ----
     llm0 = LLM(MODEL_PATH, kv_offload_enable=False, **common)
