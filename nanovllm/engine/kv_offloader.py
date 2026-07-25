@@ -199,23 +199,41 @@ class KvOffloader:
                     f"block={self._block_bytes / 2**20:.1f} MiB "
                     f"({self._n_segs} segs x {seg_bytes // 1024} KiB)")
 
+    # batch IOVec 单条上限（字节）：NDS batch 内核安全粒度 8KB（demo X1 验证值；
+    # 真机实测单条 ≥64KB 时 batch_read 挂死/vector core exception）
+    _CHUNK = 8192
+
     def _make_iovs(self, slot: int, block_id: int):
-        """块 ↔ slot 的 2*L 条 IOVec（段序一致：kv_idx 主序、层次序）。"""
-        n, seg, N = self._n_segs, self._seg_bytes, self._n_blocks
+        """块 ↔ slot 的 IOVec 列表。
+
+        每个 512KB 逻辑段再按 _CHUNK 细分，规避 NDS batch 内核的大条目缺陷。
+        段序保持一致：kv_idx 主序、层次序、段内 chunk 升序。
+        """
+        seg, N = self._seg_bytes, self._n_blocks
+        chunk = self._CHUNK
+        n_chunk = seg // chunk
+        n = self._n_segs * n_chunk
         base_off = self._ssd_base + slot * self._block_bytes
         iovs = (_UmmNdsIOVec * n)()
-        for j in range(n):
-            iovs[j].vaddr = self._kv_base + (j * N + block_id) * seg
-            iovs[j].length = seg
-            iovs[j].offset = base_off + j * seg
+        idx = 0
+        for j in range(self._n_segs):
+            v_seg = self._kv_base + (j * N + block_id) * seg
+            o_seg = base_off + j * seg
+            for k in range(n_chunk):
+                iovs[idx].vaddr = v_seg + k * chunk
+                iovs[idx].length = chunk
+                iovs[idx].offset = o_seg + k * chunk
+                idx += 1
         return iovs
 
     def _umm_write(self, slot: int, block_id: int):
+        torch.npu.synchronize()   # 护栏：DMA 前排空 torch kernel
         iovs = self._make_iovs(slot, block_id)
         rc = self._umm.ssd_pool_batch_write(self._umm_pool, iovs, len(iovs))
         assert rc == 0, f"ssd_pool_batch_write rc={rc} (slot={slot} block={block_id})"
 
     def _umm_read(self, slot: int, block_id: int):
+        torch.npu.synchronize()   # 护栏：DMA 前排空 torch kernel
         iovs = self._make_iovs(slot, block_id)
         rc = self._umm.ssd_pool_batch_read(self._umm_pool, iovs, len(iovs))
         assert rc == 0, f"ssd_pool_batch_read rc={rc} (slot={slot} block={block_id})"
