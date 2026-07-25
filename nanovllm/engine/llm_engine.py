@@ -47,6 +47,16 @@ class LLMEngine:
         self.tokenizer = AutoTokenizer.from_pretrained(config.model, use_fast=True)
         config.eos = self.tokenizer.eos_token_id
         self.scheduler = Scheduler(config)
+        # UMM KV offload 注入：必须在 Scheduler 创建之后（挂到 block_manager
+        # 实例上）、warmup 之前（warmup 也会触发 spill/restore 路径）
+        self.offloader = None
+        if config.kv_offload_enable:
+            from nanovllm.engine.kv_offloader import KvOffloader
+            self.offloader = KvOffloader(config)
+            self.offloader.bind_kv_cache(self.model_runner.kv_cache)
+            self.scheduler.block_manager.offloader = self.offloader
+            logger.info(f"KvOffloader enabled: backend={config.kv_offload_backend}, "
+                        f"capacity={config.kv_offload_capacity_blocks} blocks")
         if getattr(kwargs, "skip_warmup", False):
             logger.info("Skipping warmup as requested")
         else:

@@ -3,6 +3,9 @@ import xxhash
 import numpy as np
 
 from nanovllm.engine.sequence import Sequence
+from nanovllm.utils.logger import init_logger
+
+logger = init_logger(__name__)
 
 
 class Block:
@@ -34,6 +37,8 @@ class BlockManager:
         # Tokens in this set should never trigger cache hits because their
         # embeddings depend on per-request image features.
         self.non_cache_token_ids: set[int] = set(non_cache_token_ids or [])
+        # UMM KV offload：由外部注入（llm_engine），None 表示关闭
+        self.offloader = None
 
     @classmethod
     def compute_hash(cls, token_ids: list[int], prefix: int = -1):
@@ -46,6 +51,12 @@ class BlockManager:
     def _allocate_block(self, block_id: int) -> Block:
         block = self.blocks[block_id]
         assert block.ref_count == 0
+        # ★ UMM offload 钩子A（spill）：块内容即将被覆写，若有有效 hash
+        # （整块且登记过），先下沉到 offload tier。
+        # 时序：本函数在 schedule 阶段执行，KV 覆写在随后的 run 阶段，先 spill
+        # 后覆写顺序天然正确；且全部发生在两次 graph replay 之间（图外）。
+        if block.hash != -1 and self.offloader is not None:
+            self.offloader.spill(block_id, block.hash, block.token_ids)
         block.reset()
         self.free_block_ids.remove(block_id)
         self.used_block_ids.add(block_id)
@@ -70,7 +81,21 @@ class BlockManager:
                 cache_miss = True
             h = self.compute_hash(token_ids, h) if len(token_ids) == self.block_size else -1
             block_id = self.hash_to_block_id.get(h, -1)
-            if block_id == -1 or self.blocks[block_id].token_ids != token_ids:
+            hbm_hit = block_id != -1 and self.blocks[block_id].token_ids == token_ids
+            # ★ UMM offload 钩子B（restore）：HBM miss 但 offload tier hit →
+            # 分配新块并从 offload tier 同步读回（读回发生在调度阶段，图外）。
+            if not hbm_hit and h != -1 and self.offloader is not None \
+                    and self.offloader.contains(h, token_ids):
+                ssd_bid = self.free_block_ids[0]
+                self._allocate_block(ssd_bid)
+                self.offloader.restore(h, ssd_bid)
+                # _allocate_block 已将 ref_count 置 1 并移入 used；下方命中分支
+                # 会再 ref_count += 1，先对冲归零使最终 ref_count == 1
+                self.blocks[ssd_bid].ref_count = 0
+                block_id = ssd_bid
+                hbm_hit = True
+                logger.debug(f"offload restore hit: hash={h:#x} -> block {ssd_bid}")
+            if not hbm_hit:
                 cache_miss = True
             if cache_miss:
                 block_id = self.free_block_ids[0]

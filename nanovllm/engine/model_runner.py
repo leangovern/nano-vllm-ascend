@@ -243,14 +243,16 @@ class ModelRunner:
         logger.info(f"Single Block Size: {block_bytes / 1024 ** 2:.2f} MB")
         logger.info(f"Allocating {config.num_kvcache_blocks} blocks.")
         cache_shape = (2, num_layers, config.num_kvcache_blocks, self.block_size, num_kv_heads * head_dim)
-        kv_cache = torch.empty(cache_shape, dtype=torch_dtype, device=self.device)
-        kv_cache.zero_()
+        # 存为成员：KvOffloader 需要持有引用做 spill/restore；
+        # 且保证图模式要求的地址恒定（一次性分配、进程级常驻）
+        self.kv_cache = torch.empty(cache_shape, dtype=torch_dtype, device=self.device)
+        self.kv_cache.zero_()
         logger.info(f"KV Cache allocated successfully shape: {cache_shape}")
         layer_id = 0
         for module in self.model.modules():
             if hasattr(module, "k_cache") and hasattr(module, "v_cache"):
-                module.k_cache = kv_cache[0, layer_id]
-                module.v_cache = kv_cache[1, layer_id]
+                module.k_cache = self.kv_cache[0, layer_id]
+                module.v_cache = self.kv_cache[1, layer_id]
                 if hasattr(module, "layer_id"):
                     module.layer_id = layer_id
                 layer_id += 1

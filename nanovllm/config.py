@@ -31,6 +31,12 @@ class Config:
     device = "npu"
     trust_remote_code: bool = False
     skip_warmup: bool = False
+    # UMM KV offload（Phase A: backend="host" 用 host 内存模拟；
+    #                  Phase B: backend="nds" 走 UMM/NPU2SSD 真 SSD）
+    kv_offload_enable: bool = False
+    kv_offload_backend: str = "host"                  # "host" | "nds"
+    kv_offload_capacity_blocks: int = 128             # offload tier 容量（块数）
+    kv_offload_ssd_spec: str = "nds:0+0x40000000"     # Phase B 用
 
     def __post_init__(self):
         assert os.path.isdir(self.model)
