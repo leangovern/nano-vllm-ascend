@@ -15,6 +15,8 @@
 图模式约束：kv_cache 与本层管理的缓冲均为一次性分配、进程级常驻，
 spill/restore 只发生在两次 graph replay 之间（调度阶段），不进图。
 """
+import ctypes
+import os
 from collections import deque
 
 import torch
@@ -22,6 +24,15 @@ import torch
 from nanovllm.utils.logger import init_logger
 
 logger = init_logger(__name__)
+
+
+class _UmmNdsIOVec(ctypes.Structure):
+    """与 umm/src/transport/ssd_backend_nds.h 的 UmmNdsIOVec 布局一致。"""
+    _fields_ = [
+        ("vaddr", ctypes.c_void_p),    # NPU device 虚拟地址
+        ("length", ctypes.c_uint64),
+        ("offset", ctypes.c_uint64),   # 池虚拟偏移
+    ]
 
 
 class KvOffloader:
@@ -111,15 +122,105 @@ class KvOffloader:
         elif torch.cuda.is_available():
             torch.cuda.synchronize()
 
-    # ---------- Phase B 占位（签名固定，host 版不实现） ----------
+    # ================================================================
+    # Phase B：UMM/NDS 真数据面（ctypes 直调 ssd_pool_*，与
+    # demo_e2e_nds.py 的 NdsDataPlane 同一份已验证签名）
+    #
+    # 磁盘布局：向池一次性申请 capacity * block_bytes 的连续虚拟空间，
+    # slot s 占 [base + s*block_bytes, +block_bytes)；块内 2*L 段顺序平铺。
+    # 显存布局：kv_cache 形状 (2, L, N, S, HD) 连续行主序，
+    # 段 j（kv_idx*L+i）在块 b 的地址 = data_ptr + (j*N + b)*seg_bytes。
+    # ================================================================
+
     def _init_umm_pool(self, spec: str):
-        raise NotImplementedError("Phase B: UMM/NDS backend")
+        """加载 libumm_client.so 并固定函数签名；池创建推迟到
+        _register_kv_cache（那时才知道 block_bytes → 容量）。"""
+        self._ssd_spec = spec
+        lib_path = os.environ.get("UMM_CLIENT_LIB", "libumm_client.so")
+        c = ctypes
+        L = self._umm = c.CDLL(lib_path)
+        L.ssd_pool_create.restype = c.c_void_p
+        L.ssd_pool_create.argtypes = []
+        L.ssd_pool_destroy.restype = None
+        L.ssd_pool_destroy.argtypes = [c.c_void_p]
+        L.ssd_pool_add_device.restype = c.c_int
+        L.ssd_pool_add_device.argtypes = [c.c_void_p, c.c_char_p, c.c_uint64]
+        L.ssd_pool_alloc.restype = c.c_int
+        L.ssd_pool_alloc.argtypes = [c.c_void_p, c.c_uint64,
+                                     c.POINTER(c.c_uint64)]
+        L.ssd_pool_register_dev_mem.restype = c.c_int
+        L.ssd_pool_register_dev_mem.argtypes = [c.c_void_p, c.c_void_p,
+                                                c.c_uint64]
+        L.ssd_pool_batch_read.restype = c.c_int
+        L.ssd_pool_batch_read.argtypes = [
+            c.c_void_p, c.POINTER(_UmmNdsIOVec), c.c_size_t]
+        L.ssd_pool_batch_write.restype = c.c_int
+        L.ssd_pool_batch_write.argtypes = [
+            c.c_void_p, c.POINTER(_UmmNdsIOVec), c.c_size_t]
+        self._umm_pool = None
+        logger.info(f"UMM client lib loaded: {lib_path}, spec={spec}")
 
     def _register_kv_cache(self):
-        raise NotImplementedError("Phase B: UMM/NDS backend")
+        """建池、加设备、注册整个 kv_cache、一次性申请 SSD 虚拟空间。"""
+        L = self._umm
+        seg_bytes = 1
+        for d in self.block_shape[2:]:          # (S, HD)
+            seg_bytes *= d
+        seg_bytes *= self.kv.element_size()
+        assert seg_bytes % 4096 == 0, f"段字节数 {seg_bytes} 未 4096 对齐"
+        self._seg_bytes = seg_bytes
+        self._n_segs = self.block_shape[0] * self.block_shape[1]   # 2 * L
+        self._block_bytes = self._n_segs * seg_bytes
+        self._kv_base = self.kv.data_ptr()
+        self._n_blocks = self.kv.shape[2]
+
+        capacity = self.capacity * self._block_bytes
+        self._umm_pool = L.ssd_pool_create()
+        assert self._umm_pool, "ssd_pool_create 失败"
+        rc = L.ssd_pool_add_device(self._umm_pool, self._ssd_spec.encode(),
+                                   capacity)
+        if rc != 0:
+            raise RuntimeError(
+                f"ssd_pool_add_device({self._ssd_spec}) rc={rc} "
+                f"（检查 UMM_NDS_PATH/UMM_NDS_PRELOAD/UMM_NDS_RPC_SOCKET 与三进程部署）")
+        kv_bytes = self.kv.numel() * self.kv.element_size()
+        rc = L.ssd_pool_register_dev_mem(self._umm_pool,
+                                         ctypes.c_void_p(self._kv_base),
+                                         kv_bytes)
+        assert rc == 0, f"ssd_pool_register_dev_mem rc={rc}"
+        voff = ctypes.c_uint64(0)
+        rc = L.ssd_pool_alloc(self._umm_pool, capacity, ctypes.byref(voff))
+        assert rc == 0, f"ssd_pool_alloc({capacity}) rc={rc}"
+        self._ssd_base = voff.value
+        logger.info(f"UMM pool ready: {self._n_blocks} HBM blocks registered "
+                    f"({kv_bytes / 2**30:.2f} GiB), SSD tier "
+                    f"{self.capacity} blocks ({capacity / 2**30:.2f} GiB) "
+                    f"base_voff={self._ssd_base:#x}, "
+                    f"block={self._block_bytes / 2**20:.1f} MiB "
+                    f"({self._n_segs} segs x {seg_bytes // 1024} KiB)")
+
+    def _make_iovs(self, slot: int, block_id: int):
+        """块 ↔ slot 的 2*L 条 IOVec（段序一致：kv_idx 主序、层次序）。"""
+        n, seg, N = self._n_segs, self._seg_bytes, self._n_blocks
+        base_off = self._ssd_base + slot * self._block_bytes
+        iovs = (_UmmNdsIOVec * n)()
+        for j in range(n):
+            iovs[j].vaddr = self._kv_base + (j * N + block_id) * seg
+            iovs[j].length = seg
+            iovs[j].offset = base_off + j * seg
+        return iovs
 
     def _umm_write(self, slot: int, block_id: int):
-        raise NotImplementedError("Phase B: UMM/NDS backend")
+        iovs = self._make_iovs(slot, block_id)
+        rc = self._umm.ssd_pool_batch_write(self._umm_pool, iovs, len(iovs))
+        assert rc == 0, f"ssd_pool_batch_write rc={rc} (slot={slot} block={block_id})"
 
     def _umm_read(self, slot: int, block_id: int):
-        raise NotImplementedError("Phase B: UMM/NDS backend")
+        iovs = self._make_iovs(slot, block_id)
+        rc = self._umm.ssd_pool_batch_read(self._umm_pool, iovs, len(iovs))
+        assert rc == 0, f"ssd_pool_batch_read rc={rc} (slot={slot} block={block_id})"
+
+    def close(self):
+        if self.backend == "nds" and getattr(self, "_umm_pool", None):
+            self._umm.ssd_pool_destroy(self._umm_pool)
+            self._umm_pool = None

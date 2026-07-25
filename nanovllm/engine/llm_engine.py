@@ -103,6 +103,8 @@ class LLMEngine:
         if getattr(self, "_exited", False):
             return
         self._exited = True
+        if self.offloader is not None:
+            self.offloader.close()
         self.model_runner.call("exit")
         del self.model_runner
         for p in self.ps:
