@@ -100,6 +100,9 @@ class LLMEngine:
         logger.info(f"Successfully finished model warmup in {duration:.2f} seconds.")
 
     def exit(self):
+        if getattr(self, "_exited", False):
+            return
+        self._exited = True
         self.model_runner.call("exit")
         del self.model_runner
         for p in self.ps:

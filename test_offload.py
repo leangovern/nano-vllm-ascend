@@ -122,7 +122,7 @@ def test_t1t2():
     # ---- 对照组：offload 关闭 ----
     llm0 = LLM(MODEL_PATH, kv_offload_enable=False, **common)
     outB_ref = _gen(llm0, [qB])[0]["token_ids"]
-    del llm0
+    llm0.exit()   # del 不触发清理：dist 进程组需显式销毁
 
     # ---- 实验组：offload 开启 ----
     llm1 = LLM(MODEL_PATH, kv_offload_enable=True,
@@ -143,7 +143,7 @@ def test_t1t2():
     assert outB == outB_ref, \
         f"输出不一致！\nref : {outB_ref[:32]}...\ngot : {outB[:32]}..."
     print(f"[T2 PASS] 输出逐字一致（{len(outB)} tokens）")
-    del llm1
+    llm1.exit()
 
 
 if __name__ == "__main__":
