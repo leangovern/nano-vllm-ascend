@@ -57,7 +57,7 @@ class LLMEngine:
             self.scheduler.block_manager.offloader = self.offloader
             logger.info(f"KvOffloader enabled: backend={config.kv_offload_backend}, "
                         f"capacity={config.kv_offload_capacity_blocks} blocks")
-        if getattr(kwargs, "skip_warmup", False):
+        if kwargs.get("skip_warmup", False):
             logger.info("Skipping warmup as requested")
         else:
             self.warmup_model()
