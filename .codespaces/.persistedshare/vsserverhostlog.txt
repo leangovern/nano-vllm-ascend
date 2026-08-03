@@ -1,0 +1,1712 @@
+[2026-07-30T11:56:09.267Z] @microsoft/vscode-dev-containers-cli 0.95.0.
+[2026-07-30T11:56:09.267Z] Start: Resolving Remote for VSC start
+[2026-07-30T11:56:09.269Z] Start: Run: docker ps -q -a --filter label=Type=codespaces
+[2026-07-30T11:56:09.349Z] Stop (80 ms): Run: docker ps -q -a --filter label=Type=codespaces
+[2026-07-30T11:56:09.350Z] Start: Run: docker inspect --type container 8959de228b49
+[2026-07-30T11:56:09.391Z] Stop (41 ms): Run: docker inspect --type container 8959de228b49
+[2026-07-30T11:56:09.393Z] Start: Inspecting container
+[2026-07-30T11:56:09.393Z] Stop (0 ms): Inspecting container
+[2026-07-30T11:56:09.395Z] Start: Run in container: /bin/sh
+[2026-07-30T11:56:09.400Z] Start: Run in container: uname -m
+[2026-07-30T11:56:09.498Z] x86_64
+[2026-07-30T11:56:09.499Z] 
+[2026-07-30T11:56:09.499Z] Stop (99 ms): Run in container: uname -m
+[2026-07-30T11:56:09.499Z] Start: Run in container: (cat /etc/os-release || cat /usr/lib/os-release) 2>/dev/null
+[2026-07-30T11:56:09.507Z] PRETTY_NAME="Ubuntu 24.04.4 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.4 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+[2026-07-30T11:56:09.507Z] 
+[2026-07-30T11:56:09.507Z] Stop (8 ms): Run in container: (cat /etc/os-release || cat /usr/lib/os-release) 2>/dev/null
+[2026-07-30T11:56:09.507Z] Start: Run in container:  (command -v getent >/dev/null 2>&1 && getent passwd 'codespace' || grep -E '^codespace|^[^:]*:[^:]*:codespace:' /etc/passwd || ********)
+[2026-07-30T11:56:09.522Z] Stop (15 ms): Run in container:  (command -v getent >/dev/null 2>&1 && getent passwd 'codespace' || grep -E '^codespace|^[^:]*:[^:]*:codespace:' /etc/passwd || ********)
+[2026-07-30T11:56:09.524Z] Start: Run in container: test -d '/home/codespace/.vscode-remote'
+[2026-07-30T11:56:09.530Z] 
+[2026-07-30T11:56:09.531Z] 
+[2026-07-30T11:56:09.531Z] Stop (7 ms): Run in container: test -d '/home/codespace/.vscode-remote'
+[2026-07-30T11:56:09.531Z] Start: Run in container: test ! -f '/home/codespace/.vscode-remote/data/Machine/.writeMachineSettingsMarker' && set -o noclobber && mkdir -p '/home/codespace/.vscode-remote/data/Machine' && { > '/home/codespace/.vscode-remote/data/Machine/.writeMachineSettingsMarker' ; } 2> /dev/null
+[2026-07-30T11:56:09.544Z] 
+[2026-07-30T11:56:09.545Z] 
+[2026-07-30T11:56:09.545Z] Stop (14 ms): Run in container: test ! -f '/home/codespace/.vscode-remote/data/Machine/.writeMachineSettingsMarker' && set -o noclobber && mkdir -p '/home/codespace/.vscode-remote/data/Machine' && { > '/home/codespace/.vscode-remote/data/Machine/.writeMachineSettingsMarker' ; } 2> /dev/null
+[2026-07-30T11:56:09.545Z] Start: Run in container: test -f '/home/codespace/.vscode-remote/data/Machine/settings.json'
+[2026-07-30T11:56:09.548Z] 
+[2026-07-30T11:56:09.548Z] 
+[2026-07-30T11:56:09.548Z] Exit code 1
+[2026-07-30T11:56:09.548Z] Stop (3 ms): Run in container: test -f '/home/codespace/.vscode-remote/data/Machine/settings.json'
+[2026-07-30T11:56:09.549Z] Start: Run in container: which apt dpkg snap dnf yum rpm apk docker git gh kubectl podman curl wget ssh scp rsync gpg ps lsof netstat top tree find grep zip unzip tar gzip bzip2 xz || ********
+[2026-07-30T11:56:09.598Z] /usr/bin/apt
+/usr/bin/dpkg
+/usr/bin/docker
+/usr/local/bin/git
+/usr/bin/gh
+/usr/local/bin/kubectl
+/usr/bin/curl
+/usr/bin/wget
+/usr/bin/ssh
+/usr/bin/scp
+/usr/bin/rsync
+/usr/bin/gpg
+/usr/bin/ps
+/usr/bin/lsof
+/usr/bin/netstat
+/usr/bin/top
+/usr/bin/tree
+/usr/bin/find
+/usr/bin/grep
+/usr/bin/zip
+/usr/bin/unzip
+/usr/bin/tar
+/usr/bin/gzip
+/opt/conda/bin/bzip2
+/opt/conda/bin/xz
+[2026-07-30T11:56:09.599Z] 
+[2026-07-30T11:56:09.599Z] Stop (50 ms): Run in container: which apt dpkg snap dnf yum rpm apk docker git gh kubectl podman curl wget ssh scp rsync gpg ps lsof netstat top tree find grep zip unzip tar gzip bzip2 xz || ********
+[2026-07-30T11:56:09.600Z] Start: Run in container: mkdir -p '/home/codespace/.vscode-remote/data/Machine' && cat >'/home/codespace/.vscode-remote/data/Machine/settings.json' <<'settingsJSON'
+[2026-07-30T11:56:09.609Z] 
+[2026-07-30T11:56:09.610Z] 
+[2026-07-30T11:56:09.610Z] Stop (10 ms): Run in container: mkdir -p '/home/codespace/.vscode-remote/data/Machine' && cat >'/home/codespace/.vscode-remote/data/Machine/settings.json' <<'settingsJSON'
+[2026-07-30T11:56:09.610Z] Start: Run in container: test ! -f '/home/codespace/.vscode-remote/data/Machine/.writeMachineMCPConfigMarker' && set -o noclobber && mkdir -p '/home/codespace/.vscode-remote/data/Machine' && { > '/home/codespace/.vscode-remote/data/Machine/.writeMachineMCPConfigMarker' ; } 2> /dev/null
+[2026-07-30T11:56:09.623Z] 
+[2026-07-30T11:56:09.623Z] 
+[2026-07-30T11:56:09.623Z] Stop (13 ms): Run in container: test ! -f '/home/codespace/.vscode-remote/data/Machine/.writeMachineMCPConfigMarker' && set -o noclobber && mkdir -p '/home/codespace/.vscode-remote/data/Machine' && { > '/home/codespace/.vscode-remote/data/Machine/.writeMachineMCPConfigMarker' ; } 2> /dev/null
+[2026-07-30T11:56:09.623Z] Start: Run in container: test -f '/home/codespace/.vscode-remote/data/User/mcp.json'
+[2026-07-30T11:56:09.626Z] 
+[2026-07-30T11:56:09.626Z] 
+[2026-07-30T11:56:09.626Z] Exit code 1
+[2026-07-30T11:56:09.626Z] Stop (3 ms): Run in container: test -f '/home/codespace/.vscode-remote/data/User/mcp.json'
+[2026-07-30T11:56:09.629Z] Start: Run in container: test -d '/home/codespace/.vscode-remote/bin/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75'
+[2026-07-30T11:56:09.632Z] 
+[2026-07-30T11:56:09.632Z] 
+[2026-07-30T11:56:09.632Z] Exit code 1
+[2026-07-30T11:56:09.632Z] Stop (3 ms): Run in container: test -d '/home/codespace/.vscode-remote/bin/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75'
+[2026-07-30T11:56:09.632Z] Start: Run in container: test -d '/vscode/bin/linux-x64/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75'
+[2026-07-30T11:56:09.634Z] 
+[2026-07-30T11:56:09.635Z] 
+[2026-07-30T11:56:09.635Z] Exit code 1
+[2026-07-30T11:56:09.635Z] Stop (3 ms): Run in container: test -d '/vscode/bin/linux-x64/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75'
+[2026-07-30T11:56:09.635Z] Installing VS Code Server for commit e4c7e7b1d6d060162f4aa7f8225271b67ce1df75
+[2026-07-30T11:56:09.635Z] Start: Run in container: /bin/sh
+[2026-07-30T11:56:09.640Z] Start: Unpacking VS Code Server
+[2026-07-30T11:56:09.640Z] e4c7e7b1d6d060162f4aa7f8225271b67ce1df75 linux-x64 stable  
+[2026-07-30T11:56:09.642Z] Start: Run: tar --no-same-owner -xzf /.codespaces/agent/mount/cache/serverCache/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75/vscode-server-linux-x64.tar.gz --strip-components 1 -C /.codespaces/agent/mount/cache/bin/linux-x64/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75_1785412569640
+[2026-07-30T11:56:16.473Z] Stop (6831 ms): Run: tar --no-same-owner -xzf /.codespaces/agent/mount/cache/serverCache/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75/vscode-server-linux-x64.tar.gz --strip-components 1 -C /.codespaces/agent/mount/cache/bin/linux-x64/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75_1785412569640
+[2026-07-30T11:56:16.474Z] Stop (6834 ms): Unpacking VS Code Server
+[2026-07-30T11:56:16.474Z] Start: Run in container: mkdir -p '/home/codespace/.vscode-remote/bin' && ln -snf '/vscode/bin/linux-x64/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75' '/home/codespace/.vscode-remote/bin/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75'
+[2026-07-30T11:56:16.481Z] 
+[2026-07-30T11:56:16.481Z] 
+[2026-07-30T11:56:16.481Z] Stop (7 ms): Run in container: mkdir -p '/home/codespace/.vscode-remote/bin' && ln -snf '/vscode/bin/linux-x64/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75' '/home/codespace/.vscode-remote/bin/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75'
+[2026-07-30T11:56:16.481Z] Start: Run in container: touch '/vscode/bin/linux-x64/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75' && cd '/vscode/bin/linux-x64' && ls -td *[^_]????????????? | tail -n +10 | xargs rm -rf
+[2026-07-30T11:56:16.482Z] Start: Run in container: test -x '/home/codespace/.vscode-remote/bin/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75/bin/helpers/check-requirements.sh'
+[2026-07-30T11:56:16.486Z] 
+[2026-07-30T11:56:16.486Z] 
+[2026-07-30T11:56:16.486Z] Stop (4 ms): Run in container: test -x '/home/codespace/.vscode-remote/bin/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75/bin/helpers/check-requirements.sh'
+[2026-07-30T11:56:16.487Z] Start: Run in container: '/home/codespace/.vscode-remote/bin/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75/bin/helpers/check-requirements.sh'
+[2026-07-30T11:56:17.198Z] 
+[2026-07-30T11:56:17.198Z] 
+[2026-07-30T11:56:17.198Z] Stop (717 ms): Run in container: touch '/vscode/bin/linux-x64/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75' && cd '/vscode/bin/linux-x64' && ls -td *[^_]????????????? | tail -n +10 | xargs rm -rf
+[2026-07-30T11:56:17.314Z] 
+[2026-07-30T11:56:17.315Z] 
+[2026-07-30T11:56:17.315Z] Stop (828 ms): Run in container: '/home/codespace/.vscode-remote/bin/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75/bin/helpers/check-requirements.sh'
+[2026-07-30T11:56:17.315Z] userEnvProbe: loginInteractiveShell (default)
+[2026-07-30T11:56:17.316Z] Start: Run in container: test -f '/workspaces/.codespaces/.persistedshare/devcontainers-cli/cache/env-loginInteractiveShell.json'
+[2026-07-30T11:56:17.318Z] 
+[2026-07-30T11:56:17.318Z] 
+[2026-07-30T11:56:17.318Z] Exit code 1
+[2026-07-30T11:56:17.318Z] Stop (2 ms): Run in container: test -f '/workspaces/.codespaces/.persistedshare/devcontainers-cli/cache/env-loginInteractiveShell.json'
+[2026-07-30T11:56:17.319Z] Start: Run in container: for pid in `cd /proc && ls -d [0-9]*`; do { echo $pid ; readlink /proc/$pid/cwd || echo ; readlink /proc/$pid/ns/mnt || echo ; cat /proc/$pid/stat | tr "
+[2026-07-30T11:56:17.319Z] userEnvProbe: not found in cache
+[2026-07-30T11:56:17.320Z] userEnvProbe shell: /bin/bash
+[2026-07-30T11:56:17.321Z] Start: Run in container: /bin/bash -lic echo -n 064f4bc1-d2d4-4ea0-b42d-af47ef85eb82; cat /proc/self/environ; echo -n 064f4bc1-d2d4-4ea0-b42d-af47ef85eb82
+[2026-07-30T11:56:17.786Z] Stop (467 ms): Run in container: for pid in `cd /proc && ls -d [0-9]*`; do { echo $pid ; readlink /proc/$pid/cwd || echo ; readlink /proc/$pid/ns/mnt || echo ; cat /proc/$pid/stat | tr "
+[2026-07-30T11:56:17.789Z] Start: Run in container: cat '/home/codespace/.vscode-remote/bin/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75/product.json'
+[2026-07-30T11:56:17.806Z] Stop (17 ms): Run in container: cat '/home/codespace/.vscode-remote/bin/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75/product.json'
+[2026-07-30T11:56:17.810Z] Running extension host agents:
+[]
+[2026-07-30T11:56:17.811Z] Start: Run in container: cat '/home/codespace/.vscode-remote/data/Machine/.connection-token-e4c7e7b1d6d060162f4aa7f8225271b67ce1df75' 2>/dev/null || (umask 377 && echo 'c7782f7e-132b-41fc-b102-77a817d67484' >'/home/codespace/.vscode-remote/data/Machine/.connection-token-e4c7e7b1d6d060162f4aa7f8225271b67ce1df75-2e2ff9f8-d4ff-4740-8a9b-859bbc5b939c' && mv -n '/home/codespace/.vscode-remote/data/Machine/.connection-token-e4c7e7b1d6d060162f4aa7f8225271b67ce1df75-2e2ff9f8-d4ff-4740-8a9b-859bbc5b939c' '/home/codespace/.vscode-remote/data/Machine/.connection-token-e4c7e7b1d6d060162f4aa7f8225271b67ce1df75' && rm -f '/home/codespace/.vscode-remote/data/Machine/.connection-token-e4c7e7b1d6d060162f4aa7f8225271b67ce1df75-2e2ff9f8-d4ff-4740-8a9b-859bbc5b939c' && cat '/home/codespace/.vscode-remote/data/Machine/.connection-token-e4c7e7b1d6d060162f4aa7f8225271b67ce1df75')
+[2026-07-30T11:56:17.869Z] c7782f7e-132b-41fc-b102-77a817d67484
+[2026-07-30T11:56:17.869Z] 
+[2026-07-30T11:56:17.869Z] Stop (58 ms): Run in container: cat '/home/codespace/.vscode-remote/data/Machine/.connection-token-e4c7e7b1d6d060162f4aa7f8225271b67ce1df75' 2>/dev/null || (umask 377 && echo 'c7782f7e-132b-41fc-b102-77a817d67484' >'/home/codespace/.vscode-remote/data/Machine/.connection-token-e4c7e7b1d6d060162f4aa7f8225271b67ce1df75-2e2ff9f8-d4ff-4740-8a9b-859bbc5b939c' && mv -n '/home/codespace/.vscode-remote/data/Machine/.connection-token-e4c7e7b1d6d060162f4aa7f8225271b67ce1df75-2e2ff9f8-d4ff-4740-8a9b-859bbc5b939c' '/home/codespace/.vscode-remote/data/Machine/.connection-token-e4c7e7b1d6d060162f4aa7f8225271b67ce1df75' && rm -f '/home/codespace/.vscode-remote/data/Machine/.connection-token-e4c7e7b1d6d060162f4aa7f8225271b67ce1df75-2e2ff9f8-d4ff-4740-8a9b-859bbc5b939c' && cat '/home/codespace/.vscode-remote/data/Machine/.connection-token-e4c7e7b1d6d060162f4aa7f8225271b67ce1df75')
+[2026-07-30T11:56:17.869Z] Start: Starting VS Code Server
+[2026-07-30T11:56:17.869Z] Start: Preparing Extensions
+[2026-07-30T11:56:17.870Z] Start: Run in container: test ! -f '/home/codespace/.vscode-remote/data/Machine/.installExtensionsMarker' && set -o noclobber && mkdir -p '/home/codespace/.vscode-remote/data/Machine' && { > '/home/codespace/.vscode-remote/data/Machine/.installExtensionsMarker' ; } 2> /dev/null
+[2026-07-30T11:56:17.881Z] 
+[2026-07-30T11:56:17.881Z] 
+[2026-07-30T11:56:17.881Z] Stop (11 ms): Run in container: test ! -f '/home/codespace/.vscode-remote/data/Machine/.installExtensionsMarker' && set -o noclobber && mkdir -p '/home/codespace/.vscode-remote/data/Machine' && { > '/home/codespace/.vscode-remote/data/Machine/.installExtensionsMarker' ; } 2> /dev/null
+[2026-07-30T11:56:17.882Z] Start: Run in container: mkdir -p '/vscode/extensionsCache' && chown -R codespace /vscode/extensionsCache
+[2026-07-30T11:56:17.910Z] 
+[2026-07-30T11:56:17.910Z] 
+[2026-07-30T11:56:17.910Z] Stop (28 ms): Run in container: mkdir -p '/vscode/extensionsCache' && chown -R codespace /vscode/extensionsCache
+[2026-07-30T11:56:17.910Z] Start: Run in container: mkdir -p '/vscode/extensionsCache' && ln -s -T '/vscode/extensionsCache' '/home/codespace/.vscode-remote/extensionsCache' || ********
+[2026-07-30T11:56:17.940Z] 
+[2026-07-30T11:56:17.940Z] 
+[2026-07-30T11:56:17.940Z] Stop (30 ms): Run in container: mkdir -p '/vscode/extensionsCache' && ln -s -T '/vscode/extensionsCache' '/home/codespace/.vscode-remote/extensionsCache' || ********
+[2026-07-30T11:56:17.941Z] Stop (72 ms): Preparing Extensions
+[2026-07-30T11:56:19.312Z] Stop (1991 ms): Run in container: /bin/bash -lic echo -n 064f4bc1-d2d4-4ea0-b42d-af47ef85eb82; cat /proc/self/environ; echo -n 064f4bc1-d2d4-4ea0-b42d-af47ef85eb82
+[2026-07-30T11:56:19.312Z] 064f4bc1-d2d4-4ea0-b42d-af47ef85eb82SHELL=/bin/bash NUGET_XMLDOC_MODE=skip NVM_INC=/usr/local/share/nvm/versions/node/v24.14.0/include/node rvm_prefix=/usr/local HOSTNAME=codespaces-758b98 JAVA_ROOT=/home/codespace/java JAVA_HOME=/usr/local/sdkman/candidates/java/current DOTNET_ROOT=/usr/share/dotnet CODESPACES=******** GRADLE_HOME=/usr/local/sdkman/candidates/gradle/current PYTHON_ROOT=/home/codespace/.python rvm_stored_umask=0022 NVS_DIR=/usr/local/nvs NVS_OS=linux DOTNET_SKIP_FIRST_TIME_EXPERIENCE=1 MY_RUBY_HOME=/usr/local/rvm/rubies/ruby-3.4.7 NVS_USE_XZ=1 SDKMAN_CANDIDATES_DIR=/usr/local/sdkman/candidates SDKMAN_BROKER_API=https://broker.sdkman.io RUBY_VERSION=ruby-3.4.7 PWD=/workspaces/nano-vllm-ascend PIPX_BIN_DIR=/usr/local/py-utils/bin rvm_version=1.29.12 (latest) ORYX_DIR=/usr/local/oryx rvm_user_install_flag=0 ContainerVersion=13 HUGO_ROOT=/home/codespace/.hugo NPM_GLOBAL=/home/codespace/.npm-global HOME=/home/codespace LANG=C.UTF-8 LS_COLORS= DYNAMIC_INSTALL_ROOT_DIR=/opt NVM_SYMLINK_CURRENT=******** PHP_PATH=/usr/local/php/current DEBIAN_FLAVOR=focal-scm PHP_ROOT=/home/codespace/.php ORYX_ENV_TYPE=vsonline-present HUGO_DIR=/usr/local/hugo/bin DOCKER_BUILDKIT=1 GOROOT=/usr/local/go SHELL_LOGGED_IN=******** PYTHON_PATH=/usr/local/python/current NVM_DIR=/usr/local/share/nvm rvm_bin_path=/usr/local/rvm/bin GEM_PATH=/usr/local/rvm/gems/ruby-3.4.7:/usr/local/rvm/gems/ruby-3.4.7@global GEM_HOME=/usr/local/rvm/gems/ruby-3.4.7 LESSCLOSE=/usr/bin/lesspipe %s %s NVS_ROOT=/usr/local/nvs LESSOPEN=| /usr/bin/lesspipe %s USER=codespace NODE_ROOT=/home/codespace/nvm PYTHONIOENCODING=UTF-8 NVS_HOME=/usr/local/nvs PIPX_HOME=/usr/local/py-utils rvm_loaded_flag=1 CONDA_SCRIPT=/opt/conda/etc/profile.d/conda.sh MAVEN_HOME=/usr/local/sdkman/candidates/maven/current SDKMAN_DIR=/usr/local/sdkman SHLVL=1 NVM_CD_FLAGS= ORYX_SDK_STORAGE_BASE_URL=https://oryx-cdn.microsoft.io CONDA_DIR=/opt/conda PROMPT_DIRTRIM=4 SDKMAN_CANDIDATES_API=https://api.sdkman.io/2 DOTNET_RUNNING_IN_CONTAINER=******** DOTNET_USE_POLLING_FILE_WATCHER=******** ENABLE_DYNAMIC_INSTALL=******** MAVEN_ROOT=/home/codespace/.maven ORYX_PREFER_USER_INSTALLED_SDKS=******** JUPYTERLAB_PATH=/home/codespace/.local/bin DEBUGINFOD_URLS=https://debuginfod.ubuntu.com  RVM_PATH=/usr/local/rvm RAILS_DEVELOPMENT_HOSTS=.githubpreview.dev,.preview.********,.******** RUBY_ROOT=/home/codespace/.ruby RUBY_HOME=/usr/local/rvm/rubies/default PATH=/home/codespace/.local/bin:/home/codespace/.dotnet:/home/codespace/nvm/current/bin:/home/codespace/.php/current/bin:/home/codespace/.python/current/bin:/home/codespace/java/current/bin:/home/codespace/.ruby/current/bin:/home/codespace/.local/bin:/usr/local/python/current/bin:/usr/local/py-utils/bin:/usr/local/jupyter:/usr/local/oryx:/usr/local/go/bin:/go/bin:/usr/local/sdkman/bin:/usr/local/sdkman/candidates/java/current/bin:/usr/local/sdkman/candidates/gradle/current/bin:/usr/local/sdkman/candidates/maven/current/bin:/usr/local/sdkman/candidates/ant/current/bin:/usr/local/rvm/gems/default/bin:/usr/local/rvm/gems/default@global/bin:/usr/local/rvm/rubies/default/bin:/usr/local/share/rbenv/bin:/usr/local/php/current/bin:/opt/conda/bin:/usr/local/nvs:/usr/local/share/nvm/current/bin:/usr/local/hugo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/share/dotnet:/home/codespace/.dotnet/tools:/usr/local/rvm/bin SDKMAN_PLATFORM=linuxx64 NVM_BIN=/usr/local/share/nvm/versions/node/v24.14.0/bin IRBRC=/usr/local/rvm/rubies/ruby-3.4.7/.irbrc rvm_path=/usr/local/rvm OLDPWD=/vscode/bin/linux-x64/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75 GOPATH=/go BASH_FUNC_nvs%%=() {  if [ -z "${NVS_HOME}" ]; then
+ export NVS_HOME="${NVS_ROOT}";
+ fi;
+ export NVS_POSTSCRIPT="${NVS_HOME}/nvs_tmp_$(dd if=/dev/urandom count=1 2> /dev/null | cksum | cut -f1 -d" ").sh";
+ local NODE_EXE="node";
+ if [ "${NVS_OS}" = "win" ]; then
+ NODE_EXE="node.exe";
+ fi;
+ local NODE_PATH="${NVS_HOME}/cache/${NODE_EXE}";
+ if [ ! -f "${NODE_PATH}" ]; then
+ local NODE_VERSION="$(grep '"bootstrap" *:' "${NVS_ROOT}/defaults.json" | sed -e 's/.*: *"//' -e 's/"[^\n]*//' -e 's/.*\///')";
+ local NODE_REMOTE="$(grep '"bootstrap" *:' "${NVS_ROOT}/defaults.json" | sed -e 's/.*: *"//' -e 's/"[^\n]*//' -e 's/\/.*//')";
+ local NODE_BASE_URI="$(grep "\"${NODE_REMOTE}\" *:" "${NVS_ROOT}/defaults.json" | sed -e 's/.*: *"//' -e 's/"[^\n]*//')";
+ local NODE_ARCHIVE_EXT=".tar.gz";
+ local TAR_FLAGS="-zxvf";
+ if [ "${NVS_OS}" = "win" ]; then
+ NODE_ARCHIVE_EXT=".7z";
+ else
+ if [ "${NVS_USE_XZ}" = "1" ]; then
+ NODE_ARCHIVE_EXT=".tar.xz";
+ TAR_FLAGS="-Jxvf";
+ fi;
+ fi;
+ local NODE_ARCH="$(uname -m | sed -e 's/x86_64/x64/;s/i86pc/x64/;s/i686/x86/;s/aarch64/arm64/')";
+ if [ "${NVS_OS}" = "aix" ]; then
+ NODE_ARCH="ppc64";
+ fi;
+ local NODE_FULLNAME="node-v${NODE_VERSION}-${NVS_OS}-${NODE_ARCH}";
+ local NODE_URI="${NODE_BASE_URI}v${NODE_VERSION}/${NODE_FULLNAME}${NODE_ARCHIVE_EXT}";
+ local NODE_ARCHIVE="${NVS_HOME}/cache/${NODE_FULLNAME}${NODE_ARCHIVE_EXT}";
+ if [ ! -d "${NVS_HOME}/cache" ]; then
+ command mkdir -p "${NVS_HOME}/cache";
+ fi;
+ echo "Downloading bootstrap node from ${NODE_URI}";
+ if type noglob > /dev/null 2>&1; then
+ noglob curl -L -# "${NODE_URI}" -o "${NODE_ARCHIVE}";
+ else
+ curl -L -# "${NODE_URI}" -o "${NODE_ARCHIVE}";
+ fi;
+ if [ ! -f "${NODE_ARCHIVE}" ] && [ "${NODE_ARCHIVE_EXT}" = ".tar.xz" ]; then
+ NODE_ARCHIVE_EXT=".tar.gz";
+ TAR_FLAGS="-zxvf";
+ NODE_ARCHIVE="${NVS_HOME}/cache/${NODE_FULLNAME}${NODE_ARCHIVE_EXT}";
+ echo "Retry download bootstrap node from ${NODE_URI} in gz format";
+ if type noglob > /dev/null 2>&1; then
+ noglob curl -L -# "${NODE_URI}" -o "${NODE_ARCHIVE}";
+ else
+ curl -L -# "${NODE_URI}" -o "${NODE_ARCHIVE}";
+ fi;
+ fi;
+ if [ ! -f "${NODE_ARCHIVE}" ]; then
+ echo "Failed to download node binary.";
+ return 1;
+ fi;
+ if [ "${NVS_OS}" = "win" ]; then
+ "${NVS_ROOT}/tools/7-Zip/7zr.exe" e "-o${NVS_HOME}/cache" -y "${NODE_ARCHIVE}" "${NODE_FULLNAME}/${NODE_EXE}" > /dev/null 2>&1;
+ else
+ if [ "${NVS_OS}" = "aix" ]; then
+ gunzip "${NODE_ARCHIVE}" | tar -xvC "${NVS_HOME}/cache" "${NODE_FULLNAME}/bin/${NODE_EXE}" > /dev/null 2>&1;
+ else
+ tar $TAR_FLAGS "${NODE_ARCHIVE}" -C "${NVS_HOME}/cache" "${NODE_FULLNAME}/bin/${NODE_EXE}" > /dev/null 2>&1;
+ fi;
+ mv "${NVS_HOME}/cache/${NODE_FULLNAME}/bin/${NODE_EXE}" "${NVS_HOME}/cache/${NODE_EXE}" > /dev/null 2>&1;
+ rm -r "${NVS_HOME}/cache/${NODE_FULLNAME}" > /dev/null 2>&1;
+ fi;
+ if [ ! -f "${NODE_PATH}" ]; then
+ echo "Failed to setup node binary.";
+ return 1;
+ fi;
+ echo "";
+ fi;
+ local EXIT_CODE=0;
+ case "$@" in 
+ "cd")
+ local DIR=$PWD;
+ while [ "$DIR" != "" -a ! \( -e "$DIR/.node-version" -o -e "$DIR/.nvmrc" \) ]; do
+ if [ "$DIR" = "/" ]; then
+ DIR=;
+ else
+ DIR=$(dirname "$DIR");
+ fi;
+ done;
+ if [ "$DIR" != "$NVS_AUTO_DIRECTORY" ]; then
+ command "${NODE_PATH}" "${NVS_ROOT}/lib/index.js" auto;
+ EXIT_CODE=$?;
+ fi;
+ export NVS_AUTO_DIRECTORY=$DIR
+ ;;
+ *)
+ command "${NODE_PATH}" "${NVS_ROOT}/lib/index.js" "$@";
+ EXIT_CODE=$?
+ ;;
+ esac;
+ if [ ${EXIT_CODE} = 2 ]; then
+ rm "${NODE_PATH}";
+ nvs $@;
+ fi;
+ if [ -f "${NVS_POSTSCRIPT}" ]; then
+ . "${NVS_POSTSCRIPT}";
+ command rm "${NVS_POSTSCRIPT}";
+ unset NVS_POSTSCRIPT;
+ fi;
+ return $EXIT_CODE
+} BASH_FUNC_nvsudo%%=() {  local NVS_CURRENT=`nvs which`;
+ if [ -n "${NVS_CURRENT}" ]; then
+ NVS_CURRENT=`dirname "${NVS_CURRENT}"`;
+ fi;
+ sudo "NVS_CURRENT=${NVS_CURRENT}" "${NVS_ROOT}/nvs" $*
+} _=/usr/bin/cat 064f4bc1-d2d4-4ea0-b42d-af47ef85eb82
+[2026-07-30T11:56:19.316Z] bash: cannot set terminal process group (-1): Inappropriate ioctl for device
+bash: no job control in this shell
+
+[2026-07-30T11:56:19.316Z] userEnvProbe parsed: {
+  "SHELL": "/bin/bash",
+  "NUGET_XMLDOC_MODE": "skip",
+  "NVM_INC": "/usr/local/share/nvm/versions/node/v24.14.0/include/node",
+  "rvm_prefix": "/usr/local",
+  "HOSTNAME": "codespaces-758b98",
+  "JAVA_ROOT": "/home/codespace/java",
+  "JAVA_HOME": "/usr/local/sdkman/candidates/java/current",
+  "DOTNET_ROOT": "/usr/share/dotnet",
+  "CODESPACES": "********",
+  "GRADLE_HOME": "/usr/local/sdkman/candidates/gradle/current",
+  "PYTHON_ROOT": "/home/codespace/.python",
+  "rvm_stored_umask": "0022",
+  "NVS_DIR": "/usr/local/nvs",
+  "NVS_OS": "linux",
+  "DOTNET_SKIP_FIRST_TIME_EXPERIENCE": "1",
+  "MY_RUBY_HOME": "/usr/local/rvm/rubies/ruby-3.4.7",
+  "NVS_USE_XZ": "1",
+  "SDKMAN_CANDIDATES_DIR": "/usr/local/sdkman/candidates",
+  "SDKMAN_BROKER_API": "https://broker.sdkman.io",
+  "RUBY_VERSION": "ruby-3.4.7",
+  "PWD": "/workspaces/nano-vllm-ascend",
+  "PIPX_BIN_DIR": "/usr/local/py-utils/bin",
+  "rvm_version": "1.29.12 (latest)",
+  "ORYX_DIR": "/usr/local/oryx",
+  "rvm_user_install_flag": "0",
+  "ContainerVersion": "13",
+  "HUGO_ROOT": "/home/codespace/.hugo",
+  "NPM_GLOBAL": "/home/codespace/.npm-global",
+  "HOME": "/home/codespace",
+  "LANG": "C.UTF-8",
+  "LS_COLORS": "",
+  "DYNAMIC_INSTALL_ROOT_DIR": "/opt",
+  "NVM_SYMLINK_CURRENT": "********",
+  "PHP_PATH": "/usr/local/php/current",
+  "DEBIAN_FLAVOR": "focal-scm",
+  "PHP_ROOT": "/home/codespace/.php",
+  "ORYX_ENV_TYPE": "vsonline-present",
+  "HUGO_DIR": "/usr/local/hugo/bin",
+  "DOCKER_BUILDKIT": "1",
+  "GOROOT": "/usr/local/go",
+  "SHELL_LOGGED_IN": "********",
+  "PYTHON_PATH": "/usr/local/python/current",
+  "NVM_DIR": "/usr/local/share/nvm",
+  "rvm_bin_path": "/usr/local/rvm/bin",
+  "GEM_PATH": "/usr/local/rvm/gems/ruby-3.4.7:/usr/local/rvm/gems/ruby-3.4.7@global",
+  "GEM_HOME": "/usr/local/rvm/gems/ruby-3.4.7",
+  "LESSCLOSE": "/usr/bin/lesspipe %s %s",
+  "NVS_ROOT": "/usr/local/nvs",
+  "LESSOPEN": "| /usr/bin/lesspipe %s",
+  "USER": "codespace",
+  "NODE_ROOT": "/home/codespace/nvm",
+  "PYTHONIOENCODING": "UTF-8",
+  "NVS_HOME": "/usr/local/nvs",
+  "PIPX_HOME": "/usr/local/py-utils",
+  "rvm_loaded_flag": "1",
+  "CONDA_SCRIPT": "/opt/conda/etc/profile.d/conda.sh",
+  "MAVEN_HOME": "/usr/local/sdkman/candidates/maven/current",
+  "SDKMAN_DIR": "/usr/local/sdkman",
+  "SHLVL": "1",
+  "NVM_CD_FLAGS": "",
+  "ORYX_SDK_STORAGE_BASE_URL": "https://oryx-cdn.microsoft.io",
+  "CONDA_DIR": "/opt/conda",
+  "PROMPT_DIRTRIM": "4",
+  "SDKMAN_CANDIDATES_API": "https://api.sdkman.io/2",
+  "DOTNET_RUNNING_IN_CONTAINER": "********",
+  "DOTNET_USE_POLLING_FILE_WATCHER": "********",
+  "ENABLE_DYNAMIC_INSTALL": "********",
+  "MAVEN_ROOT": "/home/codespace/.maven",
+  "ORYX_PREFER_USER_INSTALLED_SDKS": "********",
+  "JUPYTERLAB_PATH": "/home/codespace/.local/bin",
+  "DEBUGINFOD_URLS": "https://debuginfod.ubuntu.com ",
+  "RVM_PATH": "/usr/local/rvm",
+  "RAILS_DEVELOPMENT_HOSTS": ".githubpreview.dev,.preview.********,.********",
+  "RUBY_ROOT": "/home/codespace/.ruby",
+  "RUBY_HOME": "/usr/local/rvm/rubies/default",
+  "PATH": "/home/codespace/.local/bin:/home/codespace/.dotnet:/home/codespace/nvm/current/bin:/home/codespace/.php/current/bin:/home/codespace/.python/current/bin:/home/codespace/java/current/bin:/home/codespace/.ruby/current/bin:/home/codespace/.local/bin:/usr/local/python/current/bin:/usr/local/py-utils/bin:/usr/local/jupyter:/usr/local/oryx:/usr/local/go/bin:/go/bin:/usr/local/sdkman/bin:/usr/local/sdkman/candidates/java/current/bin:/usr/local/sdkman/candidates/gradle/current/bin:/usr/local/sdkman/candidates/maven/current/bin:/usr/local/sdkman/candidates/ant/current/bin:/usr/local/rvm/gems/default/bin:/usr/local/rvm/gems/default@global/bin:/usr/local/rvm/rubies/default/bin:/usr/local/share/rbenv/bin:/usr/local/php/current/bin:/opt/conda/bin:/usr/local/nvs:/usr/local/share/nvm/current/bin:/usr/local/hugo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/share/dotnet:/home/codespace/.dotnet/tools:/usr/local/rvm/bin",
+  "SDKMAN_PLATFORM": "linuxx64",
+  "NVM_BIN": "/usr/local/share/nvm/versions/node/v24.14.0/bin",
+  "IRBRC": "/usr/local/rvm/rubies/ruby-3.4.7/.irbrc",
+  "rvm_path": "/usr/local/rvm",
+  "OLDPWD": "/vscode/bin/linux-x64/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75",
+  "GOPATH": "/go",
+  "BASH_FUNC_nvs%%": "() {  if [ -z \"${NVS_HOME}\" ]; then\n export NVS_HOME=\"${NVS_ROOT}\";\n fi;\n export NVS_POSTSCRIPT=\"${NVS_HOME}/nvs_tmp_$(dd if=/dev/urandom count=1 2> /dev/null | cksum | cut -f1 -d\" \").sh\";\n local NODE_EXE=\"node\";\n if [ \"${NVS_OS}\" = \"win\" ]; then\n NODE_EXE=\"node.exe\";\n fi;\n local NODE_PATH=\"${NVS_HOME}/cache/${NODE_EXE}\";\n if [ ! -f \"${NODE_PATH}\" ]; then\n local NODE_VERSION=\"$(grep '\"bootstrap\" *:' \"${NVS_ROOT}/defaults.json\" | sed -e 's/.*: *\"//' -e 's/\"[^\\n]*//' -e 's/.*\\///')\";\n local NODE_REMOTE=\"$(grep '\"bootstrap\" *:' \"${NVS_ROOT}/defaults.json\" | sed -e 's/.*: *\"//' -e 's/\"[^\\n]*//' -e 's/\\/.*//')\";\n local NODE_BASE_URI=\"$(grep \"\\\"${NODE_REMOTE}\\\" *:\" \"${NVS_ROOT}/defaults.json\" | sed -e 's/.*: *\"//' -e 's/\"[^\\n]*//')\";\n local NODE_ARCHIVE_EXT=\".tar.gz\";\n local TAR_FLAGS=\"-zxvf\";\n if [ \"${NVS_OS}\" = \"win\" ]; then\n NODE_ARCHIVE_EXT=\".7z\";\n else\n if [ \"${NVS_USE_XZ}\" = \"1\" ]; then\n NODE_ARCHIVE_EXT=\".tar.xz\";\n TAR_FLAGS=\"-Jxvf\";\n fi;\n fi;\n local NODE_ARCH=\"$(uname -m | sed -e 's/x86_64/x64/;s/i86pc/x64/;s/i686/x86/;s/aarch64/arm64/')\";\n if [ \"${NVS_OS}\" = \"aix\" ]; then\n NODE_ARCH=\"ppc64\";\n fi;\n local NODE_FULLNAME=\"node-v${NODE_VERSION}-${NVS_OS}-${NODE_ARCH}\";\n local NODE_URI=\"${NODE_BASE_URI}v${NODE_VERSION}/${NODE_FULLNAME}${NODE_ARCHIVE_EXT}\";\n local NODE_ARCHIVE=\"${NVS_HOME}/cache/${NODE_FULLNAME}${NODE_ARCHIVE_EXT}\";\n if [ ! -d \"${NVS_HOME}/cache\" ]; then\n command mkdir -p \"${NVS_HOME}/cache\";\n fi;\n echo \"Downloading bootstrap node from ${NODE_URI}\";\n if type noglob > /dev/null 2>&1; then\n noglob curl -L -# \"${NODE_URI}\" -o \"${NODE_ARCHIVE}\";\n else\n curl -L -# \"${NODE_URI}\" -o \"${NODE_ARCHIVE}\";\n fi;\n if [ ! -f \"${NODE_ARCHIVE}\" ] && [ \"${NODE_ARCHIVE_EXT}\" = \".tar.xz\" ]; then\n NODE_ARCHIVE_EXT=\".tar.gz\";\n TAR_FLAGS=\"-zxvf\";\n NODE_ARCHIVE=\"${NVS_HOME}/cache/${NODE_FULLNAME}${NODE_ARCHIVE_EXT}\";\n echo \"Retry download bootstrap node from ${NODE_URI} in gz format\";\n if type noglob > /dev/null 2>&1; then\n noglob curl -L -# \"${NODE_URI}\" -o \"${NODE_ARCHIVE}\";\n else\n curl -L -# \"${NODE_URI}\" -o \"${NODE_ARCHIVE}\";\n fi;\n fi;\n if [ ! -f \"${NODE_ARCHIVE}\" ]; then\n echo \"Failed to download node binary.\";\n return 1;\n fi;\n if [ \"${NVS_OS}\" = \"win\" ]; then\n \"${NVS_ROOT}/tools/7-Zip/7zr.exe\" e \"-o${NVS_HOME}/cache\" -y \"${NODE_ARCHIVE}\" \"${NODE_FULLNAME}/${NODE_EXE}\" > /dev/null 2>&1;\n else\n if [ \"${NVS_OS}\" = \"aix\" ]; then\n gunzip \"${NODE_ARCHIVE}\" | tar -xvC \"${NVS_HOME}/cache\" \"${NODE_FULLNAME}/bin/${NODE_EXE}\" > /dev/null 2>&1;\n else\n tar $TAR_FLAGS \"${NODE_ARCHIVE}\" -C \"${NVS_HOME}/cache\" \"${NODE_FULLNAME}/bin/${NODE_EXE}\" > /dev/null 2>&1;\n fi;\n mv \"${NVS_HOME}/cache/${NODE_FULLNAME}/bin/${NODE_EXE}\" \"${NVS_HOME}/cache/${NODE_EXE}\" > /dev/null 2>&1;\n rm -r \"${NVS_HOME}/cache/${NODE_FULLNAME}\" > /dev/null 2>&1;\n fi;\n if [ ! -f \"${NODE_PATH}\" ]; then\n echo \"Failed to setup node binary.\";\n return 1;\n fi;\n echo \"\";\n fi;\n local EXIT_CODE=0;\n case \"$@\" in \n \"cd\")\n local DIR=$PWD;\n while [ \"$DIR\" != \"\" -a ! \\( -e \"$DIR/.node-version\" -o -e \"$DIR/.nvmrc\" \\) ]; do\n if [ \"$DIR\" = \"/\" ]; then\n DIR=;\n else\n DIR=$(dirname \"$DIR\");\n fi;\n done;\n if [ \"$DIR\" != \"$NVS_AUTO_DIRECTORY\" ]; then\n command \"${NODE_PATH}\" \"${NVS_ROOT}/lib/index.js\" auto;\n EXIT_CODE=$?;\n fi;\n export NVS_AUTO_DIRECTORY=$DIR\n ;;\n *)\n command \"${NODE_PATH}\" \"${NVS_ROOT}/lib/index.js\" \"$@\";\n EXIT_CODE=$?\n ;;\n esac;\n if [ ${EXIT_CODE} = 2 ]; then\n rm \"${NODE_PATH}\";\n nvs $@;\n fi;\n if [ -f \"${NVS_POSTSCRIPT}\" ]; then\n . \"${NVS_POSTSCRIPT}\";\n command rm \"${NVS_POSTSCRIPT}\";\n unset NVS_POSTSCRIPT;\n fi;\n return $EXIT_CODE\n}",
+  "BASH_FUNC_nvsudo%%": "() {  local NVS_CURRENT=`nvs which`;\n if [ -n \"${NVS_CURRENT}\" ]; then\n NVS_CURRENT=`dirname \"${NVS_CURRENT}\"`;\n fi;\n sudo \"NVS_CURRENT=${NVS_CURRENT}\" \"${NVS_ROOT}/nvs\" $*\n}",
+  "_": "/usr/bin/cat"
+}
+[2026-07-30T11:56:19.318Z] userEnvProbe PATHs:
+Probe:     '/home/codespace/.local/bin:/home/codespace/.dotnet:/home/codespace/nvm/current/bin:/home/codespace/.php/current/bin:/home/codespace/.python/current/bin:/home/codespace/java/current/bin:/home/codespace/.ruby/current/bin:/home/codespace/.local/bin:/usr/local/python/current/bin:/usr/local/py-utils/bin:/usr/local/jupyter:/usr/local/oryx:/usr/local/go/bin:/go/bin:/usr/local/sdkman/bin:/usr/local/sdkman/candidates/java/current/bin:/usr/local/sdkman/candidates/gradle/current/bin:/usr/local/sdkman/candidates/maven/current/bin:/usr/local/sdkman/candidates/ant/current/bin:/usr/local/rvm/gems/default/bin:/usr/local/rvm/gems/default@global/bin:/usr/local/rvm/rubies/default/bin:/usr/local/share/rbenv/bin:/usr/local/php/current/bin:/opt/conda/bin:/usr/local/nvs:/usr/local/share/nvm/current/bin:/usr/local/hugo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/share/dotnet:/home/codespace/.dotnet/tools:/usr/local/rvm/bin'
+Container: '/home/codespace/.dotnet:/home/codespace/nvm/current/bin:/home/codespace/.php/current/bin:/home/codespace/.python/current/bin:/home/codespace/java/current/bin:/home/codespace/.ruby/current/bin:/home/codespace/.local/bin:/usr/local/python/current/bin:/usr/local/py-utils/bin:/usr/local/jupyter:/usr/local/oryx:/usr/local/go/bin:/go/bin:/usr/local/sdkman/bin:/usr/local/sdkman/candidates/java/current/bin:/usr/local/sdkman/candidates/gradle/current/bin:/usr/local/sdkman/candidates/maven/current/bin:/usr/local/sdkman/candidates/ant/current/bin:/usr/local/rvm/gems/default/bin:/usr/local/rvm/gems/default@global/bin:/usr/local/rvm/rubies/default/bin:/usr/local/share/rbenv/bin:/usr/local/php/current/bin:/opt/conda/bin:/usr/local/nvs:/usr/local/share/nvm/current/bin:/usr/local/hugo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/share/dotnet'
+[2026-07-30T11:56:19.319Z] Start: Run in container: mkdir -p '/workspaces/.codespaces/.persistedshare/devcontainers-cli/cache' && cat > '/workspaces/.codespaces/.persistedshare/devcontainers-cli/cache/env-loginInteractiveShell.json' << 'envJSON'
+[2026-07-30T11:56:19.408Z] 
+[2026-07-30T11:56:19.408Z] 
+[2026-07-30T11:56:19.408Z] Stop (89 ms): Run in container: mkdir -p '/workspaces/.codespaces/.persistedshare/devcontainers-cli/cache' && cat > '/workspaces/.codespaces/.persistedshare/devcontainers-cli/cache/env-loginInteractiveShell.json' << 'envJSON'
+[2026-07-30T11:56:19.410Z] Start: Run in container:
+[2026-07-30T11:56:19.816Z] *
+* Visual Studio Code Server
+*
+* By using the software, you agree to
+* the Visual Studio Code Server License Terms (https://aka.ms/vscode-server-license) and
+* the Microsoft Privacy Statement (https://privacy.microsoft.com/en-US/privacystatement).
+*
+[2026-07-30T11:56:19.823Z] Server bound to 127.0.0.1:45999 (IPv4)
+Extension host agent listening on 45999
+
+[2026-07-30T11:56:19.824Z] Stop (1955 ms): Starting VS Code Server
+[2026-07-30T11:56:19.824Z] Start: Run in container: echo 45999 >'/home/codespace/.vscode-remote/data/Machine/.devport-e4c7e7b1d6d060162f4aa7f8225271b67ce1df75'
+[2026-07-30T11:56:19.827Z] 
+[2026-07-30T11:56:19.828Z] 
+[2026-07-30T11:56:19.828Z] Stop (4 ms): Run in container: echo 45999 >'/home/codespace/.vscode-remote/data/Machine/.devport-e4c7e7b1d6d060162f4aa7f8225271b67ce1df75'
+[2026-07-30T11:56:19.828Z] Stop (10561 ms): Resolving Remote for VSC start
+[2026-07-30T11:56:20.024Z] [11:56:19] Remote configuration data at /home/codespace/.vscode-remote
+[11:56:19] process arguments: {
+  _: [],
+  host: '127.0.0.1',
+  port: '0',
+  'connection-token-file': '/home/codespace/.vscode-remote/data/Machine/.connection-token-e4c7e7b1d6d060162f4aa7f8225271b67ce1df75',
+  'without-connection-token': false,
+  'disable-websocket-compression': false,
+  'print-startup-performance': false,
+  'print-ip-address': false,
+  'accept-server-license-terms': ********,
+  'server-data-dir': '/home/codespace/.vscode-remote',
+  'enable-smoke-test-driver': false,
+  'disable-telemetry': false,
+  'disable-experiments': false,
+  'disable-workspace-trust': false,
+  log: [ 'trace' ],
+  'force-disable-user-env': ********,
+  'enable-sync': false,
+  'use-test-resolver': false,
+  'extensions-download-dir': '/home/codespace/.vscode-remote/extensionsCache',
+  'install-builtin-extension': [
+    'GitHub.vscode-pull-request-github',
+    'github.github-vscode-theme',
+    'github.codespaces'
+  ],
+  'update-extensions': false,
+  'list-extensions': false,
+  'show-versions': false,
+  force: false,
+  'do-not-sync': ********,
+  'do-not-include-pack-dependencies': false,
+  'pre-release': false,
+  'start-server': ********,
+  'enable-remote-auto-shutdown': ********,
+  'remote-auto-shutdown-without-delay': false,
+  'use-host-proxy': false,
+  'without-browser-env-var': false,
+  help: false,
+  version: false,
+  'user-data-dir': '/home/codespace/.vscode-remote/data',
+  'builtin-extensions-dir': '/vscode/bin/linux-x64/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75/extensions',
+  'extensions-dir': '/home/codespace/.vscode-remote/extensions',
+  logsPath: '/home/codespace/.vscode-remote/data/logs/20260730T115619'
+}
+[11:56:19] 
+
+
+
+
+[2026-07-30T11:56:20.026Z] Ignoring option 'skip-requirements-check': not supported for server.
+[2026-07-30T11:56:20.155Z] [11:56:20] [File Watcher (node.js)] Request to start watching: /home/codespace/.vscode-remote/data/Machine (excludes: <none>, includes: <all>, filter: <none>, correlationId: <none>),/home/codespace/.vscode-remote/data/Machine/settings.json (excludes: <none>, includes: <all>, filter: <none>, correlationId: <none>)
+[2026-07-30T11:56:20.197Z] [11:56:20] [File Watcher (node.js)] Started watching: '/home/codespace/.vscode-remote/data/Machine'
+[2026-07-30T11:56:20.226Z] [11:56:20] [File Watcher (node.js)] Started watching: '/home/codespace/.vscode-remote/data/Machine/settings.json'
+[2026-07-30T11:56:20.245Z] [reconnection-grace-time] No CLI argument provided, using default: 10800000ms (10800s)
+[2026-07-30T11:56:20.253Z] [11:56:20] ServerLifetime: scheduling shutdown timer
+[2026-07-30T11:56:20.254Z] [11:56:20] [AgentHostChannel] Registered unavailable IPC channel 'agentHostProxy': no --agent-host-bridge-port / --agent-host-bridge-path set.
+[2026-07-30T11:56:20.257Z] [11:56:20] Installing builtin extensions passed via args...
+[11:56:20] Started scanning system extensions
+[2026-07-30T11:56:20.260Z] [11:56:20] Started scanning user extensions ra {
+  scheme: 'file',
+  authority: '',
+  path: '/home/codespace/.vscode-remote/extensions/extensions.json',
+  query: '',
+  fragment: '',
+  _formatted: 'file:///home/codespace/.vscode-remote/extensions/extensions.json',
+  _fsPath: null
+}
+[2026-07-30T11:56:20.274Z] [11:56:20] Extension host agent started.
+[2026-07-30T11:56:20.353Z] [11:56:20] [File Watcher (node.js)] Request to start watching: /home/codespace/.vscode-remote/extensions (excludes: <none>, includes: <all>, filter: <none>, correlationId: <none>)
+[2026-07-30T11:56:20.358Z] [11:56:20] Started initializing default profile extensions in extensions installation folder. file:///home/codespace/.vscode-remote/extensions
+[2026-07-30T11:56:20.402Z] [11:56:20] Deleting from cache /home/codespace/.vscode-remote/extensionsCache/ms-azuretools.vscode-docker-2.0.0
+[11:56:20] Deleting from cache /home/codespace/.vscode-remote/extensionsCache/dbaeumer.vscode-eslint-3.0.34
+[2026-07-30T11:56:20.403Z] [11:56:20] Deleting from cache /home/codespace/.vscode-remote/extensionsCache/github.github-vscode-theme-6.3.5
+[11:56:20] Deleting from cache /home/codespace/.vscode-remote/extensionsCache/ms-vscode-remote.remote-wsl-0.104.3
+[2026-07-30T11:56:20.404Z] [11:56:20] [File Watcher (node.js)] Started watching: '/home/codespace/.vscode-remote/extensions'
+[2026-07-30T11:56:20.481Z] [11:56:20] ComputeTargetPlatform: linux-x64
+[2026-07-30T11:56:20.564Z] [11:56:20] [File Watcher (node.js)] [raw] ["rename"] extensions.json
+[2026-07-30T11:56:20.565Z] [11:56:20] [File Watcher (node.js)] [raw] ["change"] extensions.json
+[2026-07-30T11:56:20.566Z] [11:56:20] [File Watcher (node.js)] [ADDED] /home/codespace/.vscode-remote/extensions/extensions.json
+[2026-07-30T11:56:20.664Z] [11:56:20] [File Watcher (node.js)]  >> normalized [ADDED] /home/codespace/.vscode-remote/extensions/extensions.json
+[2026-07-30T11:56:20.669Z] [11:56:20] [File Watcher (node.js)] [CHANGED] /home/codespace/.vscode-remote/extensions/extensions.json
+[2026-07-30T11:56:20.741Z] [11:56:20] Scanned system extensions: 35
+[2026-07-30T11:56:20.743Z] [11:56:20] Completed initializing default profile extensions in extensions installation folder. file:///home/codespace/.vscode-remote/extensions
+[2026-07-30T11:56:20.748Z] [11:56:20] [File Watcher (node.js)]  >> normalized [CHANGED] /home/codespace/.vscode-remote/extensions/extensions.json
+[2026-07-30T11:56:20.752Z] [11:56:20] [File Watcher (node.js)] Request to start watching: /home/codespace/.vscode-remote/extensions/extensions.json (excludes: <none>, includes: <all>, filter: <none>, correlationId: <none>)
+[2026-07-30T11:56:20.754Z] [11:56:20] Scanned user extensions: 0
+[2026-07-30T11:56:20.786Z] [11:56:20] ComputeTargetPlatform: linux-x64
+[2026-07-30T11:56:20.788Z] [11:56:20] [File Watcher (node.js)] Started watching: '/home/codespace/.vscode-remote/extensions/extensions.json'
+[2026-07-30T11:56:21.042Z] (node:2207) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[2026-07-30T11:56:21.513Z] [11:56:21] [127.0.0.1][3b58c78f][ExtensionHostConnection] - startParams language: zh-cn
+[11:56:21] [127.0.0.1][3b58c78f][ExtensionHostConnection] - startParams env: {}
+[11:56:21] [127.0.0.1][3b58c78f][ExtensionHostConnection] New connection established.
+[2026-07-30T11:56:21.516Z] [11:56:21] ServerLifetime: consumer 'ExtensionHost:3b58c78f' active (total: 1)
+[11:56:21] ServerLifetime: cancelling shutdown timer
+[11:56:21] [127.0.0.1][3b58c78f][ExtensionHostConnection] Starting extension host process...
+[11:56:21] [127.0.0.1][6891c378][ManagementConnection] New connection established.
+[2026-07-30T11:56:21.518Z] [11:56:21] resolveShellEnv(): skipped (--force-disable-user-env)
+[11:56:21] [reconnection-grace-time] Setting VSCODE_RECONNECTION_GRACE_TIME env var for extension host: 10800000ms (10800s)
+[2026-07-30T11:56:21.536Z] [11:56:21] [127.0.0.1][3b58c78f][ExtensionHostConnection] <2265> Launched Extension Host Process.
+[2026-07-30T11:56:21.892Z] [11:56:21] [127.0.0.1][3b58c78f][ExtensionHostConnection] <2265> [reconnection-grace-time] Extension host: read VSCODE_RECONNECTION_GRACE_TIME=10800000ms (10800s)
+
+[2026-07-30T11:56:22.052Z] [11:56:22] [reconnection-grace-time] Server sending grace time to client: 10800000ms (10800s)
+[11:56:22] ExtensionManagementService.updateControlCache
+[11:56:22] Started scanning system extensions
+[11:56:22] Started scanning user extensions ra {
+  scheme: 'file',
+  authority: '',
+  path: '/home/codespace/.vscode-remote/extensions/extensions.json',
+  query: '',
+  fragment: '',
+  _formatted: 'file:///home/codespace/.vscode-remote/extensions/extensions.json',
+  _fsPath: '/home/codespace/.vscode-remote/extensions/extensions.json'
+}
+[11:56:22] Started scanning user extensions ra {
+  scheme: 'file',
+  authority: '',
+  path: '/home/codespace/.vscode-remote/extensions/extensions.json',
+  query: '',
+  fragment: '',
+  _formatted: 'file:///home/codespace/.vscode-remote/extensions/extensions.json',
+  _fsPath: '/home/codespace/.vscode-remote/extensions/extensions.json'
+}
+[11:56:22] [Marketplace] Setting manifest available
+[2026-07-30T11:56:22.053Z] [11:56:22] resolveShellEnv(): skipped (--force-disable-user-env)
+[2026-07-30T11:56:22.054Z] [11:56:22] resolveShellEnv(): skipped (--force-disable-user-env)
+[11:56:22] resolveShellEnv(): skipped (--force-disable-user-env)
+[11:56:22] resolveShellEnv(): skipped (--force-disable-user-env)
+[2026-07-30T11:56:22.056Z] [11:56:22] #1: https://main.vscode-cdn.net/extensions/marketplace.json - begin GET VC { original: {}, headers: [Object: null prototype] {} }
+[2026-07-30T11:56:22.057Z] [11:56:22] #2: https://marketplace.visualstudio.com/_apis/public/gallery/vscode/github/vscode-pull-request-github/latest - begin GET VC {
+  original: {
+    'X-Market-Client-Id': 'VSCode 1.131.0',
+    'User-Agent': 'VSCode 1.131.0 (Code)',
+    'X-Market-User-Id': '2e524d7d-8915-4a87-b443-fb9f4df8c87f',
+    'VSCode-SessionId': 'c0bfb49ff48ccbdfcf4a92f7a1fbc7af95eecd6fca1a2fc628f4c59f98b2435b',
+    'Content-Type': 'application/json',
+    Accept: 'application/json;api-version=7.2-preview',
+    'Accept-Encoding': 'gzip'
+  },
+  headers: [Object: null prototype] {
+    'X-Market-Client-Id': 'VSCode 1.131.0',
+    'User-Agent': 'VSCode 1.131.0 (Code)',
+    'X-Market-User-Id': '2e524d7d-8915-4a87-b443-fb9f4df8c87f',
+    'VSCode-SessionId': 'c0bfb49ff48ccbdfcf4a92f7a1fbc7af95eecd6fca1a2fc628f4c59f98b2435b',
+    'Content-Type': 'application/json',
+    Accept: 'application/json;api-version=7.2-preview',
+    'Accept-Encoding': 'gzip'
+  }
+}
+[2026-07-30T11:56:22.058Z] [11:56:22] #3: https://marketplace.visualstudio.com/_apis/public/gallery/vscode/github/github-vscode-theme/latest - begin GET VC {
+  original: {
+    'X-Market-Client-Id': 'VSCode 1.131.0',
+    'User-Agent': 'VSCode 1.131.0 (Code)',
+    'X-Market-User-Id': '2e524d7d-8915-4a87-b443-fb9f4df8c87f',
+    'VSCode-SessionId': 'c0bfb49ff48ccbdfcf4a92f7a1fbc7af95eecd6fca1a2fc628f4c59f98b2435b',
+    'Content-Type': 'application/json',
+    Accept: 'application/json;api-version=7.2-preview',
+    'Accept-Encoding': 'gzip'
+  },
+  headers: [Object: null prototype] {
+    'X-Market-Client-Id': 'VSCode 1.131.0',
+    'User-Agent': 'VSCode 1.131.0 (Code)',
+    'X-Market-User-Id': '2e524d7d-8915-4a87-b443-fb9f4df8c87f',
+    'VSCode-SessionId': 'c0bfb49ff48ccbdfcf4a92f7a1fbc7af95eecd6fca1a2fc628f4c59f98b2435b',
+    'Content-Type': 'application/json',
+    Accept: 'application/json;api-version=7.2-preview',
+    'Accept-Encoding': 'gzip'
+  }
+}
+[11:56:22] #4: https://marketplace.visualstudio.com/_apis/public/gallery/vscode/github/codespaces/latest - begin GET VC {
+  original: {
+    'X-Market-Client-Id': 'VSCode 1.131.0',
+    'User-Agent': 'VSCode 1.131.0 (Code)',
+    'X-Market-User-Id': '2e524d7d-8915-4a87-b443-fb9f4df8c87f',
+    'VSCode-SessionId': 'c0bfb49ff48ccbdfcf4a92f7a1fbc7af95eecd6fca1a2fc628f4c59f98b2435b',
+    'Content-Type': 'application/json',
+    Accept: 'application/json;api-version=7.2-preview',
+    'Accept-Encoding': 'gzip'
+  },
+  headers: [Object: null prototype] {
+    'X-Market-Client-Id': 'VSCode 1.131.0',
+    'User-Agent': 'VSCode 1.131.0 (Code)',
+    'X-Market-User-Id': '2e524d7d-8915-4a87-b443-fb9f4df8c87f',
+    'VSCode-SessionId': 'c0bfb49ff48ccbdfcf4a92f7a1fbc7af95eecd6fca1a2fc628f4c59f98b2435b',
+    'Content-Type': 'application/json',
+    Accept: 'application/json;api-version=7.2-preview',
+    'Accept-Encoding': 'gzip'
+  }
+}
+[2026-07-30T11:56:22.074Z] [11:56:22] AbstractMcpResourceManagementService#populateLocalServers file:///home/codespace/.vscode-remote/data/User/mcp.json
+[2026-07-30T11:56:22.076Z] [11:56:22] Log level changed to info
+[2026-07-30T11:56:22.702Z] [11:56:22] Installing builtin extension 'github.vscode-pull-request-github'...
+[2026-07-30T11:56:22.707Z] [11:56:22] Installing builtin extension 'github.github-vscode-theme'...
+[2026-07-30T11:56:22.708Z] [11:56:22] Installing builtin extension 'github.codespaces'...
+[2026-07-30T11:56:22.713Z] [11:56:22] Getting Manifest... github.vscode-pull-request-github
+[11:56:22] Getting Manifest... github.github-vscode-theme
+[11:56:22] Getting Manifest... github.codespaces
+[2026-07-30T11:56:23.602Z] [11:56:23] Installing extension: github.codespaces {
+  isMachineScoped: ********,
+  installPreReleaseVersion: false,
+  isBuiltin: ********,
+  installGivenVersion: false,
+  isApplicationScoped: ********,
+  profileLocation: ra {
+    scheme: 'file',
+    authority: '',
+    path: '/home/codespace/.vscode-remote/extensions/extensions.json',
+    query: '',
+    fragment: '',
+    _formatted: 'file:///home/codespace/.vscode-remote/extensions/extensions.json',
+    _fsPath: '/home/codespace/.vscode-remote/extensions/extensions.json'
+  },
+  productVersion: { version: '1.131.0', date: '2026-07-28T10:51:25Z' }
+}
+[2026-07-30T11:56:23.605Z] [11:56:23] Installing extension: github.github-vscode-theme {
+  isMachineScoped: ********,
+  installPreReleaseVersion: false,
+  isBuiltin: ********,
+  installGivenVersion: false,
+  isApplicationScoped: ********,
+  profileLocation: ra {
+    scheme: 'file',
+    authority: '',
+    path: '/home/codespace/.vscode-remote/extensions/extensions.json',
+    query: '',
+    fragment: '',
+    _formatted: 'file:///home/codespace/.vscode-remote/extensions/extensions.json',
+    _fsPath: '/home/codespace/.vscode-remote/extensions/extensions.json'
+  },
+  productVersion: { version: '1.131.0', date: '2026-07-28T10:51:25Z' }
+}
+[2026-07-30T11:56:23.607Z] [11:56:23] Installing extension: github.vscode-pull-request-github {
+  isMachineScoped: ********,
+  installPreReleaseVersion: false,
+  isBuiltin: ********,
+  installGivenVersion: false,
+  isApplicationScoped: ********,
+  profileLocation: ra {
+    scheme: 'file',
+    authority: '',
+    path: '/home/codespace/.vscode-remote/extensions/extensions.json',
+    query: '',
+    fragment: '',
+    _formatted: 'file:///home/codespace/.vscode-remote/extensions/extensions.json',
+    _fsPath: '/home/codespace/.vscode-remote/extensions/extensions.json'
+  },
+  productVersion: { version: '1.131.0', date: '2026-07-28T10:51:25Z' }
+}
+[2026-07-30T11:56:30.765Z] [11:56:30] Extension signature verification result for github.github-vscode-theme: Success. Internal Code: 0. Executed: ********. Duration: 5682ms.
+[2026-07-30T11:56:30.984Z] [11:56:30] Extension signature verification result for github.codespaces: Success. Internal Code: 0. Executed: ********. Duration: 6254ms.
+[2026-07-30T11:56:31.198Z] [11:56:31] Extracted extension to file:///home/codespace/.vscode-remote/extensions/github.github-vscode-theme-6.3.5: github.github-vscode-theme
+[2026-07-30T11:56:31.236Z] [11:56:31] Renamed to /home/codespace/.vscode-remote/extensions/github.github-vscode-theme-6.3.5
+[2026-07-30T11:56:31.392Z] [11:56:31] Extension signature verification result for github.vscode-pull-request-github: Success. Internal Code: 0. Executed: ********. Duration: 6218ms.
+[2026-07-30T11:56:32.303Z] [11:56:32] Extracted extension to file:///home/codespace/.vscode-remote/extensions/github.vscode-pull-request-github-0.162.0: github.vscode-pull-request-github
+[2026-07-30T11:56:32.360Z] [11:56:32] Renamed to /home/codespace/.vscode-remote/extensions/github.vscode-pull-request-github-0.162.0
+[2026-07-30T11:56:32.600Z] [11:56:32] Extracted extension to file:///home/codespace/.vscode-remote/extensions/github.codespaces-1.18.15: github.codespaces
+[2026-07-30T11:56:32.677Z] [11:56:32] Renamed to /home/codespace/.vscode-remote/extensions/github.codespaces-1.18.15
+[2026-07-30T11:56:32.728Z] [11:56:32] Extension installed successfully: github.github-vscode-theme file:///home/codespace/.vscode-remote/extensions/extensions.json
+[2026-07-30T11:56:32.728Z] [11:56:32] Extension installed successfully: github.vscode-pull-request-github file:///home/codespace/.vscode-remote/extensions/extensions.json
+[2026-07-30T11:56:32.729Z] [11:56:32] Extension installed successfully: github.codespaces file:///home/codespace/.vscode-remote/extensions/extensions.json
+[2026-07-30T11:56:32.733Z] [11:56:32] Extension 'github.github-vscode-theme' v6.3.5 was successfully installed.
+[2026-07-30T11:56:32.734Z] [11:56:32] Extension 'github.vscode-pull-request-github' v0.162.0 was successfully installed.
+[2026-07-30T11:56:32.734Z] [11:56:32] Extension 'github.codespaces' v1.18.15 was successfully installed.
+[2026-07-30T11:56:32.919Z] [11:56:32] Installing extensions...
+[2026-07-30T11:56:33.092Z] [11:56:33] Installing extension 'ms-ceintl.vscode-language-pack-zh-hans'...
+[11:56:33] Getting Manifest... ms-ceintl.vscode-language-pack-zh-hans
+[2026-07-30T11:56:33.224Z] [11:56:33] Installing extension: ms-ceintl.vscode-language-pack-zh-hans {
+  isMachineScoped: ********,
+  isBuiltin: false,
+  installPreReleaseVersion: undefined,
+  installGivenVersion: false,
+  isApplicationScoped: ********,
+  profileLocation: ra {
+    scheme: 'file',
+    authority: '',
+    path: '/home/codespace/.vscode-remote/extensions/extensions.json',
+    query: '',
+    fragment: '',
+    _formatted: 'file:///home/codespace/.vscode-remote/extensions/extensions.json',
+    _fsPath: '/home/codespace/.vscode-remote/extensions/extensions.json'
+  },
+  productVersion: { version: '1.131.0', date: '2026-07-28T10:51:25Z' }
+}
+[2026-07-30T11:56:36.020Z] [11:56:36] Extension signature verification result for ms-ceintl.vscode-language-pack-zh-hans: Success. Internal Code: 0. Executed: ********. Duration: 2008ms.
+[2026-07-30T11:56:36.313Z] [11:56:36] Extracted extension to file:///home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717: ms-ceintl.vscode-language-pack-zh-hans
+[2026-07-30T11:56:36.502Z] [11:56:36] Renamed to /home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717
+[2026-07-30T11:56:36.522Z] [11:56:36] Adding language packs from the extension ms-ceintl.vscode-language-pack-zh-hans
+[2026-07-30T11:56:36.876Z] [11:56:36] Extension installed successfully: ms-ceintl.vscode-language-pack-zh-hans file:///home/codespace/.vscode-remote/extensions/extensions.json
+[2026-07-30T11:56:36.876Z] [11:56:36] Extension 'ms-ceintl.vscode-language-pack-zh-hans' v1.131.2026072717 was successfully installed.
+[2026-07-30T11:57:01.027Z] @microsoft/vscode-dev-containers-cli 0.95.0.
+[2026-07-30T11:57:01.027Z] Start: Resolving Remote for VSC start
+[2026-07-30T11:57:01.030Z] Start: Run: docker ps -q -a --filter label=Type=codespaces
+[2026-07-30T11:57:01.072Z] Stop (42 ms): Run: docker ps -q -a --filter label=Type=codespaces
+[2026-07-30T11:57:01.074Z] Start: Run: docker inspect --type container 8959de228b49
+[2026-07-30T11:57:01.108Z] Stop (34 ms): Run: docker inspect --type container 8959de228b49
+[2026-07-30T11:57:01.112Z] Start: Inspecting container
+[2026-07-30T11:57:01.112Z] Stop (0 ms): Inspecting container
+[2026-07-30T11:57:01.114Z] Start: Run in container: /bin/sh
+[2026-07-30T11:57:01.118Z] Start: Run in container: uname -m
+[2026-07-30T11:57:01.343Z] x86_64
+[2026-07-30T11:57:01.343Z] 
+[2026-07-30T11:57:01.343Z] Stop (225 ms): Run in container: uname -m
+[2026-07-30T11:57:01.343Z] Start: Run in container: (cat /etc/os-release || cat /usr/lib/os-release) 2>/dev/null
+[2026-07-30T11:57:01.359Z] PRETTY_NAME="Ubuntu 24.04.4 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.4 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+[2026-07-30T11:57:01.360Z] 
+[2026-07-30T11:57:01.360Z] Stop (17 ms): Run in container: (cat /etc/os-release || cat /usr/lib/os-release) 2>/dev/null
+[2026-07-30T11:57:01.361Z] Start: Run in container:  (command -v getent >/dev/null 2>&1 && getent passwd 'codespace' || grep -E '^codespace|^[^:]*:[^:]*:codespace:' /etc/passwd || ********)
+[2026-07-30T11:57:01.379Z] Stop (18 ms): Run in container:  (command -v getent >/dev/null 2>&1 && getent passwd 'codespace' || grep -E '^codespace|^[^:]*:[^:]*:codespace:' /etc/passwd || ********)
+[2026-07-30T11:57:01.381Z] Start: Run in container: test -d '/home/codespace/.vscode-remote'
+[2026-07-30T11:57:01.388Z] 
+[2026-07-30T11:57:01.390Z] 
+[2026-07-30T11:57:01.390Z] Stop (9 ms): Run in container: test -d '/home/codespace/.vscode-remote'
+[2026-07-30T11:57:01.392Z] Start: Run in container: test ! -f '/home/codespace/.vscode-remote/data/Machine/.writeMachineSettingsMarker' && set -o noclobber && mkdir -p '/home/codespace/.vscode-remote/data/Machine' && { > '/home/codespace/.vscode-remote/data/Machine/.writeMachineSettingsMarker' ; } 2> /dev/null
+[2026-07-30T11:57:01.394Z] 
+[2026-07-30T11:57:01.394Z] 
+[2026-07-30T11:57:01.394Z] Exit code 1
+[2026-07-30T11:57:01.394Z] Stop (2 ms): Run in container: test ! -f '/home/codespace/.vscode-remote/data/Machine/.writeMachineSettingsMarker' && set -o noclobber && mkdir -p '/home/codespace/.vscode-remote/data/Machine' && { > '/home/codespace/.vscode-remote/data/Machine/.writeMachineSettingsMarker' ; } 2> /dev/null
+[2026-07-30T11:57:01.395Z] Start: Run in container: cat /home/codespace/.vscode-remote/data/Machine/settings.json
+[2026-07-30T11:57:01.408Z] {
+	"go.toolsManagement.checkForUpdates": "local",
+	"go.useLanguageServer": ********,
+	"go.gopath": "/go",
+	"python.defaultInterpreterPath": "/home/codespace/.python/current/bin/python3",
+	"jupyter.kernels.filter": [
+		{
+			"path": "/opt/conda/bin/python",
+			"type": "pythonEnvironment"
+		},
+		{
+			"path": "/bin/python2",
+			"type": "pythonEnvironment"
+		},
+		{
+			"path": "/usr/bin/python2",
+			"type": "pythonEnvironment"
+		},
+		{
+			"path": "/usr/local/python/current/bin/python3",
+			"type": "pythonEnvironment"
+		},
+		{
+			"path": "/usr/local/python/current/bin/python",
+			"type": "pythonEnvironment"
+		},
+		{
+			"path": "/usr/bin/python3",
+			"type": "pythonEnvironment"
+		},
+		{
+			"path": "/bin/python3",
+			"type": "pythonEnvironment"
+		}
+	],
+	"lldb.executable": "/usr/bin/lldb",
+	"github.copilot.chat.codeGeneration.instructions": [
+		{
+			"text": "This workspace is in a dev container running on \"Ubuntu 24.04.4 LTS\".\n\nUse `\"$BROWSER\" <url>` to open a webpage in the host's default browser.\n\nSome of the command line tools available on the `PATH`: `apt`, `dpkg`, `docker`, `git`, `gh`, `kubectl`, `curl`, `wget`, `ssh`, `scp`, `rsync`, `gpg`, `ps`, `lsof`, `netstat`, `top`, `tree`, `find`, `grep`, `zip`, `unzip`, `tar`, `gzip`, `bzip2`, `xz`"
+		}
+	]
+}
+[2026-07-30T11:57:01.409Z] 
+[2026-07-30T11:57:01.409Z] Stop (14 ms): Run in container: cat /home/codespace/.vscode-remote/data/Machine/settings.json
+[2026-07-30T11:57:01.411Z] Start: Run in container: test ! -f '/home/codespace/.vscode-remote/data/Machine/.writeMachineMCPConfigMarker' && set -o noclobber && mkdir -p '/home/codespace/.vscode-remote/data/Machine' && { > '/home/codespace/.vscode-remote/data/Machine/.writeMachineMCPConfigMarker' ; } 2> /dev/null
+[2026-07-30T11:57:01.415Z] 
+[2026-07-30T11:57:01.415Z] 
+[2026-07-30T11:57:01.415Z] Exit code 1
+[2026-07-30T11:57:01.415Z] Stop (4 ms): Run in container: test ! -f '/home/codespace/.vscode-remote/data/Machine/.writeMachineMCPConfigMarker' && set -o noclobber && mkdir -p '/home/codespace/.vscode-remote/data/Machine' && { > '/home/codespace/.vscode-remote/data/Machine/.writeMachineMCPConfigMarker' ; } 2> /dev/null
+[2026-07-30T11:57:01.418Z] Start: Run in container: test -d '/home/codespace/.vscode-remote/bin/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75'
+[2026-07-30T11:57:01.422Z] 
+[2026-07-30T11:57:01.423Z] 
+[2026-07-30T11:57:01.423Z] Stop (5 ms): Run in container: test -d '/home/codespace/.vscode-remote/bin/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75'
+[2026-07-30T11:57:01.423Z] Start: Run in container: test -d '/vscode/bin/linux-x64/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75'
+[2026-07-30T11:57:01.428Z] 
+[2026-07-30T11:57:01.428Z] 
+[2026-07-30T11:57:01.428Z] Stop (5 ms): Run in container: test -d '/vscode/bin/linux-x64/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75'
+[2026-07-30T11:57:01.429Z] Start: Run in container: /bin/sh
+[2026-07-30T11:57:01.443Z] Start: Run in container: test -x '/home/codespace/.vscode-remote/bin/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75/bin/helpers/check-requirements.sh'
+[2026-07-30T11:57:01.445Z] Start: Run in container: touch '/vscode/bin/linux-x64/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75'
+[2026-07-30T11:57:01.448Z] 
+[2026-07-30T11:57:01.448Z] 
+[2026-07-30T11:57:01.448Z] Stop (5 ms): Run in container: test -x '/home/codespace/.vscode-remote/bin/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75/bin/helpers/check-requirements.sh'
+[2026-07-30T11:57:01.448Z] Start: Run in container: '/home/codespace/.vscode-remote/bin/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75/bin/helpers/check-requirements.sh'
+[2026-07-30T11:57:01.741Z] 
+[2026-07-30T11:57:01.742Z] 
+[2026-07-30T11:57:01.743Z] Stop (298 ms): Run in container: touch '/vscode/bin/linux-x64/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75'
+[2026-07-30T11:57:01.996Z] 
+[2026-07-30T11:57:01.998Z] 
+[2026-07-30T11:57:01.998Z] Stop (550 ms): Run in container: '/home/codespace/.vscode-remote/bin/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75/bin/helpers/check-requirements.sh'
+[2026-07-30T11:57:01.998Z] userEnvProbe: loginInteractiveShell (default)
+[2026-07-30T11:57:02.001Z] Start: Run in container: test -f '/workspaces/.codespaces/.persistedshare/devcontainers-cli/cache/env-loginInteractiveShell.json'
+[2026-07-30T11:57:02.009Z] 
+[2026-07-30T11:57:02.010Z] 
+[2026-07-30T11:57:02.010Z] Stop (9 ms): Run in container: test -f '/workspaces/.codespaces/.persistedshare/devcontainers-cli/cache/env-loginInteractiveShell.json'
+[2026-07-30T11:57:02.010Z] Start: Run in container: for pid in `cd /proc && ls -d [0-9]*`; do { echo $pid ; readlink /proc/$pid/cwd || echo ; readlink /proc/$pid/ns/mnt || echo ; cat /proc/$pid/stat | tr "
+[2026-07-30T11:57:02.798Z] Stop (788 ms): Run in container: for pid in `cd /proc && ls -d [0-9]*`; do { echo $pid ; readlink /proc/$pid/cwd || echo ; readlink /proc/$pid/ns/mnt || echo ; cat /proc/$pid/stat | tr "
+[2026-07-30T11:57:02.798Z] Start: Run in container: cat '/workspaces/.codespaces/.persistedshare/devcontainers-cli/cache/env-loginInteractiveShell.json'
+[2026-07-30T11:57:02.806Z] {
+	"SHELL": "/bin/bash",
+	"NUGET_XMLDOC_MODE": "skip",
+	"NVM_INC": "/usr/local/share/nvm/versions/node/v24.14.0/include/node",
+	"rvm_prefix": "/usr/local",
+	"HOSTNAME": "codespaces-758b98",
+	"JAVA_ROOT": "/home/codespace/java",
+	"JAVA_HOME": "/usr/local/sdkman/candidates/java/current",
+	"DOTNET_ROOT": "/usr/share/dotnet",
+	"CODESPACES": "********",
+	"GRADLE_HOME": "/usr/local/sdkman/candidates/gradle/current",
+	"PYTHON_ROOT": "/home/codespace/.python",
+	"rvm_stored_umask": "0022",
+	"NVS_DIR": "/usr/local/nvs",
+	"NVS_OS": "linux",
+	"DOTNET_SKIP_FIRST_TIME_EXPERIENCE": "1",
+	"MY_RUBY_HOME": "/usr/local/rvm/rubies/ruby-3.4.7",
+	"NVS_USE_XZ": "1",
+	"SDKMAN_CANDIDATES_DIR": "/usr/local/sdkman/candidates",
+	"SDKMAN_BROKER_API": "https://broker.sdkman.io",
+	"RUBY_VERSION": "ruby-3.4.7",
+	"PIPX_BIN_DIR": "/usr/local/py-utils/bin",
+	"rvm_version": "1.29.12 (latest)",
+	"ORYX_DIR": "/usr/local/oryx",
+	"rvm_user_install_flag": "0",
+	"ContainerVersion": "13",
+	"HUGO_ROOT": "/home/codespace/.hugo",
+	"NPM_GLOBAL": "/home/codespace/.npm-global",
+	"HOME": "/home/codespace",
+	"LANG": "C.UTF-8",
+	"LS_COLORS": "",
+	"DYNAMIC_INSTALL_ROOT_DIR": "/opt",
+	"NVM_SYMLINK_CURRENT": "********",
+	"PHP_PATH": "/usr/local/php/current",
+	"DEBIAN_FLAVOR": "focal-scm",
+	"PHP_ROOT": "/home/codespace/.php",
+	"ORYX_ENV_TYPE": "vsonline-present",
+	"HUGO_DIR": "/usr/local/hugo/bin",
+	"DOCKER_BUILDKIT": "1",
+	"GOROOT": "/usr/local/go",
+	"SHELL_LOGGED_IN": "********",
+	"PYTHON_PATH": "/usr/local/python/current",
+	"NVM_DIR": "/usr/local/share/nvm",
+	"rvm_bin_path": "/usr/local/rvm/bin",
+	"GEM_PATH": "/usr/local/rvm/gems/ruby-3.4.7:/usr/local/rvm/gems/ruby-3.4.7@global",
+	"GEM_HOME": "/usr/local/rvm/gems/ruby-3.4.7",
+	"LESSCLOSE": "/usr/bin/lesspipe %s %s",
+	"NVS_ROOT": "/usr/local/nvs",
+	"LESSOPEN": "| /usr/bin/lesspipe %s",
+	"USER": "codespace",
+	"NODE_ROOT": "/home/codespace/nvm",
+	"PYTHONIOENCODING": "UTF-8",
+	"NVS_HOME": "/usr/local/nvs",
+	"PIPX_HOME": "/usr/local/py-utils",
+	"rvm_loaded_flag": "1",
+	"CONDA_SCRIPT": "/opt/conda/etc/profile.d/conda.sh",
+	"MAVEN_HOME": "/usr/local/sdkman/candidates/maven/current",
+	"SDKMAN_DIR": "/usr/local/sdkman",
+	"SHLVL": "1",
+	"NVM_CD_FLAGS": "",
+	"ORYX_SDK_STORAGE_BASE_URL": "https://oryx-cdn.microsoft.io",
+	"CONDA_DIR": "/opt/conda",
+	"PROMPT_DIRTRIM": "4",
+	"SDKMAN_CANDIDATES_API": "https://api.sdkman.io/2",
+	"DOTNET_RUNNING_IN_CONTAINER": "********",
+	"DOTNET_USE_POLLING_FILE_WATCHER": "********",
+	"ENABLE_DYNAMIC_INSTALL": "********",
+	"MAVEN_ROOT": "/home/codespace/.maven",
+	"ORYX_PREFER_USER_INSTALLED_SDKS": "********",
+	"JUPYTERLAB_PATH": "/home/codespace/.local/bin",
+	"DEBUGINFOD_URLS": "https://debuginfod.ubuntu.com ",
+	"RVM_PATH": "/usr/local/rvm",
+	"RAILS_DEVELOPMENT_HOSTS": ".githubpreview.dev,.preview.********,.********",
+	"RUBY_ROOT": "/home/codespace/.ruby",
+	"RUBY_HOME": "/usr/local/rvm/rubies/default",
+	"PATH": "/home/codespace/.local/bin:/home/codespace/.dotnet:/home/codespace/nvm/current/bin:/home/codespace/.php/current/bin:/home/codespace/.python/current/bin:/home/codespace/java/current/bin:/home/codespace/.ruby/current/bin:/home/codespace/.local/bin:/usr/local/python/current/bin:/usr/local/py-utils/bin:/usr/local/jupyter:/usr/local/oryx:/usr/local/go/bin:/go/bin:/usr/local/sdkman/bin:/usr/local/sdkman/candidates/java/current/bin:/usr/local/sdkman/candidates/gradle/current/bin:/usr/local/sdkman/candidates/maven/current/bin:/usr/local/sdkman/candidates/ant/current/bin:/usr/local/rvm/gems/default/bin:/usr/local/rvm/gems/default@global/bin:/usr/local/rvm/rubies/default/bin:/usr/local/share/rbenv/bin:/usr/local/php/current/bin:/opt/conda/bin:/usr/local/nvs:/usr/local/share/nvm/current/bin:/usr/local/hugo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/share/dotnet:/home/codespace/.dotnet/tools:/usr/local/rvm/bin",
+	"SDKMAN_PLATFORM": "linuxx64",
+	"NVM_BIN": "/usr/local/share/nvm/versions/node/v24.14.0/bin",
+	"IRBRC": "/usr/local/rvm/rubies/ruby-3.4.7/.irbrc",
+	"rvm_path": "/usr/local/rvm",
+	"OLDPWD": "/vscode/bin/linux-x64/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75",
+	"GOPATH": "/go",
+	"BASH_FUNC_nvs%%": "() {  if [ -z \"${NVS_HOME}\" ]; then\n export NVS_HOME=\"${NVS_ROOT}\";\n fi;\n export NVS_POSTSCRIPT=\"${NVS_HOME}/nvs_tmp_$(dd if=/dev/urandom count=1 2> /dev/null | cksum | cut -f1 -d\" \").sh\";\n local NODE_EXE=\"node\";\n if [ \"${NVS_OS}\" = \"win\" ]; then\n NODE_EXE=\"node.exe\";\n fi;\n local NODE_PATH=\"${NVS_HOME}/cache/${NODE_EXE}\";\n if [ ! -f \"${NODE_PATH}\" ]; then\n local NODE_VERSION=\"$(grep '\"bootstrap\" *:' \"${NVS_ROOT}/defaults.json\" | sed -e 's/.*: *\"//' -e 's/\"[^\\n]*//' -e 's/.*\\///')\";\n local NODE_REMOTE=\"$(grep '\"bootstrap\" *:' \"${NVS_ROOT}/defaults.json\" | sed -e 's/.*: *\"//' -e 's/\"[^\\n]*//' -e 's/\\/.*//')\";\n local NODE_BASE_URI=\"$(grep \"\\\"${NODE_REMOTE}\\\" *:\" \"${NVS_ROOT}/defaults.json\" | sed -e 's/.*: *\"//' -e 's/\"[^\\n]*//')\";\n local NODE_ARCHIVE_EXT=\".tar.gz\";\n local TAR_FLAGS=\"-zxvf\";\n if [ \"${NVS_OS}\" = \"win\" ]; then\n NODE_ARCHIVE_EXT=\".7z\";\n else\n if [ \"${NVS_USE_XZ}\" = \"1\" ]; then\n NODE_ARCHIVE_EXT=\".tar.xz\";\n TAR_FLAGS=\"-Jxvf\";\n fi;\n fi;\n local NODE_ARCH=\"$(uname -m | sed -e 's/x86_64/x64/;s/i86pc/x64/;s/i686/x86/;s/aarch64/arm64/')\";\n if [ \"${NVS_OS}\" = \"aix\" ]; then\n NODE_ARCH=\"ppc64\";\n fi;\n local NODE_FULLNAME=\"node-v${NODE_VERSION}-${NVS_OS}-${NODE_ARCH}\";\n local NODE_URI=\"${NODE_BASE_URI}v${NODE_VERSION}/${NODE_FULLNAME}${NODE_ARCHIVE_EXT}\";\n local NODE_ARCHIVE=\"${NVS_HOME}/cache/${NODE_FULLNAME}${NODE_ARCHIVE_EXT}\";\n if [ ! -d \"${NVS_HOME}/cache\" ]; then\n command mkdir -p \"${NVS_HOME}/cache\";\n fi;\n echo \"Downloading bootstrap node from ${NODE_URI}\";\n if type noglob > /dev/null 2>&1; then\n noglob curl -L -# \"${NODE_URI}\" -o \"${NODE_ARCHIVE}\";\n else\n curl -L -# \"${NODE_URI}\" -o \"${NODE_ARCHIVE}\";\n fi;\n if [ ! -f \"${NODE_ARCHIVE}\" ] && [ \"${NODE_ARCHIVE_EXT}\" = \".tar.xz\" ]; then\n NODE_ARCHIVE_EXT=\".tar.gz\";\n TAR_FLAGS=\"-zxvf\";\n NODE_ARCHIVE=\"${NVS_HOME}/cache/${NODE_FULLNAME}${NODE_ARCHIVE_EXT}\";\n echo \"Retry download bootstrap node from ${NODE_URI} in gz format\";\n if type noglob > /dev/null 2>&1; then\n noglob curl -L -# \"${NODE_URI}\" -o \"${NODE_ARCHIVE}\";\n else\n curl -L -# \"${NODE_URI}\" -o \"${NODE_ARCHIVE}\";\n fi;\n fi;\n if [ ! -f \"${NODE_ARCHIVE}\" ]; then\n echo \"Failed to download node binary.\";\n return 1;\n fi;\n if [ \"${NVS_OS}\" = \"win\" ]; then\n \"${NVS_ROOT}/tools/7-Zip/7zr.exe\" e \"-o${NVS_HOME}/cache\" -y \"${NODE_ARCHIVE}\" \"${NODE_FULLNAME}/${NODE_EXE}\" > /dev/null 2>&1;\n else\n if [ \"${NVS_OS}\" = \"aix\" ]; then\n gunzip \"${NODE_ARCHIVE}\" | tar -xvC \"${NVS_HOME}/cache\" \"${NODE_FULLNAME}/bin/${NODE_EXE}\" > /dev/null 2>&1;\n else\n tar $TAR_FLAGS \"${NODE_ARCHIVE}\" -C \"${NVS_HOME}/cache\" \"${NODE_FULLNAME}/bin/${NODE_EXE}\" > /dev/null 2>&1;\n fi;\n mv \"${NVS_HOME}/cache/${NODE_FULLNAME}/bin/${NODE_EXE}\" \"${NVS_HOME}/cache/${NODE_EXE}\" > /dev/null 2>&1;\n rm -r \"${NVS_HOME}/cache/${NODE_FULLNAME}\" > /dev/null 2>&1;\n fi;\n if [ ! -f \"${NODE_PATH}\" ]; then\n echo \"Failed to setup node binary.\";\n return 1;\n fi;\n echo \"\";\n fi;\n local EXIT_CODE=0;\n case \"$@\" in \n \"cd\")\n local DIR=$PWD;\n while [ \"$DIR\" != \"\" -a ! \\( -e \"$DIR/.node-version\" -o -e \"$DIR/.nvmrc\" \\) ]; do\n if [ \"$DIR\" = \"/\" ]; then\n DIR=;\n else\n DIR=$(dirname \"$DIR\");\n fi;\n done;\n if [ \"$DIR\" != \"$NVS_AUTO_DIRECTORY\" ]; then\n command \"${NODE_PATH}\" \"${NVS_ROOT}/lib/index.js\" auto;\n EXIT_CODE=$?;\n fi;\n export NVS_AUTO_DIRECTORY=$DIR\n ;;\n *)\n command \"${NODE_PATH}\" \"${NVS_ROOT}/lib/index.js\" \"$@\";\n EXIT_CODE=$?\n ;;\n esac;\n if [ ${EXIT_CODE} = 2 ]; then\n rm \"${NODE_PATH}\";\n nvs $@;\n fi;\n if [ -f \"${NVS_POSTSCRIPT}\" ]; then\n . \"${NVS_POSTSCRIPT}\";\n command rm \"${NVS_POSTSCRIPT}\";\n unset NVS_POSTSCRIPT;\n fi;\n return $EXIT_CODE\n}",
+	"BASH_FUNC_nvsudo%%": "() {  local NVS_CURRENT=`nvs which`;\n if [ -n \"${NVS_CURRENT}\" ]; then\n NVS_CURRENT=`dirname \"${NVS_CURRENT}\"`;\n fi;\n sudo \"NVS_CURRENT=${NVS_CURRENT}\" \"${NVS_ROOT}/nvs\" $*\n}",
+	"_": "/usr/bin/cat"
+}
+[2026-07-30T11:57:02.806Z] 
+[2026-07-30T11:57:02.806Z] Stop (8 ms): Run in container: cat '/workspaces/.codespaces/.persistedshare/devcontainers-cli/cache/env-loginInteractiveShell.json'
+[2026-07-30T11:57:02.806Z] Start: Run in container: cat '/home/codespace/.vscode-remote/bin/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75/product.json'
+[2026-07-30T11:57:02.815Z] Stop (9 ms): Run in container: cat '/home/codespace/.vscode-remote/bin/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75/product.json'
+[2026-07-30T11:57:02.821Z] Running extension host agents:
+[
+  {
+    "pid": "2198",
+    "ppid": "0",
+    "pgrp": "2198",
+    "cwd": "/vscode/bin/linux-x64/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75",
+    "mntNS": "mnt:[4026532222]",
+    "cmd": "sh /home/codespace/.vscode-remote/bin/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75/bin/code-server --log trace --force-disable-user-env --server-data-dir /home/codespace/.vscode-remote --accept-server-license-terms --host 127.0.0.1 --port 0 --connection-token-file /home/codespace/.vscode-remote/data/Machine/.connection-token-e4c7e7b1d6d060162f4aa7f8225271b67ce1df75 --extensions-download-dir /home/codespace/.vscode-remote/extensionsCache --install-builtin-extension GitHub.vscode-pull-request-github --install-builtin-extension github.github-vscode-theme --install-builtin-extension github.codespaces --do-not-sync --start-server  --enable-remote-auto-shutdown --skip-requirements-check ",
+    "env": {
+      "PATH": "/home/codespace/.local/bin:/home/codespace/.dotnet:/home/codespace/nvm/current/bin:/home/codespace/.php/current/bin:/home/codespace/.python/current/bin:/home/codespace/java/current/bin:/home/codespace/.ruby/current/bin:/home/codespace/.local/bin:/usr/local/python/current/bin:/usr/local/py-utils/bin:/usr/local/jupyter:/usr/local/oryx:/usr/local/go/bin:/go/bin:/usr/local/sdkman/bin:/usr/local/sdkman/candidates/java/current/bin:/usr/local/sdkman/candidates/gradle/current/bin:/usr/local/sdkman/candidates/maven/current/bin:/usr/local/sdkman/candidates/ant/current/bin:/usr/local/rvm/gems/default/bin:/usr/local/rvm/gems/default@global/bin:/usr/local/rvm/rubies/default/bin:/usr/local/share/rbenv/bin:/usr/local/php/current/bin:/opt/conda/bin:/usr/local/nvs:/usr/local/share/nvm/current/bin:/usr/local/hugo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/share/dotnet:/home/codespace/.dotnet/tools:/usr/local/rvm/bin",
+      "HOSTNAME": "codespaces-758b98",
+      "CODESPACES": "********",
+      "ContainerVersion": "13",
+      "LANG": "C.UTF-8",
+      "SHELL": "/bin/bash",
+      "DOCKER_BUILDKIT": "1",
+      "DOTNET_ROOT": "/usr/share/dotnet",
+      "DOTNET_RUNNING_IN_CONTAINER": "********",
+      "DOTNET_USE_POLLING_FILE_WATCHER": "********",
+      "HUGO_DIR": "/usr/local/hugo/bin",
+      "NVM_DIR": "/usr/local/share/nvm",
+      "NVM_SYMLINK_CURRENT": "********",
+      "NVS_DIR": "/usr/local/nvs",
+      "CONDA_DIR": "/opt/conda",
+      "CONDA_SCRIPT": "/opt/conda/etc/profile.d/conda.sh",
+      "PHP_PATH": "/usr/local/php/current",
+      "GEM_PATH": "/usr/local/rvm/gems/ruby-3.4.7:/usr/local/rvm/gems/ruby-3.4.7@global",
+      "GEM_HOME": "/usr/local/rvm/gems/ruby-3.4.7",
+      "MY_RUBY_HOME": "/usr/local/rvm/rubies/ruby-3.4.7",
+      "SDKMAN_DIR": "/usr/local/sdkman",
+      "JAVA_HOME": "/usr/local/sdkman/candidates/java/current",
+      "GOROOT": "/usr/local/go",
+      "GOPATH": "/go",
+      "ORYX_SDK_STORAGE_BASE_URL": "https://oryx-cdn.microsoft.io",
+      "ENABLE_DYNAMIC_INSTALL": "********",
+      "DYNAMIC_INSTALL_ROOT_DIR": "/opt",
+      "ORYX_PREFER_USER_INSTALLED_SDKS": "********",
+      "ORYX_DIR": "/usr/local/oryx",
+      "DEBIAN_FLAVOR": "focal-scm",
+      "PYTHON_PATH": "/usr/local/python/current",
+      "PIPX_HOME": "/usr/local/py-utils",
+      "PIPX_BIN_DIR": "/usr/local/py-utils/bin",
+      "RUBY_HOME": "/usr/local/rvm/rubies/default",
+      "JAVA_ROOT": "/home/codespace/java",
+      "NODE_ROOT": "/home/codespace/nvm",
+      "PHP_ROOT": "/home/codespace/.php",
+      "PYTHON_ROOT": "/home/codespace/.python",
+      "RUBY_ROOT": "/home/codespace/.ruby",
+      "MAVEN_ROOT": "/home/codespace/.maven",
+      "HUGO_ROOT": "/home/codespace/.hugo",
+      "DOTNET_SKIP_FIRST_TIME_EXPERIENCE": "1",
+      "NUGET_XMLDOC_MODE": "skip",
+      "ORYX_ENV_TYPE": "vsonline-present",
+      "PYTHONIOENCODING": "UTF-8",
+      "NPM_GLOBAL": "/home/codespace/.npm-global",
+      "NVS_HOME": "/usr/local/nvs",
+      "RVM_PATH": "/usr/local/rvm",
+      "RAILS_DEVELOPMENT_HOSTS": ".githubpreview.dev,.preview.********,.********",
+      "JUPYTERLAB_PATH": "/home/codespace/.local/bin",
+      "NVM_INC": "/usr/local/share/nvm/versions/node/v24.14.0/include/node",
+      "rvm_prefix": "/usr/local",
+      "GRADLE_HOME": "/usr/local/sdkman/candidates/gradle/current",
+      "rvm_stored_umask": "0022",
+      "NVS_OS": "linux",
+      "NVS_USE_XZ": "1",
+      "SDKMAN_CANDIDATES_DIR": "/usr/local/sdkman/candidates",
+      "SDKMAN_BROKER_API": "https://broker.sdkman.io",
+      "RUBY_VERSION": "ruby-3.4.7",
+      "rvm_version": "1.29.12 (latest)",
+      "rvm_user_install_flag": "0",
+      "HOME": "/home/codespace",
+      "LS_COLORS": "",
+      "SHELL_LOGGED_IN": "********",
+      "rvm_bin_path": "/usr/local/rvm/bin",
+      "LESSCLOSE": "/usr/bin/lesspipe %s %s",
+      "NVS_ROOT": "/usr/local/nvs",
+      "LESSOPEN": "| /usr/bin/lesspipe %s",
+      "USER": "codespace",
+      "rvm_loaded_flag": "1",
+      "MAVEN_HOME": "/usr/local/sdkman/candidates/maven/current",
+      "SHLVL": "1",
+      "NVM_CD_FLAGS": "",
+      "PROMPT_DIRTRIM": "4",
+      "SDKMAN_CANDIDATES_API": "https://api.sdkman.io/2",
+      "DEBUGINFOD_URLS": "https://debuginfod.ubuntu.com ",
+      "SDKMAN_PLATFORM": "linuxx64",
+      "NVM_BIN": "/usr/local/share/nvm/versions/node/v24.14.0/bin",
+      "IRBRC": "/usr/local/rvm/rubies/ruby-3.4.7/.irbrc",
+      "rvm_path": "/usr/local/rvm",
+      "OLDPWD": "/vscode/bin/linux-x64/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75",
+      "BASH_FUNC_nvs%%": "() {  if [ -z \"${NVS_HOME}\" ]; then  export NVS_HOME=\"${NVS_ROOT}\";  fi;  export NVS_POSTSCRIPT=\"${NVS_HOME}/nvs_tmp_$(dd if=/dev/urandom count=1 2> /dev/null | cksum | cut -f1 -d\" \").sh\";  local NODE_EXE=\"node\";  if [ \"${NVS_OS}\" = \"win\" ]; then  NODE_EXE=\"node.exe\";  fi;  local NODE_PATH=\"${NVS_HOME}/cache/${NODE_EXE}\";  if [ ! -f \"${NODE_PATH}\" ]; then  local NODE_VERSION=\"$(grep '\"bootstrap\" *:' \"${NVS_ROOT}/defaults.json\" | sed -e 's/.*: *\"//' -e 's/\"[^\\n]*//' -e 's/.*\\///')\";  local NODE_REMOTE=\"$(grep '\"bootstrap\" *:' \"${NVS_ROOT}/defaults.json\" | sed -e 's/.*: *\"//' -e 's/\"[^\\n]*//' -e 's/\\/.*//')\";  local NODE_BASE_URI=\"$(grep \"\\\"${NODE_REMOTE}\\\" *:\" \"${NVS_ROOT}/defaults.json\" | sed -e 's/.*: *\"//' -e 's/\"[^\\n]*//')\";  local NODE_ARCHIVE_EXT=\".tar.gz\";  local TAR_FLAGS=\"-zxvf\";  if [ \"${NVS_OS}\" = \"win\" ]; then  NODE_ARCHIVE_EXT=\".7z\";  else  if [ \"${NVS_USE_XZ}\" = \"1\" ]; then  NODE_ARCHIVE_EXT=\".tar.xz\";  TAR_FLAGS=\"-Jxvf\";  fi;  fi;  local NODE_ARCH=\"$(uname -m | sed -e 's/x86_64/x64/;s/i86pc/x64/;s/i686/x86/;s/aarch64/arm64/')\";  if [ \"${NVS_OS}\" = \"aix\" ]; then  NODE_ARCH=\"ppc64\";  fi;  local NODE_FULLNAME=\"node-v${NODE_VERSION}-${NVS_OS}-${NODE_ARCH}\";  local NODE_URI=\"${NODE_BASE_URI}v${NODE_VERSION}/${NODE_FULLNAME}${NODE_ARCHIVE_EXT}\";  local NODE_ARCHIVE=\"${NVS_HOME}/cache/${NODE_FULLNAME}${NODE_ARCHIVE_EXT}\";  if [ ! -d \"${NVS_HOME}/cache\" ]; then  command mkdir -p \"${NVS_HOME}/cache\";  fi;  echo \"Downloading bootstrap node from ${NODE_URI}\";  if type noglob > /dev/null 2>&1; then  noglob curl -L -# \"${NODE_URI}\" -o \"${NODE_ARCHIVE}\";  else  curl -L -# \"${NODE_URI}\" -o \"${NODE_ARCHIVE}\";  fi;  if [ ! -f \"${NODE_ARCHIVE}\" ] && [ \"${NODE_ARCHIVE_EXT}\" = \".tar.xz\" ]; then  NODE_ARCHIVE_EXT=\".tar.gz\";  TAR_FLAGS=\"-zxvf\";  NODE_ARCHIVE=\"${NVS_HOME}/cache/${NODE_FULLNAME}${NODE_ARCHIVE_EXT}\";  echo \"Retry download bootstrap node from ${NODE_URI} in gz format\";  if type noglob > /dev/null 2>&1; then  noglob curl -L -# \"${NODE_URI}\" -o \"${NODE_ARCHIVE}\";  else  curl -L -# \"${NODE_URI}\" -o \"${NODE_ARCHIVE}\";  fi;  fi;  if [ ! -f \"${NODE_ARCHIVE}\" ]; then  echo \"Failed to download node binary.\";  return 1;  fi;  if [ \"${NVS_OS}\" = \"win\" ]; then  \"${NVS_ROOT}/tools/7-Zip/7zr.exe\" e \"-o${NVS_HOME}/cache\" -y \"${NODE_ARCHIVE}\" \"${NODE_FULLNAME}/${NODE_EXE}\" > /dev/null 2>&1;  else  if [ \"${NVS_OS}\" = \"aix\" ]; then  gunzip \"${NODE_ARCHIVE}\" | tar -xvC \"${NVS_HOME}/cache\" \"${NODE_FULLNAME}/bin/${NODE_EXE}\" > /dev/null 2>&1;  else  tar $TAR_FLAGS \"${NODE_ARCHIVE}\" -C \"${NVS_HOME}/cache\" \"${NODE_FULLNAME}/bin/${NODE_EXE}\" > /dev/null 2>&1;  fi;  mv \"${NVS_HOME}/cache/${NODE_FULLNAME}/bin/${NODE_EXE}\" \"${NVS_HOME}/cache/${NODE_EXE}\" > /dev/null 2>&1;  rm -r \"${NVS_HOME}/cache/${NODE_FULLNAME}\" > /dev/null 2>&1;  fi;  if [ ! -f \"${NODE_PATH}\" ]; then  echo \"Failed to setup node binary.\";  return 1;  fi;  echo \"\";  fi;  local EXIT_CODE=0;  case \"$@\" in   \"cd\")  local DIR=$PWD;  while [ \"$DIR\" != \"\" -a ! \\( -e \"$DIR/.node-version\" -o -e \"$DIR/.nvmrc\" \\) ]; do  if [ \"$DIR\" = \"/\" ]; then  DIR=;  else  DIR=$(dirname \"$DIR\");  fi;  done;  if [ \"$DIR\" != \"$NVS_AUTO_DIRECTORY\" ]; then  command \"${NODE_PATH}\" \"${NVS_ROOT}/lib/index.js\" auto;  EXIT_CODE=$?;  fi;  export NVS_AUTO_DIRECTORY=$DIR  ;;  *)  command \"${NODE_PATH}\" \"${NVS_ROOT}/lib/index.js\" \"$@\";  EXIT_CODE=$?  ;;  esac;  if [ ${EXIT_CODE} = 2 ]; then  rm \"${NODE_PATH}\";  nvs $@;  fi;  if [ -f \"${NVS_POSTSCRIPT}\" ]; then  . \"${NVS_POSTSCRIPT}\";  command rm \"${NVS_POSTSCRIPT}\";  unset NVS_POSTSCRIPT;  fi;  return $EXIT_CODE }",
+      "BASH_FUNC_nvsudo%%": "() {  local NVS_CURRENT=`nvs which`;  if [ -n \"${NVS_CURRENT}\" ]; then  NVS_CURRENT=`dirname \"${NVS_CURRENT}\"`;  fi;  sudo \"NVS_CURRENT=${NVS_CURRENT}\" \"${NVS_ROOT}/nvs\" $* }",
+      "_": "/usr/bin/cat",
+      "CLOUDENV_ENVIRONMENT_ID": "11492341-3d17-488e-b898-ee834f119d17",
+      "CODESPACE_NAME": "********",
+      "GITHUB_SERVER_URL": "********",
+      "GITHUB_API_URL": "********",
+      "GITHUB_GRAPHQL_URL": "********",
+      "GITHUB_REPOSITORY": "********",
+      "INTERNAL_VSCS_TARGET_URL": "********",
+      "GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN": "********",
+      "GITHUB_CODESPACE_TOKEN": "********",
+      "GITHUB_TOKEN": "********",
+      "GITHUB_USER": "********",
+      "FEATURE_SPARK_POST_COMMIT_CREATE_ITERATION": "********"
+    }
+  }
+]
+[2026-07-30T11:57:02.821Z] Start: Run in container: readlink -f '/home/codespace/.vscode-remote/bin/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75'
+[2026-07-30T11:57:02.825Z] /vscode/bin/linux-x64/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75
+[2026-07-30T11:57:02.825Z] 
+[2026-07-30T11:57:02.825Z] Stop (4 ms): Run in container: readlink -f '/home/codespace/.vscode-remote/bin/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75'
+[2026-07-30T11:57:02.825Z] Extension host agent is already running.
+[2026-07-30T11:57:02.825Z] Start: Run in container: cat '/home/codespace/.vscode-remote/data/Machine/.devport-e4c7e7b1d6d060162f4aa7f8225271b67ce1df75' 2>/dev/null
+[2026-07-30T11:57:02.831Z] 45999
+[2026-07-30T11:57:02.832Z] 
+[2026-07-30T11:57:02.832Z] Stop (7 ms): Run in container: cat '/home/codespace/.vscode-remote/data/Machine/.devport-e4c7e7b1d6d060162f4aa7f8225271b67ce1df75' 2>/dev/null
+[2026-07-30T11:57:02.832Z] Start: Run in container: cat '/home/codespace/.vscode-remote/data/Machine/.connection-token-e4c7e7b1d6d060162f4aa7f8225271b67ce1df75'
+[2026-07-30T11:57:02.836Z] c7782f7e-132b-41fc-b102-77a817d67484
+[2026-07-30T11:57:02.836Z] 
+[2026-07-30T11:57:02.836Z] Stop (4 ms): Run in container: cat '/home/codespace/.vscode-remote/data/Machine/.connection-token-e4c7e7b1d6d060162f4aa7f8225271b67ce1df75'
+[2026-07-30T11:57:02.836Z] Stop (1809 ms): Resolving Remote for VSC start
+[2026-07-30T11:57:39.161Z] [11:57:39] [File Watcher (node.js)] Watcher shutdown because watched path got deleted
+[2026-07-30T11:57:39.171Z] [11:57:39] [File Watcher (node.js)] Watcher shutdown because watched path got deleted
+[2026-07-30T11:57:39.172Z] [11:57:39] [File Watcher (node.js)] Watcher shutdown because watched path got deleted
+[2026-07-30T11:57:39.175Z] [11:57:39] [File Watcher (node.js)] Watcher shutdown because watched path got deleted
+[2026-07-30T12:34:20.774Z] Terminated
+[2026-07-30T12:34:20.812Z] Stop (2239383 ms): Run in container: /bin/sh
+[2026-07-30T12:34:20.818Z] Stop (2239704 ms): Run in container: /bin/sh
+[2026-07-30T12:34:20.817Z] Stop (2291422 ms): Run in container: /bin/sh
+[2026-07-30T12:34:20.820Z] Stop (2291185 ms): Run in container: /bin/sh
+[2026-07-30T12:34:20.820Z] Stop (2281410 ms): Run in container:
+[2026-08-03T02:33:18.234Z] @microsoft/vscode-dev-containers-cli 0.95.0.
+[2026-08-03T02:33:18.234Z] Start: Resolving Remote for VSC start
+[2026-08-03T02:33:18.237Z] Start: Run: docker ps -q -a --filter label=Type=codespaces
+[2026-08-03T02:33:18.269Z] Stop (32 ms): Run: docker ps -q -a --filter label=Type=codespaces
+[2026-08-03T02:33:18.270Z] Start: Run: docker inspect --type container 8959de228b49
+[2026-08-03T02:33:18.300Z] Stop (30 ms): Run: docker inspect --type container 8959de228b49
+[2026-08-03T02:33:18.302Z] Start: Inspecting container
+[2026-08-03T02:33:18.302Z] Stop (0 ms): Inspecting container
+[2026-08-03T02:33:18.303Z] Start: Run in container: /bin/sh
+[2026-08-03T02:33:18.309Z] Start: Run in container: uname -m
+[2026-08-03T02:33:18.392Z] x86_64
+[2026-08-03T02:33:18.396Z] 
+[2026-08-03T02:33:18.396Z] Stop (87 ms): Run in container: uname -m
+[2026-08-03T02:33:18.396Z] Start: Run in container: (cat /etc/os-release || cat /usr/lib/os-release) 2>/dev/null
+[2026-08-03T02:33:18.407Z] PRETTY_NAME="Ubuntu 24.04.4 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.4 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+[2026-08-03T02:33:18.408Z] 
+[2026-08-03T02:33:18.408Z] Stop (12 ms): Run in container: (cat /etc/os-release || cat /usr/lib/os-release) 2>/dev/null
+[2026-08-03T02:33:18.409Z] Start: Run in container:  (command -v getent >/dev/null 2>&1 && getent passwd 'codespace' || grep -E '^codespace|^[^:]*:[^:]*:codespace:' /etc/passwd || ********)
+[2026-08-03T02:33:18.418Z] Stop (9 ms): Run in container:  (command -v getent >/dev/null 2>&1 && getent passwd 'codespace' || grep -E '^codespace|^[^:]*:[^:]*:codespace:' /etc/passwd || ********)
+[2026-08-03T02:33:18.420Z] Start: Run in container: test -d '/home/codespace/.vscode-remote'
+[2026-08-03T02:33:18.421Z] 
+[2026-08-03T02:33:18.421Z] 
+[2026-08-03T02:33:18.421Z] Stop (1 ms): Run in container: test -d '/home/codespace/.vscode-remote'
+[2026-08-03T02:33:18.422Z] Start: Run in container: test ! -f '/home/codespace/.vscode-remote/data/Machine/.writeMachineSettingsMarker' && set -o noclobber && mkdir -p '/home/codespace/.vscode-remote/data/Machine' && { > '/home/codespace/.vscode-remote/data/Machine/.writeMachineSettingsMarker' ; } 2> /dev/null
+[2026-08-03T02:33:18.424Z] 
+[2026-08-03T02:33:18.424Z] 
+[2026-08-03T02:33:18.424Z] Exit code 1
+[2026-08-03T02:33:18.424Z] Stop (2 ms): Run in container: test ! -f '/home/codespace/.vscode-remote/data/Machine/.writeMachineSettingsMarker' && set -o noclobber && mkdir -p '/home/codespace/.vscode-remote/data/Machine' && { > '/home/codespace/.vscode-remote/data/Machine/.writeMachineSettingsMarker' ; } 2> /dev/null
+[2026-08-03T02:33:18.425Z] Start: Run in container: cat /home/codespace/.vscode-remote/data/Machine/settings.json
+[2026-08-03T02:33:18.447Z] {
+	"go.toolsManagement.checkForUpdates": "local",
+	"go.useLanguageServer": ********,
+	"go.gopath": "/go",
+	"python.defaultInterpreterPath": "/home/codespace/.python/current/bin/python3",
+	"jupyter.kernels.filter": [
+		{
+			"path": "/opt/conda/bin/python",
+			"type": "pythonEnvironment"
+		},
+		{
+			"path": "/bin/python2",
+			"type": "pythonEnvironment"
+		},
+		{
+			"path": "/usr/bin/python2",
+			"type": "pythonEnvironment"
+		},
+		{
+			"path": "/usr/local/python/current/bin/python3",
+			"type": "pythonEnvironment"
+		},
+		{
+			"path": "/usr/local/python/current/bin/python",
+			"type": "pythonEnvironment"
+		},
+		{
+			"path": "/usr/bin/python3",
+			"type": "pythonEnvironment"
+		},
+		{
+			"path": "/bin/python3",
+			"type": "pythonEnvironment"
+		}
+	],
+	"lldb.executable": "/usr/bin/lldb",
+	"github.copilot.chat.codeGeneration.instructions": [
+		{
+			"text": "This workspace is in a dev container running on \"Ubuntu 24.04.4 LTS\".\n\nUse `\"$BROWSER\" <url>` to open a webpage in the host's default browser.\n\nSome of the command line tools available on the `PATH`: `apt`, `dpkg`, `docker`, `git`, `gh`, `kubectl`, `curl`, `wget`, `ssh`, `scp`, `rsync`, `gpg`, `ps`, `lsof`, `netstat`, `top`, `tree`, `find`, `grep`, `zip`, `unzip`, `tar`, `gzip`, `bzip2`, `xz`"
+		}
+	]
+}
+[2026-08-03T02:33:18.447Z] 
+[2026-08-03T02:33:18.447Z] Stop (22 ms): Run in container: cat /home/codespace/.vscode-remote/data/Machine/settings.json
+[2026-08-03T02:33:18.448Z] Start: Run in container: test ! -f '/home/codespace/.vscode-remote/data/Machine/.writeMachineMCPConfigMarker' && set -o noclobber && mkdir -p '/home/codespace/.vscode-remote/data/Machine' && { > '/home/codespace/.vscode-remote/data/Machine/.writeMachineMCPConfigMarker' ; } 2> /dev/null
+[2026-08-03T02:33:18.449Z] 
+[2026-08-03T02:33:18.449Z] 
+[2026-08-03T02:33:18.450Z] Exit code 1
+[2026-08-03T02:33:18.450Z] Stop (2 ms): Run in container: test ! -f '/home/codespace/.vscode-remote/data/Machine/.writeMachineMCPConfigMarker' && set -o noclobber && mkdir -p '/home/codespace/.vscode-remote/data/Machine' && { > '/home/codespace/.vscode-remote/data/Machine/.writeMachineMCPConfigMarker' ; } 2> /dev/null
+[2026-08-03T02:33:18.450Z] Start: Run in container: test -d '/home/codespace/.vscode-remote/bin/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75'
+[2026-08-03T02:33:18.540Z] 
+[2026-08-03T02:33:18.540Z] 
+[2026-08-03T02:33:18.540Z] Stop (90 ms): Run in container: test -d '/home/codespace/.vscode-remote/bin/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75'
+[2026-08-03T02:33:18.540Z] Start: Run in container: test -d '/vscode/bin/linux-x64/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75'
+[2026-08-03T02:33:18.542Z] 
+[2026-08-03T02:33:18.542Z] 
+[2026-08-03T02:33:18.542Z] Stop (2 ms): Run in container: test -d '/vscode/bin/linux-x64/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75'
+[2026-08-03T02:33:18.542Z] Start: Run in container: /bin/sh
+[2026-08-03T02:33:18.545Z] Start: Run in container: test -x '/home/codespace/.vscode-remote/bin/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75/bin/helpers/check-requirements.sh'
+[2026-08-03T02:33:18.545Z] Start: Run in container: touch '/vscode/bin/linux-x64/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75'
+[2026-08-03T02:33:18.549Z] 
+[2026-08-03T02:33:18.549Z] 
+[2026-08-03T02:33:18.549Z] Stop (4 ms): Run in container: test -x '/home/codespace/.vscode-remote/bin/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75/bin/helpers/check-requirements.sh'
+[2026-08-03T02:33:18.549Z] Start: Run in container: '/home/codespace/.vscode-remote/bin/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75/bin/helpers/check-requirements.sh'
+[2026-08-03T02:33:18.937Z] 
+[2026-08-03T02:33:18.937Z] 
+[2026-08-03T02:33:18.937Z] Stop (392 ms): Run in container: touch '/vscode/bin/linux-x64/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75'
+[2026-08-03T02:33:20.940Z] 
+[2026-08-03T02:33:20.940Z] 
+[2026-08-03T02:33:20.940Z] Stop (2391 ms): Run in container: '/home/codespace/.vscode-remote/bin/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75/bin/helpers/check-requirements.sh'
+[2026-08-03T02:33:20.940Z] userEnvProbe: loginInteractiveShell (default)
+[2026-08-03T02:33:20.943Z] Start: Run in container: test -f '/workspaces/.codespaces/.persistedshare/devcontainers-cli/cache/env-loginInteractiveShell.json'
+[2026-08-03T02:33:20.946Z] 
+[2026-08-03T02:33:20.946Z] 
+[2026-08-03T02:33:20.946Z] Stop (3 ms): Run in container: test -f '/workspaces/.codespaces/.persistedshare/devcontainers-cli/cache/env-loginInteractiveShell.json'
+[2026-08-03T02:33:20.946Z] Start: Run in container: for pid in `cd /proc && ls -d [0-9]*`; do { echo $pid ; readlink /proc/$pid/cwd || echo ; readlink /proc/$pid/ns/mnt || echo ; cat /proc/$pid/stat | tr "
+[2026-08-03T02:33:21.572Z] Stop (626 ms): Run in container: for pid in `cd /proc && ls -d [0-9]*`; do { echo $pid ; readlink /proc/$pid/cwd || echo ; readlink /proc/$pid/ns/mnt || echo ; cat /proc/$pid/stat | tr "
+[2026-08-03T02:33:21.574Z] Start: Run in container: cat '/workspaces/.codespaces/.persistedshare/devcontainers-cli/cache/env-loginInteractiveShell.json'
+[2026-08-03T02:33:21.581Z] {
+	"SHELL": "/bin/bash",
+	"NUGET_XMLDOC_MODE": "skip",
+	"NVM_INC": "/usr/local/share/nvm/versions/node/v24.14.0/include/node",
+	"rvm_prefix": "/usr/local",
+	"HOSTNAME": "codespaces-758b98",
+	"JAVA_ROOT": "/home/codespace/java",
+	"JAVA_HOME": "/usr/local/sdkman/candidates/java/current",
+	"DOTNET_ROOT": "/usr/share/dotnet",
+	"CODESPACES": "********",
+	"GRADLE_HOME": "/usr/local/sdkman/candidates/gradle/current",
+	"PYTHON_ROOT": "/home/codespace/.python",
+	"rvm_stored_umask": "0022",
+	"NVS_DIR": "/usr/local/nvs",
+	"NVS_OS": "linux",
+	"DOTNET_SKIP_FIRST_TIME_EXPERIENCE": "1",
+	"MY_RUBY_HOME": "/usr/local/rvm/rubies/ruby-3.4.7",
+	"NVS_USE_XZ": "1",
+	"SDKMAN_CANDIDATES_DIR": "/usr/local/sdkman/candidates",
+	"SDKMAN_BROKER_API": "https://broker.sdkman.io",
+	"RUBY_VERSION": "ruby-3.4.7",
+	"PIPX_BIN_DIR": "/usr/local/py-utils/bin",
+	"rvm_version": "1.29.12 (latest)",
+	"ORYX_DIR": "/usr/local/oryx",
+	"rvm_user_install_flag": "0",
+	"ContainerVersion": "13",
+	"HUGO_ROOT": "/home/codespace/.hugo",
+	"NPM_GLOBAL": "/home/codespace/.npm-global",
+	"HOME": "/home/codespace",
+	"LANG": "C.UTF-8",
+	"LS_COLORS": "",
+	"DYNAMIC_INSTALL_ROOT_DIR": "/opt",
+	"NVM_SYMLINK_CURRENT": "********",
+	"PHP_PATH": "/usr/local/php/current",
+	"DEBIAN_FLAVOR": "focal-scm",
+	"PHP_ROOT": "/home/codespace/.php",
+	"ORYX_ENV_TYPE": "vsonline-present",
+	"HUGO_DIR": "/usr/local/hugo/bin",
+	"DOCKER_BUILDKIT": "1",
+	"GOROOT": "/usr/local/go",
+	"SHELL_LOGGED_IN": "********",
+	"PYTHON_PATH": "/usr/local/python/current",
+	"NVM_DIR": "/usr/local/share/nvm",
+	"rvm_bin_path": "/usr/local/rvm/bin",
+	"GEM_PATH": "/usr/local/rvm/gems/ruby-3.4.7:/usr/local/rvm/gems/ruby-3.4.7@global",
+	"GEM_HOME": "/usr/local/rvm/gems/ruby-3.4.7",
+	"LESSCLOSE": "/usr/bin/lesspipe %s %s",
+	"NVS_ROOT": "/usr/local/nvs",
+	"LESSOPEN": "| /usr/bin/lesspipe %s",
+	"USER": "codespace",
+	"NODE_ROOT": "/home/codespace/nvm",
+	"PYTHONIOENCODING": "UTF-8",
+	"NVS_HOME": "/usr/local/nvs",
+	"PIPX_HOME": "/usr/local/py-utils",
+	"rvm_loaded_flag": "1",
+	"CONDA_SCRIPT": "/opt/conda/etc/profile.d/conda.sh",
+	"MAVEN_HOME": "/usr/local/sdkman/candidates/maven/current",
+	"SDKMAN_DIR": "/usr/local/sdkman",
+	"SHLVL": "1",
+	"NVM_CD_FLAGS": "",
+	"ORYX_SDK_STORAGE_BASE_URL": "https://oryx-cdn.microsoft.io",
+	"CONDA_DIR": "/opt/conda",
+	"PROMPT_DIRTRIM": "4",
+	"SDKMAN_CANDIDATES_API": "https://api.sdkman.io/2",
+	"DOTNET_RUNNING_IN_CONTAINER": "********",
+	"DOTNET_USE_POLLING_FILE_WATCHER": "********",
+	"ENABLE_DYNAMIC_INSTALL": "********",
+	"MAVEN_ROOT": "/home/codespace/.maven",
+	"ORYX_PREFER_USER_INSTALLED_SDKS": "********",
+	"JUPYTERLAB_PATH": "/home/codespace/.local/bin",
+	"DEBUGINFOD_URLS": "https://debuginfod.ubuntu.com ",
+	"RVM_PATH": "/usr/local/rvm",
+	"RAILS_DEVELOPMENT_HOSTS": ".githubpreview.dev,.preview.********,.********",
+	"RUBY_ROOT": "/home/codespace/.ruby",
+	"RUBY_HOME": "/usr/local/rvm/rubies/default",
+	"PATH": "/home/codespace/.local/bin:/home/codespace/.dotnet:/home/codespace/nvm/current/bin:/home/codespace/.php/current/bin:/home/codespace/.python/current/bin:/home/codespace/java/current/bin:/home/codespace/.ruby/current/bin:/home/codespace/.local/bin:/usr/local/python/current/bin:/usr/local/py-utils/bin:/usr/local/jupyter:/usr/local/oryx:/usr/local/go/bin:/go/bin:/usr/local/sdkman/bin:/usr/local/sdkman/candidates/java/current/bin:/usr/local/sdkman/candidates/gradle/current/bin:/usr/local/sdkman/candidates/maven/current/bin:/usr/local/sdkman/candidates/ant/current/bin:/usr/local/rvm/gems/default/bin:/usr/local/rvm/gems/default@global/bin:/usr/local/rvm/rubies/default/bin:/usr/local/share/rbenv/bin:/usr/local/php/current/bin:/opt/conda/bin:/usr/local/nvs:/usr/local/share/nvm/current/bin:/usr/local/hugo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/share/dotnet:/home/codespace/.dotnet/tools:/usr/local/rvm/bin",
+	"SDKMAN_PLATFORM": "linuxx64",
+	"NVM_BIN": "/usr/local/share/nvm/versions/node/v24.14.0/bin",
+	"IRBRC": "/usr/local/rvm/rubies/ruby-3.4.7/.irbrc",
+	"rvm_path": "/usr/local/rvm",
+	"OLDPWD": "/vscode/bin/linux-x64/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75",
+	"GOPATH": "/go",
+	"BASH_FUNC_nvs%%": "() {  if [ -z \"${NVS_HOME}\" ]; then\n export NVS_HOME=\"${NVS_ROOT}\";\n fi;\n export NVS_POSTSCRIPT=\"${NVS_HOME}/nvs_tmp_$(dd if=/dev/urandom count=1 2> /dev/null | cksum | cut -f1 -d\" \").sh\";\n local NODE_EXE=\"node\";\n if [ \"${NVS_OS}\" = \"win\" ]; then\n NODE_EXE=\"node.exe\";\n fi;\n local NODE_PATH=\"${NVS_HOME}/cache/${NODE_EXE}\";\n if [ ! -f \"${NODE_PATH}\" ]; then\n local NODE_VERSION=\"$(grep '\"bootstrap\" *:' \"${NVS_ROOT}/defaults.json\" | sed -e 's/.*: *\"//' -e 's/\"[^\\n]*//' -e 's/.*\\///')\";\n local NODE_REMOTE=\"$(grep '\"bootstrap\" *:' \"${NVS_ROOT}/defaults.json\" | sed -e 's/.*: *\"//' -e 's/\"[^\\n]*//' -e 's/\\/.*//')\";\n local NODE_BASE_URI=\"$(grep \"\\\"${NODE_REMOTE}\\\" *:\" \"${NVS_ROOT}/defaults.json\" | sed -e 's/.*: *\"//' -e 's/\"[^\\n]*//')\";\n local NODE_ARCHIVE_EXT=\".tar.gz\";\n local TAR_FLAGS=\"-zxvf\";\n if [ \"${NVS_OS}\" = \"win\" ]; then\n NODE_ARCHIVE_EXT=\".7z\";\n else\n if [ \"${NVS_USE_XZ}\" = \"1\" ]; then\n NODE_ARCHIVE_EXT=\".tar.xz\";\n TAR_FLAGS=\"-Jxvf\";\n fi;\n fi;\n local NODE_ARCH=\"$(uname -m | sed -e 's/x86_64/x64/;s/i86pc/x64/;s/i686/x86/;s/aarch64/arm64/')\";\n if [ \"${NVS_OS}\" = \"aix\" ]; then\n NODE_ARCH=\"ppc64\";\n fi;\n local NODE_FULLNAME=\"node-v${NODE_VERSION}-${NVS_OS}-${NODE_ARCH}\";\n local NODE_URI=\"${NODE_BASE_URI}v${NODE_VERSION}/${NODE_FULLNAME}${NODE_ARCHIVE_EXT}\";\n local NODE_ARCHIVE=\"${NVS_HOME}/cache/${NODE_FULLNAME}${NODE_ARCHIVE_EXT}\";\n if [ ! -d \"${NVS_HOME}/cache\" ]; then\n command mkdir -p \"${NVS_HOME}/cache\";\n fi;\n echo \"Downloading bootstrap node from ${NODE_URI}\";\n if type noglob > /dev/null 2>&1; then\n noglob curl -L -# \"${NODE_URI}\" -o \"${NODE_ARCHIVE}\";\n else\n curl -L -# \"${NODE_URI}\" -o \"${NODE_ARCHIVE}\";\n fi;\n if [ ! -f \"${NODE_ARCHIVE}\" ] && [ \"${NODE_ARCHIVE_EXT}\" = \".tar.xz\" ]; then\n NODE_ARCHIVE_EXT=\".tar.gz\";\n TAR_FLAGS=\"-zxvf\";\n NODE_ARCHIVE=\"${NVS_HOME}/cache/${NODE_FULLNAME}${NODE_ARCHIVE_EXT}\";\n echo \"Retry download bootstrap node from ${NODE_URI} in gz format\";\n if type noglob > /dev/null 2>&1; then\n noglob curl -L -# \"${NODE_URI}\" -o \"${NODE_ARCHIVE}\";\n else\n curl -L -# \"${NODE_URI}\" -o \"${NODE_ARCHIVE}\";\n fi;\n fi;\n if [ ! -f \"${NODE_ARCHIVE}\" ]; then\n echo \"Failed to download node binary.\";\n return 1;\n fi;\n if [ \"${NVS_OS}\" = \"win\" ]; then\n \"${NVS_ROOT}/tools/7-Zip/7zr.exe\" e \"-o${NVS_HOME}/cache\" -y \"${NODE_ARCHIVE}\" \"${NODE_FULLNAME}/${NODE_EXE}\" > /dev/null 2>&1;\n else\n if [ \"${NVS_OS}\" = \"aix\" ]; then\n gunzip \"${NODE_ARCHIVE}\" | tar -xvC \"${NVS_HOME}/cache\" \"${NODE_FULLNAME}/bin/${NODE_EXE}\" > /dev/null 2>&1;\n else\n tar $TAR_FLAGS \"${NODE_ARCHIVE}\" -C \"${NVS_HOME}/cache\" \"${NODE_FULLNAME}/bin/${NODE_EXE}\" > /dev/null 2>&1;\n fi;\n mv \"${NVS_HOME}/cache/${NODE_FULLNAME}/bin/${NODE_EXE}\" \"${NVS_HOME}/cache/${NODE_EXE}\" > /dev/null 2>&1;\n rm -r \"${NVS_HOME}/cache/${NODE_FULLNAME}\" > /dev/null 2>&1;\n fi;\n if [ ! -f \"${NODE_PATH}\" ]; then\n echo \"Failed to setup node binary.\";\n return 1;\n fi;\n echo \"\";\n fi;\n local EXIT_CODE=0;\n case \"$@\" in \n \"cd\")\n local DIR=$PWD;\n while [ \"$DIR\" != \"\" -a ! \\( -e \"$DIR/.node-version\" -o -e \"$DIR/.nvmrc\" \\) ]; do\n if [ \"$DIR\" = \"/\" ]; then\n DIR=;\n else\n DIR=$(dirname \"$DIR\");\n fi;\n done;\n if [ \"$DIR\" != \"$NVS_AUTO_DIRECTORY\" ]; then\n command \"${NODE_PATH}\" \"${NVS_ROOT}/lib/index.js\" auto;\n EXIT_CODE=$?;\n fi;\n export NVS_AUTO_DIRECTORY=$DIR\n ;;\n *)\n command \"${NODE_PATH}\" \"${NVS_ROOT}/lib/index.js\" \"$@\";\n EXIT_CODE=$?\n ;;\n esac;\n if [ ${EXIT_CODE} = 2 ]; then\n rm \"${NODE_PATH}\";\n nvs $@;\n fi;\n if [ -f \"${NVS_POSTSCRIPT}\" ]; then\n . \"${NVS_POSTSCRIPT}\";\n command rm \"${NVS_POSTSCRIPT}\";\n unset NVS_POSTSCRIPT;\n fi;\n return $EXIT_CODE\n}",
+	"BASH_FUNC_nvsudo%%": "() {  local NVS_CURRENT=`nvs which`;\n if [ -n \"${NVS_CURRENT}\" ]; then\n NVS_CURRENT=`dirname \"${NVS_CURRENT}\"`;\n fi;\n sudo \"NVS_CURRENT=${NVS_CURRENT}\" \"${NVS_ROOT}/nvs\" $*\n}",
+	"_": "/usr/bin/cat"
+}
+[2026-08-03T02:33:21.581Z] 
+[2026-08-03T02:33:21.581Z] Stop (7 ms): Run in container: cat '/workspaces/.codespaces/.persistedshare/devcontainers-cli/cache/env-loginInteractiveShell.json'
+[2026-08-03T02:33:21.581Z] Start: Run in container: cat '/home/codespace/.vscode-remote/bin/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75/product.json'
+[2026-08-03T02:33:21.591Z] Stop (10 ms): Run in container: cat '/home/codespace/.vscode-remote/bin/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75/product.json'
+[2026-08-03T02:33:21.598Z] Running extension host agents:
+[]
+[2026-08-03T02:33:21.599Z] Start: Run in container: cat '/home/codespace/.vscode-remote/data/Machine/.connection-token-e4c7e7b1d6d060162f4aa7f8225271b67ce1df75' 2>/dev/null || (umask 377 && echo 'e8e45bf1-a39b-49de-8dac-061b4af53a81' >'/home/codespace/.vscode-remote/data/Machine/.connection-token-e4c7e7b1d6d060162f4aa7f8225271b67ce1df75-ca8fc96a-ba16-41a8-92c7-8b7238b393c5' && mv -n '/home/codespace/.vscode-remote/data/Machine/.connection-token-e4c7e7b1d6d060162f4aa7f8225271b67ce1df75-ca8fc96a-ba16-41a8-92c7-8b7238b393c5' '/home/codespace/.vscode-remote/data/Machine/.connection-token-e4c7e7b1d6d060162f4aa7f8225271b67ce1df75' && rm -f '/home/codespace/.vscode-remote/data/Machine/.connection-token-e4c7e7b1d6d060162f4aa7f8225271b67ce1df75-ca8fc96a-ba16-41a8-92c7-8b7238b393c5' && cat '/home/codespace/.vscode-remote/data/Machine/.connection-token-e4c7e7b1d6d060162f4aa7f8225271b67ce1df75')
+[2026-08-03T02:33:21.770Z] c7782f7e-132b-41fc-b102-77a817d67484
+[2026-08-03T02:33:21.771Z] 
+[2026-08-03T02:33:21.771Z] Stop (172 ms): Run in container: cat '/home/codespace/.vscode-remote/data/Machine/.connection-token-e4c7e7b1d6d060162f4aa7f8225271b67ce1df75' 2>/dev/null || (umask 377 && echo 'e8e45bf1-a39b-49de-8dac-061b4af53a81' >'/home/codespace/.vscode-remote/data/Machine/.connection-token-e4c7e7b1d6d060162f4aa7f8225271b67ce1df75-ca8fc96a-ba16-41a8-92c7-8b7238b393c5' && mv -n '/home/codespace/.vscode-remote/data/Machine/.connection-token-e4c7e7b1d6d060162f4aa7f8225271b67ce1df75-ca8fc96a-ba16-41a8-92c7-8b7238b393c5' '/home/codespace/.vscode-remote/data/Machine/.connection-token-e4c7e7b1d6d060162f4aa7f8225271b67ce1df75' && rm -f '/home/codespace/.vscode-remote/data/Machine/.connection-token-e4c7e7b1d6d060162f4aa7f8225271b67ce1df75-ca8fc96a-ba16-41a8-92c7-8b7238b393c5' && cat '/home/codespace/.vscode-remote/data/Machine/.connection-token-e4c7e7b1d6d060162f4aa7f8225271b67ce1df75')
+[2026-08-03T02:33:21.771Z] Start: Starting VS Code Server
+[2026-08-03T02:33:21.771Z] Start: Preparing Extensions
+[2026-08-03T02:33:21.771Z] Start: Run in container: test ! -f '/home/codespace/.vscode-remote/data/Machine/.installExtensionsMarker' && set -o noclobber && mkdir -p '/home/codespace/.vscode-remote/data/Machine' && { > '/home/codespace/.vscode-remote/data/Machine/.installExtensionsMarker' ; } 2> /dev/null
+[2026-08-03T02:33:21.773Z] 
+[2026-08-03T02:33:21.773Z] 
+[2026-08-03T02:33:21.773Z] Exit code 1
+[2026-08-03T02:33:21.773Z] Stop (2 ms): Run in container: test ! -f '/home/codespace/.vscode-remote/data/Machine/.installExtensionsMarker' && set -o noclobber && mkdir -p '/home/codespace/.vscode-remote/data/Machine' && { > '/home/codespace/.vscode-remote/data/Machine/.installExtensionsMarker' ; } 2> /dev/null
+[2026-08-03T02:33:21.774Z] Start: Run in container: mkdir -p '/vscode/extensionsCache' && chown -R codespace /vscode/extensionsCache
+[2026-08-03T02:33:21.783Z] 
+[2026-08-03T02:33:21.784Z] 
+[2026-08-03T02:33:21.784Z] Stop (10 ms): Run in container: mkdir -p '/vscode/extensionsCache' && chown -R codespace /vscode/extensionsCache
+[2026-08-03T02:33:21.784Z] Start: Run in container: mkdir -p '/vscode/extensionsCache' && ln -s -T '/vscode/extensionsCache' '/home/codespace/.vscode-remote/extensionsCache' || ********
+[2026-08-03T02:33:21.893Z] 
+[2026-08-03T02:33:21.893Z] ln: failed to create symbolic link '/home/codespace/.vscode-remote/extensionsCache': File exists
+[2026-08-03T02:33:21.893Z] Stop (109 ms): Run in container: mkdir -p '/vscode/extensionsCache' && ln -s -T '/vscode/extensionsCache' '/home/codespace/.vscode-remote/extensionsCache' || ********
+[2026-08-03T02:33:21.893Z] Stop (122 ms): Preparing Extensions
+[2026-08-03T02:33:21.894Z] Start: Run in container:
+[2026-08-03T02:33:22.622Z] *
+* Visual Studio Code Server
+*
+* By using the software, you agree to
+* the Visual Studio Code Server License Terms (https://aka.ms/vscode-server-license) and
+* the Microsoft Privacy Statement (https://privacy.microsoft.com/en-US/privacystatement).
+*
+[2026-08-03T02:33:22.631Z] Server bound to 127.0.0.1:45625 (IPv4)
+Extension host agent listening on 45625
+
+[2026-08-03T02:33:22.632Z] Stop (861 ms): Starting VS Code Server
+[2026-08-03T02:33:22.632Z] Start: Run in container: echo 45625 >'/home/codespace/.vscode-remote/data/Machine/.devport-e4c7e7b1d6d060162f4aa7f8225271b67ce1df75'
+[2026-08-03T02:33:22.634Z] 
+[2026-08-03T02:33:22.634Z] 
+[2026-08-03T02:33:22.634Z] Stop (2 ms): Run in container: echo 45625 >'/home/codespace/.vscode-remote/data/Machine/.devport-e4c7e7b1d6d060162f4aa7f8225271b67ce1df75'
+[2026-08-03T02:33:22.635Z] Stop (4401 ms): Resolving Remote for VSC start
+[2026-08-03T02:33:22.806Z] Ignoring option 'skip-requirements-check': not supported for server.
+[2026-08-03T02:33:22.837Z] [02:33:22] Remote configuration data at /home/codespace/.vscode-remote
+[2026-08-03T02:33:22.838Z] [02:33:22] process arguments: {
+  _: [],
+  host: '127.0.0.1',
+  port: '0',
+  'connection-token-file': '/home/codespace/.vscode-remote/data/Machine/.connection-token-e4c7e7b1d6d060162f4aa7f8225271b67ce1df75',
+  'without-connection-token': false,
+  'disable-websocket-compression': false,
+  'print-startup-performance': false,
+  'print-ip-address': false,
+  'accept-server-license-terms': ********,
+  'server-data-dir': '/home/codespace/.vscode-remote',
+  'enable-smoke-test-driver': false,
+  'disable-telemetry': false,
+  'disable-experiments': false,
+  'disable-workspace-trust': false,
+  log: [ 'trace' ],
+  'force-disable-user-env': ********,
+  'enable-sync': false,
+  'use-test-resolver': false,
+  'extensions-download-dir': '/home/codespace/.vscode-remote/extensionsCache',
+  'update-extensions': false,
+  'list-extensions': false,
+  'show-versions': false,
+  force: false,
+  'do-not-sync': false,
+  'do-not-include-pack-dependencies': false,
+  'pre-release': false,
+  'start-server': ********,
+  'enable-remote-auto-shutdown': ********,
+  'remote-auto-shutdown-without-delay': false,
+  'use-host-proxy': false,
+  'without-browser-env-var': false,
+  help: false,
+  version: false,
+  'user-data-dir': '/home/codespace/.vscode-remote/data',
+  'builtin-extensions-dir': '/vscode/bin/linux-x64/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75/extensions',
+  'extensions-dir': '/home/codespace/.vscode-remote/extensions',
+  logsPath: '/home/codespace/.vscode-remote/data/logs/20260803T023322'
+}
+[02:33:22] 
+
+
+
+
+[2026-08-03T02:33:22.910Z] [02:33:22] [File Watcher (node.js)] Request to start watching: /home/codespace/.vscode-remote/data/Machine (excludes: <none>, includes: <all>, filter: <none>, correlationId: <none>),/home/codespace/.vscode-remote/data/Machine/settings.json (excludes: <none>, includes: <all>, filter: <none>, correlationId: <none>)
+[2026-08-03T02:33:22.930Z] [02:33:22] [File Watcher (node.js)] Started watching: '/home/codespace/.vscode-remote/data/Machine'
+[2026-08-03T02:33:22.931Z] [02:33:22] [File Watcher (node.js)] Started watching: '/home/codespace/.vscode-remote/data/Machine/settings.json'
+[2026-08-03T02:33:23.088Z] [reconnection-grace-time] No CLI argument provided, using default: 10800000ms (10800s)
+[2026-08-03T02:33:23.097Z] [02:33:23] ServerLifetime: scheduling shutdown timer
+[02:33:23] [AgentHostChannel] Registered unavailable IPC channel 'agentHostProxy': no --agent-host-bridge-port / --agent-host-bridge-path set.
+[2026-08-03T02:33:23.099Z] [02:33:23] ExtensionManagementService#cleanUp
+[2026-08-03T02:33:23.100Z] [02:33:23] ExtensionManagementService#removeTempDeleteFolders
+[2026-08-03T02:33:23.101Z] [02:33:23] Extension host agent started.
+[2026-08-03T02:33:23.171Z] [02:33:23] Started scanning system extensions
+[2026-08-03T02:33:23.172Z] [02:33:23] [File Watcher (node.js)] Request to start watching: /home/codespace/.vscode-remote/extensions (excludes: <none>, includes: <all>, filter: <none>, correlationId: <none>)
+[2026-08-03T02:33:23.181Z] [02:33:23] Deleting from cache /home/codespace/.vscode-remote/extensionsCache/ms-azuretools.vscode-docker-2.0.0
+[02:33:23] Deleting from cache /home/codespace/.vscode-remote/extensionsCache/dbaeumer.vscode-eslint-3.0.34
+[02:33:23] Deleting from cache /home/codespace/.vscode-remote/extensionsCache/esbenp.prettier-vscode-12.4.0
+[02:33:23] Deleting from cache /home/codespace/.vscode-remote/extensionsCache/ms-toolsai.jupyter-2026.6.2026071501
+[2026-08-03T02:33:23.183Z] [02:33:23] [File Watcher (node.js)] Started watching: '/home/codespace/.vscode-remote/extensions'
+[2026-08-03T02:33:23.219Z] [02:33:23] [File Watcher (node.js)] Request to start watching: /home/codespace/.vscode-remote/extensions/extensions.json (excludes: <none>, includes: <all>, filter: <none>, correlationId: <none>)
+[2026-08-03T02:33:23.315Z] [02:33:23] [File Watcher (node.js)] Started watching: '/home/codespace/.vscode-remote/extensions/extensions.json'
+[2026-08-03T02:33:23.334Z] (node:383) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[2026-08-03T02:33:23.529Z] [02:33:23] [127.0.0.1][0d877144][ManagementConnection] New connection established.
+[2026-08-03T02:33:23.594Z] [02:33:23] Scanned system extensions: 35
+[02:33:23] ComputeTargetPlatform: linux-x64
+[2026-08-03T02:33:23.607Z] [02:33:23] No extensions are marked as removed.
+[2026-08-03T02:33:23.635Z] [02:33:23] [127.0.0.1][ae7cb723][ExtensionHostConnection] - startParams language: zh-cn
+[02:33:23] [127.0.0.1][ae7cb723][ExtensionHostConnection] - startParams env: {}
+[2026-08-03T02:33:23.636Z] [02:33:23] [127.0.0.1][ae7cb723][ExtensionHostConnection] New connection established.
+[02:33:23] ServerLifetime: consumer 'ExtensionHost:ae7cb723' active (total: 1)
+[2026-08-03T02:33:23.636Z] [02:33:23] ServerLifetime: cancelling shutdown timer
+[2026-08-03T02:33:23.637Z] [02:33:23] [127.0.0.1][ae7cb723][ExtensionHostConnection] Starting extension host process...
+[2026-08-03T02:33:23.755Z] [02:33:23] [reconnection-grace-time] Server sending grace time to client: 10800000ms (10800s)
+[2026-08-03T02:33:23.757Z] [02:33:23] ExtensionManagementService.updateControlCache
+[2026-08-03T02:33:23.759Z] [02:33:23] Started scanning system extensions
+[2026-08-03T02:33:23.759Z] [02:33:23] Started scanning user extensions ra {
+  scheme: 'file',
+  authority: '',
+  path: '/home/codespace/.vscode-remote/extensions/extensions.json',
+  query: '',
+  fragment: '',
+  _formatted: 'file:///home/codespace/.vscode-remote/extensions/extensions.json',
+  _fsPath: '/home/codespace/.vscode-remote/extensions/extensions.json'
+}
+[2026-08-03T02:33:23.761Z] [02:33:23] Started scanning user extensions ra {
+  scheme: 'file',
+  authority: '',
+  path: '/home/codespace/.vscode-remote/extensions/extensions.json',
+  query: '',
+  fragment: '',
+  _formatted: 'file:///home/codespace/.vscode-remote/extensions/extensions.json',
+  _fsPath: '/home/codespace/.vscode-remote/extensions/extensions.json'
+}
+[2026-08-03T02:33:23.763Z] [02:33:23] [Marketplace] Setting manifest available
+[2026-08-03T02:33:23.763Z] [02:33:23] Scanning extensions using UI language: zh-cn
+[2026-08-03T02:33:23.771Z] [02:33:23] resolveShellEnv(): skipped (--force-disable-user-env)
+[2026-08-03T02:33:23.772Z] [02:33:23] #1: https://main.vscode-cdn.net/extensions/marketplace.json - begin GET VC { original: {}, headers: [Object: null prototype] {} }
+[2026-08-03T02:33:23.788Z] [02:33:23] Writing language packs {"zh-cn":{"hash":"5b0b321b159f69c74a0e0361d5dec4ec","extensions":[{"extensionIdentifier":{"id":"ms-ceintl.vscode-language-pack-zh-hans","uuid":"e4ee7751-6514-4731-9cdb-7580ffa9e70b"},"version":"1.131.2026072717"}],"translations":{"vscode":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/main.i18n.json","ms-vscode.js-debug":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/ms-vscode.js-debug.i18n.json","vscode.bat":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.bat.i18n.json","vscode.builtin-notebook-renderers":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.builtin-notebook-renderers.i18n.json","vscode.clojure":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.clojure.i18n.json","vscode.coffeescript":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.coffeescript.i18n.json","vscode.configuration-editing":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.configuration-editing.i18n.json","vscode.cpp":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.cpp.i18n.json","vscode.csharp":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.csharp.i18n.json","vscode.css-language-features":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.css-language-features.i18n.json","vscode.css":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.css.i18n.json","vscode.dart":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.dart.i18n.json","vscode.debug-auto-launch":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.debug-auto-launch.i18n.json","vscode.debug-server-ready":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.debug-server-ready.i18n.json","vscode.diff":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.diff.i18n.json","vscode.docker":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.docker.i18n.json","vscode.dotenv":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.dotenv.i18n.json","vscode.emmet":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.emmet.i18n.json","vscode.extension-editing":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.extension-editing.i18n.json","vscode.fsharp":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.fsharp.i18n.json","vscode.git-base":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.git-base.i18n.json","vscode.git":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.git.i18n.json","vscode.github-authentication":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.github-authentication.i18n.json","vscode.github":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.github.i18n.json","vscode.go":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.go.i18n.json","vscode.groovy":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.groovy.i18n.json","vscode.grunt":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.grunt.i18n.json","vscode.gulp":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.gulp.i18n.json","vscode.handlebars":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.handlebars.i18n.json","vscode.hlsl":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.hlsl.i18n.json","vscode.html-language-features":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.html-language-features.i18n.json","vscode.html":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.html.i18n.json","vscode.ini":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.ini.i18n.json","vscode.ipynb":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.ipynb.i18n.json","vscode.jake":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.jake.i18n.json","vscode.java":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.java.i18n.json","vscode.javascript":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.javascript.i18n.json","vscode.json-language-features":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.json-language-features.i18n.json","vscode.json":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.json.i18n.json","vscode.julia":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.julia.i18n.json","vscode.latex":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.latex.i18n.json","vscode.less":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.less.i18n.json","vscode.log":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.log.i18n.json","vscode.lua":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.lua.i18n.json","vscode.make":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.make.i18n.json","vscode.markdown-language-features":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.markdown-language-features.i18n.json","vscode.markdown-math":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.markdown-math.i18n.json","vscode.markdown":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.markdown.i18n.json","vscode.media-preview":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.media-preview.i18n.json","vscode.merge-conflict":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.merge-conflict.i18n.json","vscode.mermaid-chat-features":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.mermaid-chat-features.i18n.json","vscode.mermaid-markdown-features":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.mermaid-markdown-features.i18n.json","vscode.microsoft-authentication":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.microsoft-authentication.i18n.json","vscode.npm":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.npm.i18n.json","vscode.objective-c":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.objective-c.i18n.json","vscode.perl":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.perl.i18n.json","vscode.php-language-features":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.php-language-features.i18n.json","vscode.php":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.php.i18n.json","vscode.powershell":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.powershell.i18n.json","vscode.prompt":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.prompt.i18n.json","vscode.pug":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.pug.i18n.json","vscode.python":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.python.i18n.json","vscode.r":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.r.i18n.json","vscode.razor":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.razor.i18n.json","vscode.references-view":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.references-view.i18n.json","vscode.restructuredtext":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.restructuredtext.i18n.json","vscode.ruby":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.ruby.i18n.json","vscode.rust":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.rust.i18n.json","vscode.scss":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.scss.i18n.json","vscode.search-result":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.search-result.i18n.json","vscode.shaderlab":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.shaderlab.i18n.json","vscode.shellscript":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.shellscript.i18n.json","vscode.simple-browser":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.simple-browser.i18n.json","vscode.sql":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.sql.i18n.json","vscode.swift":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.swift.i18n.json","vscode.terminal-suggest":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.terminal-suggest.i18n.json","vscode.theme-2026":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.theme-2026.i18n.json","vscode.theme-abyss":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.theme-abyss.i18n.json","vscode.theme-defaults":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.theme-defaults.i18n.json","vscode.theme-kimbie-dark":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.theme-kimbie-dark.i18n.json","vscode.theme-monokai-dimmed":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.theme-monokai-dimmed.i18n.json","vscode.theme-monokai":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.theme-monokai.i18n.json","vscode.theme-quietlight":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.theme-quietlight.i18n.json","vscode.theme-red":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.theme-red.i18n.json","vscode.theme-solarized-dark":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.theme-solarized-dark.i18n.json","vscode.theme-solarized-light":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.theme-solarized-light.i18n.json","vscode.theme-tomorrow-night-blue":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.theme-tomorrow-night-blue.i18n.json","vscode.tunnel-forwarding":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.tunnel-forwarding.i18n.json","vscode.typescript-language-features":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.typescript-language-features.i18n.json","vscode.typescript":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.typescript.i18n.json","vscode.vb":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.vb.i18n.json","vscode.vscode-theme-seti":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.vscode-theme-seti.i18n.json","vscode.xml":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.xml.i18n.json","vscode.yaml":"/home/codespace/.vscode-remote/extensions/ms-ceintl.vscode-language-pack-zh-hans-1.131.2026072717/translations/extensions/vscode.yaml.i18n.json"},"label":"中文(简体)"}}
+[2026-08-03T02:33:23.813Z] [02:33:23] #1: https://main.vscode-cdn.net/extensions/marketplace.json - end GET 200 {
+  date: 'Mon, 03 Aug 2026 02:33:23 GMT',
+  'content-type': 'application/json',
+  'content-length': '71596',
+  connection: 'keep-alive',
+  'cache-control': 'max-age=3600',
+  'last-modified': 'Wed, 01 Jul 2026 17:00:03 GMT',
+  etag: '"0x8DED79231D15EE8"',
+  'x-ms-request-id': '110943b5-a01e-003e-07c7-20d3c1000000',
+  'x-ms-version': '2018-03-28',
+  'x-azure-ref': '20260803T023323Z-17bc56dd44dx94jshC1SG1an0s0000000au0000000002n2e',
+  'x-fd-int-roxy-purgeid': '3',
+  'x-cache': 'TCP_HIT',
+  vary: 'Origin',
+  'cross-origin-resource-policy': 'cross-origin',
+  'accept-ranges': 'bytes'
+}
+[2026-08-03T02:33:23.886Z] [02:33:23] AbstractMcpResourceManagementService#populateLocalServers file:///home/codespace/.vscode-remote/data/User/mcp.json
+[2026-08-03T02:33:23.893Z] [02:33:23] Log level changed to info
+[2026-08-03T02:33:24.181Z] [02:33:24] [127.0.0.1][ae7cb723][ExtensionHostConnection] <421> Launched Extension Host Process.
+[2026-08-03T02:33:24.744Z] [02:33:24] [127.0.0.1][ae7cb723][ExtensionHostConnection] <421> [reconnection-grace-time] Extension host: read VSCODE_RECONNECTION_GRACE_TIME=10800000ms (10800s)
+
+[2026-08-03T02:33:42.066Z] @microsoft/vscode-dev-containers-cli 0.95.0.
+[2026-08-03T02:33:42.066Z] Start: Resolving Remote for VSC start
+[2026-08-03T02:33:42.070Z] Start: Run: docker ps -q -a --filter label=Type=codespaces
+[2026-08-03T02:33:42.113Z] Stop (43 ms): Run: docker ps -q -a --filter label=Type=codespaces
+[2026-08-03T02:33:42.115Z] Start: Run: docker inspect --type container 8959de228b49
+[2026-08-03T02:33:42.152Z] Stop (37 ms): Run: docker inspect --type container 8959de228b49
+[2026-08-03T02:33:42.156Z] Start: Inspecting container
+[2026-08-03T02:33:42.157Z] Stop (1 ms): Inspecting container
+[2026-08-03T02:33:42.158Z] Start: Run in container: /bin/sh
+[2026-08-03T02:33:42.163Z] Start: Run in container: uname -m
+[2026-08-03T02:33:42.239Z] x86_64
+[2026-08-03T02:33:42.240Z] 
+[2026-08-03T02:33:42.240Z] Stop (77 ms): Run in container: uname -m
+[2026-08-03T02:33:42.240Z] Start: Run in container: (cat /etc/os-release || cat /usr/lib/os-release) 2>/dev/null
+[2026-08-03T02:33:42.245Z] PRETTY_NAME="Ubuntu 24.04.4 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.4 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+[2026-08-03T02:33:42.247Z] 
+[2026-08-03T02:33:42.247Z] Stop (7 ms): Run in container: (cat /etc/os-release || cat /usr/lib/os-release) 2>/dev/null
+[2026-08-03T02:33:42.247Z] Start: Run in container:  (command -v getent >/dev/null 2>&1 && getent passwd 'codespace' || grep -E '^codespace|^[^:]*:[^:]*:codespace:' /etc/passwd || ********)
+[2026-08-03T02:33:42.255Z] Stop (8 ms): Run in container:  (command -v getent >/dev/null 2>&1 && getent passwd 'codespace' || grep -E '^codespace|^[^:]*:[^:]*:codespace:' /etc/passwd || ********)
+[2026-08-03T02:33:42.256Z] Start: Run in container: test -d '/home/codespace/.vscode-remote'
+[2026-08-03T02:33:42.258Z] 
+[2026-08-03T02:33:42.258Z] 
+[2026-08-03T02:33:42.258Z] Stop (2 ms): Run in container: test -d '/home/codespace/.vscode-remote'
+[2026-08-03T02:33:42.258Z] Start: Run in container: test ! -f '/home/codespace/.vscode-remote/data/Machine/.writeMachineSettingsMarker' && set -o noclobber && mkdir -p '/home/codespace/.vscode-remote/data/Machine' && { > '/home/codespace/.vscode-remote/data/Machine/.writeMachineSettingsMarker' ; } 2> /dev/null
+[2026-08-03T02:33:42.259Z] 
+[2026-08-03T02:33:42.259Z] 
+[2026-08-03T02:33:42.259Z] Exit code 1
+[2026-08-03T02:33:42.259Z] Stop (1 ms): Run in container: test ! -f '/home/codespace/.vscode-remote/data/Machine/.writeMachineSettingsMarker' && set -o noclobber && mkdir -p '/home/codespace/.vscode-remote/data/Machine' && { > '/home/codespace/.vscode-remote/data/Machine/.writeMachineSettingsMarker' ; } 2> /dev/null
+[2026-08-03T02:33:42.260Z] Start: Run in container: cat /home/codespace/.vscode-remote/data/Machine/settings.json
+[2026-08-03T02:33:42.264Z] {
+	"go.toolsManagement.checkForUpdates": "local",
+	"go.useLanguageServer": ********,
+	"go.gopath": "/go",
+	"python.defaultInterpreterPath": "/home/codespace/.python/current/bin/python3",
+	"jupyter.kernels.filter": [
+		{
+			"path": "/opt/conda/bin/python",
+			"type": "pythonEnvironment"
+		},
+		{
+			"path": "/bin/python2",
+			"type": "pythonEnvironment"
+		},
+		{
+			"path": "/usr/bin/python2",
+			"type": "pythonEnvironment"
+		},
+		{
+			"path": "/usr/local/python/current/bin/python3",
+			"type": "pythonEnvironment"
+		},
+		{
+			"path": "/usr/local/python/current/bin/python",
+			"type": "pythonEnvironment"
+		},
+		{
+			"path": "/usr/bin/python3",
+			"type": "pythonEnvironment"
+		},
+		{
+			"path": "/bin/python3",
+			"type": "pythonEnvironment"
+		}
+	],
+	"lldb.executable": "/usr/bin/lldb",
+	"github.copilot.chat.codeGeneration.instructions": [
+		{
+			"text": "This workspace is in a dev container running on \"Ubuntu 24.04.4 LTS\".\n\nUse `\"$BROWSER\" <url>` to open a webpage in the host's default browser.\n\nSome of the command line tools available on the `PATH`: `apt`, `dpkg`, `docker`, `git`, `gh`, `kubectl`, `curl`, `wget`, `ssh`, `scp`, `rsync`, `gpg`, `ps`, `lsof`, `netstat`, `top`, `tree`, `find`, `grep`, `zip`, `unzip`, `tar`, `gzip`, `bzip2`, `xz`"
+		}
+	]
+}
+[2026-08-03T02:33:42.264Z] 
+[2026-08-03T02:33:42.264Z] Stop (4 ms): Run in container: cat /home/codespace/.vscode-remote/data/Machine/settings.json
+[2026-08-03T02:33:42.267Z] Start: Run in container: test ! -f '/home/codespace/.vscode-remote/data/Machine/.writeMachineMCPConfigMarker' && set -o noclobber && mkdir -p '/home/codespace/.vscode-remote/data/Machine' && { > '/home/codespace/.vscode-remote/data/Machine/.writeMachineMCPConfigMarker' ; } 2> /dev/null
+[2026-08-03T02:33:42.268Z] 
+[2026-08-03T02:33:42.268Z] 
+[2026-08-03T02:33:42.268Z] Exit code 1
+[2026-08-03T02:33:42.269Z] Stop (2 ms): Run in container: test ! -f '/home/codespace/.vscode-remote/data/Machine/.writeMachineMCPConfigMarker' && set -o noclobber && mkdir -p '/home/codespace/.vscode-remote/data/Machine' && { > '/home/codespace/.vscode-remote/data/Machine/.writeMachineMCPConfigMarker' ; } 2> /dev/null
+[2026-08-03T02:33:42.269Z] Start: Run in container: test -d '/home/codespace/.vscode-remote/bin/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75'
+[2026-08-03T02:33:42.271Z] 
+[2026-08-03T02:33:42.271Z] 
+[2026-08-03T02:33:42.271Z] Stop (2 ms): Run in container: test -d '/home/codespace/.vscode-remote/bin/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75'
+[2026-08-03T02:33:42.271Z] Start: Run in container: test -d '/vscode/bin/linux-x64/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75'
+[2026-08-03T02:33:42.274Z] 
+[2026-08-03T02:33:42.274Z] 
+[2026-08-03T02:33:42.274Z] Stop (3 ms): Run in container: test -d '/vscode/bin/linux-x64/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75'
+[2026-08-03T02:33:42.274Z] Start: Run in container: /bin/sh
+[2026-08-03T02:33:42.280Z] Start: Run in container: test -x '/home/codespace/.vscode-remote/bin/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75/bin/helpers/check-requirements.sh'
+[2026-08-03T02:33:42.281Z] Start: Run in container: touch '/vscode/bin/linux-x64/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75'
+[2026-08-03T02:33:42.283Z] 
+[2026-08-03T02:33:42.283Z] 
+[2026-08-03T02:33:42.283Z] Stop (3 ms): Run in container: test -x '/home/codespace/.vscode-remote/bin/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75/bin/helpers/check-requirements.sh'
+[2026-08-03T02:33:42.283Z] Start: Run in container: '/home/codespace/.vscode-remote/bin/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75/bin/helpers/check-requirements.sh'
+[2026-08-03T02:33:42.422Z] 
+[2026-08-03T02:33:42.422Z] 
+[2026-08-03T02:33:42.422Z] Stop (141 ms): Run in container: touch '/vscode/bin/linux-x64/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75'
+[2026-08-03T02:33:42.495Z] 
+[2026-08-03T02:33:42.496Z] 
+[2026-08-03T02:33:42.496Z] Stop (213 ms): Run in container: '/home/codespace/.vscode-remote/bin/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75/bin/helpers/check-requirements.sh'
+[2026-08-03T02:33:42.496Z] userEnvProbe: loginInteractiveShell (default)
+[2026-08-03T02:33:42.496Z] Start: Run in container: test -f '/workspaces/.codespaces/.persistedshare/devcontainers-cli/cache/env-loginInteractiveShell.json'
+[2026-08-03T02:33:42.500Z] 
+[2026-08-03T02:33:42.500Z] 
+[2026-08-03T02:33:42.500Z] Stop (4 ms): Run in container: test -f '/workspaces/.codespaces/.persistedshare/devcontainers-cli/cache/env-loginInteractiveShell.json'
+[2026-08-03T02:33:42.500Z] Start: Run in container: for pid in `cd /proc && ls -d [0-9]*`; do { echo $pid ; readlink /proc/$pid/cwd || echo ; readlink /proc/$pid/ns/mnt || echo ; cat /proc/$pid/stat | tr "
+[2026-08-03T02:33:43.205Z] Stop (705 ms): Run in container: for pid in `cd /proc && ls -d [0-9]*`; do { echo $pid ; readlink /proc/$pid/cwd || echo ; readlink /proc/$pid/ns/mnt || echo ; cat /proc/$pid/stat | tr "
+[2026-08-03T02:33:43.205Z] Start: Run in container: cat '/workspaces/.codespaces/.persistedshare/devcontainers-cli/cache/env-loginInteractiveShell.json'
+[2026-08-03T02:33:43.210Z] {
+	"SHELL": "/bin/bash",
+	"NUGET_XMLDOC_MODE": "skip",
+	"NVM_INC": "/usr/local/share/nvm/versions/node/v24.14.0/include/node",
+	"rvm_prefix": "/usr/local",
+	"HOSTNAME": "codespaces-758b98",
+	"JAVA_ROOT": "/home/codespace/java",
+	"JAVA_HOME": "/usr/local/sdkman/candidates/java/current",
+	"DOTNET_ROOT": "/usr/share/dotnet",
+	"CODESPACES": "********",
+	"GRADLE_HOME": "/usr/local/sdkman/candidates/gradle/current",
+	"PYTHON_ROOT": "/home/codespace/.python",
+	"rvm_stored_umask": "0022",
+	"NVS_DIR": "/usr/local/nvs",
+	"NVS_OS": "linux",
+	"DOTNET_SKIP_FIRST_TIME_EXPERIENCE": "1",
+	"MY_RUBY_HOME": "/usr/local/rvm/rubies/ruby-3.4.7",
+	"NVS_USE_XZ": "1",
+	"SDKMAN_CANDIDATES_DIR": "/usr/local/sdkman/candidates",
+	"SDKMAN_BROKER_API": "https://broker.sdkman.io",
+	"RUBY_VERSION": "ruby-3.4.7",
+	"PIPX_BIN_DIR": "/usr/local/py-utils/bin",
+	"rvm_version": "1.29.12 (latest)",
+	"ORYX_DIR": "/usr/local/oryx",
+	"rvm_user_install_flag": "0",
+	"ContainerVersion": "13",
+	"HUGO_ROOT": "/home/codespace/.hugo",
+	"NPM_GLOBAL": "/home/codespace/.npm-global",
+	"HOME": "/home/codespace",
+	"LANG": "C.UTF-8",
+	"LS_COLORS": "",
+	"DYNAMIC_INSTALL_ROOT_DIR": "/opt",
+	"NVM_SYMLINK_CURRENT": "********",
+	"PHP_PATH": "/usr/local/php/current",
+	"DEBIAN_FLAVOR": "focal-scm",
+	"PHP_ROOT": "/home/codespace/.php",
+	"ORYX_ENV_TYPE": "vsonline-present",
+	"HUGO_DIR": "/usr/local/hugo/bin",
+	"DOCKER_BUILDKIT": "1",
+	"GOROOT": "/usr/local/go",
+	"SHELL_LOGGED_IN": "********",
+	"PYTHON_PATH": "/usr/local/python/current",
+	"NVM_DIR": "/usr/local/share/nvm",
+	"rvm_bin_path": "/usr/local/rvm/bin",
+	"GEM_PATH": "/usr/local/rvm/gems/ruby-3.4.7:/usr/local/rvm/gems/ruby-3.4.7@global",
+	"GEM_HOME": "/usr/local/rvm/gems/ruby-3.4.7",
+	"LESSCLOSE": "/usr/bin/lesspipe %s %s",
+	"NVS_ROOT": "/usr/local/nvs",
+	"LESSOPEN": "| /usr/bin/lesspipe %s",
+	"USER": "codespace",
+	"NODE_ROOT": "/home/codespace/nvm",
+	"PYTHONIOENCODING": "UTF-8",
+	"NVS_HOME": "/usr/local/nvs",
+	"PIPX_HOME": "/usr/local/py-utils",
+	"rvm_loaded_flag": "1",
+	"CONDA_SCRIPT": "/opt/conda/etc/profile.d/conda.sh",
+	"MAVEN_HOME": "/usr/local/sdkman/candidates/maven/current",
+	"SDKMAN_DIR": "/usr/local/sdkman",
+	"SHLVL": "1",
+	"NVM_CD_FLAGS": "",
+	"ORYX_SDK_STORAGE_BASE_URL": "https://oryx-cdn.microsoft.io",
+	"CONDA_DIR": "/opt/conda",
+	"PROMPT_DIRTRIM": "4",
+	"SDKMAN_CANDIDATES_API": "https://api.sdkman.io/2",
+	"DOTNET_RUNNING_IN_CONTAINER": "********",
+	"DOTNET_USE_POLLING_FILE_WATCHER": "********",
+	"ENABLE_DYNAMIC_INSTALL": "********",
+	"MAVEN_ROOT": "/home/codespace/.maven",
+	"ORYX_PREFER_USER_INSTALLED_SDKS": "********",
+	"JUPYTERLAB_PATH": "/home/codespace/.local/bin",
+	"DEBUGINFOD_URLS": "https://debuginfod.ubuntu.com ",
+	"RVM_PATH": "/usr/local/rvm",
+	"RAILS_DEVELOPMENT_HOSTS": ".githubpreview.dev,.preview.********,.********",
+	"RUBY_ROOT": "/home/codespace/.ruby",
+	"RUBY_HOME": "/usr/local/rvm/rubies/default",
+	"PATH": "/home/codespace/.local/bin:/home/codespace/.dotnet:/home/codespace/nvm/current/bin:/home/codespace/.php/current/bin:/home/codespace/.python/current/bin:/home/codespace/java/current/bin:/home/codespace/.ruby/current/bin:/home/codespace/.local/bin:/usr/local/python/current/bin:/usr/local/py-utils/bin:/usr/local/jupyter:/usr/local/oryx:/usr/local/go/bin:/go/bin:/usr/local/sdkman/bin:/usr/local/sdkman/candidates/java/current/bin:/usr/local/sdkman/candidates/gradle/current/bin:/usr/local/sdkman/candidates/maven/current/bin:/usr/local/sdkman/candidates/ant/current/bin:/usr/local/rvm/gems/default/bin:/usr/local/rvm/gems/default@global/bin:/usr/local/rvm/rubies/default/bin:/usr/local/share/rbenv/bin:/usr/local/php/current/bin:/opt/conda/bin:/usr/local/nvs:/usr/local/share/nvm/current/bin:/usr/local/hugo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/share/dotnet:/home/codespace/.dotnet/tools:/usr/local/rvm/bin",
+	"SDKMAN_PLATFORM": "linuxx64",
+	"NVM_BIN": "/usr/local/share/nvm/versions/node/v24.14.0/bin",
+	"IRBRC": "/usr/local/rvm/rubies/ruby-3.4.7/.irbrc",
+	"rvm_path": "/usr/local/rvm",
+	"OLDPWD": "/vscode/bin/linux-x64/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75",
+	"GOPATH": "/go",
+	"BASH_FUNC_nvs%%": "() {  if [ -z \"${NVS_HOME}\" ]; then\n export NVS_HOME=\"${NVS_ROOT}\";\n fi;\n export NVS_POSTSCRIPT=\"${NVS_HOME}/nvs_tmp_$(dd if=/dev/urandom count=1 2> /dev/null | cksum | cut -f1 -d\" \").sh\";\n local NODE_EXE=\"node\";\n if [ \"${NVS_OS}\" = \"win\" ]; then\n NODE_EXE=\"node.exe\";\n fi;\n local NODE_PATH=\"${NVS_HOME}/cache/${NODE_EXE}\";\n if [ ! -f \"${NODE_PATH}\" ]; then\n local NODE_VERSION=\"$(grep '\"bootstrap\" *:' \"${NVS_ROOT}/defaults.json\" | sed -e 's/.*: *\"//' -e 's/\"[^\\n]*//' -e 's/.*\\///')\";\n local NODE_REMOTE=\"$(grep '\"bootstrap\" *:' \"${NVS_ROOT}/defaults.json\" | sed -e 's/.*: *\"//' -e 's/\"[^\\n]*//' -e 's/\\/.*//')\";\n local NODE_BASE_URI=\"$(grep \"\\\"${NODE_REMOTE}\\\" *:\" \"${NVS_ROOT}/defaults.json\" | sed -e 's/.*: *\"//' -e 's/\"[^\\n]*//')\";\n local NODE_ARCHIVE_EXT=\".tar.gz\";\n local TAR_FLAGS=\"-zxvf\";\n if [ \"${NVS_OS}\" = \"win\" ]; then\n NODE_ARCHIVE_EXT=\".7z\";\n else\n if [ \"${NVS_USE_XZ}\" = \"1\" ]; then\n NODE_ARCHIVE_EXT=\".tar.xz\";\n TAR_FLAGS=\"-Jxvf\";\n fi;\n fi;\n local NODE_ARCH=\"$(uname -m | sed -e 's/x86_64/x64/;s/i86pc/x64/;s/i686/x86/;s/aarch64/arm64/')\";\n if [ \"${NVS_OS}\" = \"aix\" ]; then\n NODE_ARCH=\"ppc64\";\n fi;\n local NODE_FULLNAME=\"node-v${NODE_VERSION}-${NVS_OS}-${NODE_ARCH}\";\n local NODE_URI=\"${NODE_BASE_URI}v${NODE_VERSION}/${NODE_FULLNAME}${NODE_ARCHIVE_EXT}\";\n local NODE_ARCHIVE=\"${NVS_HOME}/cache/${NODE_FULLNAME}${NODE_ARCHIVE_EXT}\";\n if [ ! -d \"${NVS_HOME}/cache\" ]; then\n command mkdir -p \"${NVS_HOME}/cache\";\n fi;\n echo \"Downloading bootstrap node from ${NODE_URI}\";\n if type noglob > /dev/null 2>&1; then\n noglob curl -L -# \"${NODE_URI}\" -o \"${NODE_ARCHIVE}\";\n else\n curl -L -# \"${NODE_URI}\" -o \"${NODE_ARCHIVE}\";\n fi;\n if [ ! -f \"${NODE_ARCHIVE}\" ] && [ \"${NODE_ARCHIVE_EXT}\" = \".tar.xz\" ]; then\n NODE_ARCHIVE_EXT=\".tar.gz\";\n TAR_FLAGS=\"-zxvf\";\n NODE_ARCHIVE=\"${NVS_HOME}/cache/${NODE_FULLNAME}${NODE_ARCHIVE_EXT}\";\n echo \"Retry download bootstrap node from ${NODE_URI} in gz format\";\n if type noglob > /dev/null 2>&1; then\n noglob curl -L -# \"${NODE_URI}\" -o \"${NODE_ARCHIVE}\";\n else\n curl -L -# \"${NODE_URI}\" -o \"${NODE_ARCHIVE}\";\n fi;\n fi;\n if [ ! -f \"${NODE_ARCHIVE}\" ]; then\n echo \"Failed to download node binary.\";\n return 1;\n fi;\n if [ \"${NVS_OS}\" = \"win\" ]; then\n \"${NVS_ROOT}/tools/7-Zip/7zr.exe\" e \"-o${NVS_HOME}/cache\" -y \"${NODE_ARCHIVE}\" \"${NODE_FULLNAME}/${NODE_EXE}\" > /dev/null 2>&1;\n else\n if [ \"${NVS_OS}\" = \"aix\" ]; then\n gunzip \"${NODE_ARCHIVE}\" | tar -xvC \"${NVS_HOME}/cache\" \"${NODE_FULLNAME}/bin/${NODE_EXE}\" > /dev/null 2>&1;\n else\n tar $TAR_FLAGS \"${NODE_ARCHIVE}\" -C \"${NVS_HOME}/cache\" \"${NODE_FULLNAME}/bin/${NODE_EXE}\" > /dev/null 2>&1;\n fi;\n mv \"${NVS_HOME}/cache/${NODE_FULLNAME}/bin/${NODE_EXE}\" \"${NVS_HOME}/cache/${NODE_EXE}\" > /dev/null 2>&1;\n rm -r \"${NVS_HOME}/cache/${NODE_FULLNAME}\" > /dev/null 2>&1;\n fi;\n if [ ! -f \"${NODE_PATH}\" ]; then\n echo \"Failed to setup node binary.\";\n return 1;\n fi;\n echo \"\";\n fi;\n local EXIT_CODE=0;\n case \"$@\" in \n \"cd\")\n local DIR=$PWD;\n while [ \"$DIR\" != \"\" -a ! \\( -e \"$DIR/.node-version\" -o -e \"$DIR/.nvmrc\" \\) ]; do\n if [ \"$DIR\" = \"/\" ]; then\n DIR=;\n else\n DIR=$(dirname \"$DIR\");\n fi;\n done;\n if [ \"$DIR\" != \"$NVS_AUTO_DIRECTORY\" ]; then\n command \"${NODE_PATH}\" \"${NVS_ROOT}/lib/index.js\" auto;\n EXIT_CODE=$?;\n fi;\n export NVS_AUTO_DIRECTORY=$DIR\n ;;\n *)\n command \"${NODE_PATH}\" \"${NVS_ROOT}/lib/index.js\" \"$@\";\n EXIT_CODE=$?\n ;;\n esac;\n if [ ${EXIT_CODE} = 2 ]; then\n rm \"${NODE_PATH}\";\n nvs $@;\n fi;\n if [ -f \"${NVS_POSTSCRIPT}\" ]; then\n . \"${NVS_POSTSCRIPT}\";\n command rm \"${NVS_POSTSCRIPT}\";\n unset NVS_POSTSCRIPT;\n fi;\n return $EXIT_CODE\n}",
+	"BASH_FUNC_nvsudo%%": "() {  local NVS_CURRENT=`nvs which`;\n if [ -n \"${NVS_CURRENT}\" ]; then\n NVS_CURRENT=`dirname \"${NVS_CURRENT}\"`;\n fi;\n sudo \"NVS_CURRENT=${NVS_CURRENT}\" \"${NVS_ROOT}/nvs\" $*\n}",
+	"_": "/usr/bin/cat"
+}
+[2026-08-03T02:33:43.211Z] 
+[2026-08-03T02:33:43.211Z] Stop (6 ms): Run in container: cat '/workspaces/.codespaces/.persistedshare/devcontainers-cli/cache/env-loginInteractiveShell.json'
+[2026-08-03T02:33:43.211Z] Start: Run in container: cat '/home/codespace/.vscode-remote/bin/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75/product.json'
+[2026-08-03T02:33:43.218Z] Stop (7 ms): Run in container: cat '/home/codespace/.vscode-remote/bin/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75/product.json'
+[2026-08-03T02:33:43.220Z] Running extension host agents:
+[
+  {
+    "pid": "373",
+    "ppid": "0",
+    "pgrp": "373",
+    "cwd": "/vscode/bin/linux-x64/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75",
+    "mntNS": "mnt:[4026532222]",
+    "cmd": "sh /home/codespace/.vscode-remote/bin/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75/bin/code-server --log trace --force-disable-user-env --server-data-dir /home/codespace/.vscode-remote --accept-server-license-terms --host 127.0.0.1 --port 0 --connection-token-file /home/codespace/.vscode-remote/data/Machine/.connection-token-e4c7e7b1d6d060162f4aa7f8225271b67ce1df75 --extensions-download-dir /home/codespace/.vscode-remote/extensionsCache --start-server  --enable-remote-auto-shutdown --skip-requirements-check ",
+    "env": {
+      "PATH": "/home/codespace/.local/bin:/home/codespace/.dotnet:/home/codespace/nvm/current/bin:/home/codespace/.php/current/bin:/home/codespace/.python/current/bin:/home/codespace/java/current/bin:/home/codespace/.ruby/current/bin:/home/codespace/.local/bin:/usr/local/python/current/bin:/usr/local/py-utils/bin:/usr/local/jupyter:/usr/local/oryx:/usr/local/go/bin:/go/bin:/usr/local/sdkman/bin:/usr/local/sdkman/candidates/java/current/bin:/usr/local/sdkman/candidates/gradle/current/bin:/usr/local/sdkman/candidates/maven/current/bin:/usr/local/sdkman/candidates/ant/current/bin:/usr/local/rvm/gems/default/bin:/usr/local/rvm/gems/default@global/bin:/usr/local/rvm/rubies/default/bin:/usr/local/share/rbenv/bin:/usr/local/php/current/bin:/opt/conda/bin:/usr/local/nvs:/usr/local/share/nvm/current/bin:/usr/local/hugo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/share/dotnet:/home/codespace/.dotnet/tools:/usr/local/rvm/bin",
+      "HOSTNAME": "codespaces-758b98",
+      "CODESPACES": "********",
+      "ContainerVersion": "13",
+      "LANG": "C.UTF-8",
+      "SHELL": "/bin/bash",
+      "DOCKER_BUILDKIT": "1",
+      "DOTNET_ROOT": "/usr/share/dotnet",
+      "DOTNET_RUNNING_IN_CONTAINER": "********",
+      "DOTNET_USE_POLLING_FILE_WATCHER": "********",
+      "HUGO_DIR": "/usr/local/hugo/bin",
+      "NVM_DIR": "/usr/local/share/nvm",
+      "NVM_SYMLINK_CURRENT": "********",
+      "NVS_DIR": "/usr/local/nvs",
+      "CONDA_DIR": "/opt/conda",
+      "CONDA_SCRIPT": "/opt/conda/etc/profile.d/conda.sh",
+      "PHP_PATH": "/usr/local/php/current",
+      "GEM_PATH": "/usr/local/rvm/gems/ruby-3.4.7:/usr/local/rvm/gems/ruby-3.4.7@global",
+      "GEM_HOME": "/usr/local/rvm/gems/ruby-3.4.7",
+      "MY_RUBY_HOME": "/usr/local/rvm/rubies/ruby-3.4.7",
+      "SDKMAN_DIR": "/usr/local/sdkman",
+      "JAVA_HOME": "/usr/local/sdkman/candidates/java/current",
+      "GOROOT": "/usr/local/go",
+      "GOPATH": "/go",
+      "ORYX_SDK_STORAGE_BASE_URL": "https://oryx-cdn.microsoft.io",
+      "ENABLE_DYNAMIC_INSTALL": "********",
+      "DYNAMIC_INSTALL_ROOT_DIR": "/opt",
+      "ORYX_PREFER_USER_INSTALLED_SDKS": "********",
+      "ORYX_DIR": "/usr/local/oryx",
+      "DEBIAN_FLAVOR": "focal-scm",
+      "PYTHON_PATH": "/usr/local/python/current",
+      "PIPX_HOME": "/usr/local/py-utils",
+      "PIPX_BIN_DIR": "/usr/local/py-utils/bin",
+      "RUBY_HOME": "/usr/local/rvm/rubies/default",
+      "JAVA_ROOT": "/home/codespace/java",
+      "NODE_ROOT": "/home/codespace/nvm",
+      "PHP_ROOT": "/home/codespace/.php",
+      "PYTHON_ROOT": "/home/codespace/.python",
+      "RUBY_ROOT": "/home/codespace/.ruby",
+      "MAVEN_ROOT": "/home/codespace/.maven",
+      "HUGO_ROOT": "/home/codespace/.hugo",
+      "DOTNET_SKIP_FIRST_TIME_EXPERIENCE": "1",
+      "NUGET_XMLDOC_MODE": "skip",
+      "ORYX_ENV_TYPE": "vsonline-present",
+      "PYTHONIOENCODING": "UTF-8",
+      "NPM_GLOBAL": "/home/codespace/.npm-global",
+      "NVS_HOME": "/usr/local/nvs",
+      "RVM_PATH": "/usr/local/rvm",
+      "RAILS_DEVELOPMENT_HOSTS": ".githubpreview.dev,.preview.********,.********",
+      "JUPYTERLAB_PATH": "/home/codespace/.local/bin",
+      "NVM_INC": "/usr/local/share/nvm/versions/node/v24.14.0/include/node",
+      "rvm_prefix": "/usr/local",
+      "GRADLE_HOME": "/usr/local/sdkman/candidates/gradle/current",
+      "rvm_stored_umask": "0022",
+      "NVS_OS": "linux",
+      "NVS_USE_XZ": "1",
+      "SDKMAN_CANDIDATES_DIR": "/usr/local/sdkman/candidates",
+      "SDKMAN_BROKER_API": "https://broker.sdkman.io",
+      "RUBY_VERSION": "ruby-3.4.7",
+      "rvm_version": "1.29.12 (latest)",
+      "rvm_user_install_flag": "0",
+      "HOME": "/home/codespace",
+      "LS_COLORS": "",
+      "SHELL_LOGGED_IN": "********",
+      "rvm_bin_path": "/usr/local/rvm/bin",
+      "LESSCLOSE": "/usr/bin/lesspipe %s %s",
+      "NVS_ROOT": "/usr/local/nvs",
+      "LESSOPEN": "| /usr/bin/lesspipe %s",
+      "USER": "codespace",
+      "rvm_loaded_flag": "1",
+      "MAVEN_HOME": "/usr/local/sdkman/candidates/maven/current",
+      "SHLVL": "1",
+      "NVM_CD_FLAGS": "",
+      "PROMPT_DIRTRIM": "4",
+      "SDKMAN_CANDIDATES_API": "https://api.sdkman.io/2",
+      "DEBUGINFOD_URLS": "https://debuginfod.ubuntu.com ",
+      "SDKMAN_PLATFORM": "linuxx64",
+      "NVM_BIN": "/usr/local/share/nvm/versions/node/v24.14.0/bin",
+      "IRBRC": "/usr/local/rvm/rubies/ruby-3.4.7/.irbrc",
+      "rvm_path": "/usr/local/rvm",
+      "OLDPWD": "/vscode/bin/linux-x64/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75",
+      "BASH_FUNC_nvs%%": "() {  if [ -z \"${NVS_HOME}\" ]; then  export NVS_HOME=\"${NVS_ROOT}\";  fi;  export NVS_POSTSCRIPT=\"${NVS_HOME}/nvs_tmp_$(dd if=/dev/urandom count=1 2> /dev/null | cksum | cut -f1 -d\" \").sh\";  local NODE_EXE=\"node\";  if [ \"${NVS_OS}\" = \"win\" ]; then  NODE_EXE=\"node.exe\";  fi;  local NODE_PATH=\"${NVS_HOME}/cache/${NODE_EXE}\";  if [ ! -f \"${NODE_PATH}\" ]; then  local NODE_VERSION=\"$(grep '\"bootstrap\" *:' \"${NVS_ROOT}/defaults.json\" | sed -e 's/.*: *\"//' -e 's/\"[^\\n]*//' -e 's/.*\\///')\";  local NODE_REMOTE=\"$(grep '\"bootstrap\" *:' \"${NVS_ROOT}/defaults.json\" | sed -e 's/.*: *\"//' -e 's/\"[^\\n]*//' -e 's/\\/.*//')\";  local NODE_BASE_URI=\"$(grep \"\\\"${NODE_REMOTE}\\\" *:\" \"${NVS_ROOT}/defaults.json\" | sed -e 's/.*: *\"//' -e 's/\"[^\\n]*//')\";  local NODE_ARCHIVE_EXT=\".tar.gz\";  local TAR_FLAGS=\"-zxvf\";  if [ \"${NVS_OS}\" = \"win\" ]; then  NODE_ARCHIVE_EXT=\".7z\";  else  if [ \"${NVS_USE_XZ}\" = \"1\" ]; then  NODE_ARCHIVE_EXT=\".tar.xz\";  TAR_FLAGS=\"-Jxvf\";  fi;  fi;  local NODE_ARCH=\"$(uname -m | sed -e 's/x86_64/x64/;s/i86pc/x64/;s/i686/x86/;s/aarch64/arm64/')\";  if [ \"${NVS_OS}\" = \"aix\" ]; then  NODE_ARCH=\"ppc64\";  fi;  local NODE_FULLNAME=\"node-v${NODE_VERSION}-${NVS_OS}-${NODE_ARCH}\";  local NODE_URI=\"${NODE_BASE_URI}v${NODE_VERSION}/${NODE_FULLNAME}${NODE_ARCHIVE_EXT}\";  local NODE_ARCHIVE=\"${NVS_HOME}/cache/${NODE_FULLNAME}${NODE_ARCHIVE_EXT}\";  if [ ! -d \"${NVS_HOME}/cache\" ]; then  command mkdir -p \"${NVS_HOME}/cache\";  fi;  echo \"Downloading bootstrap node from ${NODE_URI}\";  if type noglob > /dev/null 2>&1; then  noglob curl -L -# \"${NODE_URI}\" -o \"${NODE_ARCHIVE}\";  else  curl -L -# \"${NODE_URI}\" -o \"${NODE_ARCHIVE}\";  fi;  if [ ! -f \"${NODE_ARCHIVE}\" ] && [ \"${NODE_ARCHIVE_EXT}\" = \".tar.xz\" ]; then  NODE_ARCHIVE_EXT=\".tar.gz\";  TAR_FLAGS=\"-zxvf\";  NODE_ARCHIVE=\"${NVS_HOME}/cache/${NODE_FULLNAME}${NODE_ARCHIVE_EXT}\";  echo \"Retry download bootstrap node from ${NODE_URI} in gz format\";  if type noglob > /dev/null 2>&1; then  noglob curl -L -# \"${NODE_URI}\" -o \"${NODE_ARCHIVE}\";  else  curl -L -# \"${NODE_URI}\" -o \"${NODE_ARCHIVE}\";  fi;  fi;  if [ ! -f \"${NODE_ARCHIVE}\" ]; then  echo \"Failed to download node binary.\";  return 1;  fi;  if [ \"${NVS_OS}\" = \"win\" ]; then  \"${NVS_ROOT}/tools/7-Zip/7zr.exe\" e \"-o${NVS_HOME}/cache\" -y \"${NODE_ARCHIVE}\" \"${NODE_FULLNAME}/${NODE_EXE}\" > /dev/null 2>&1;  else  if [ \"${NVS_OS}\" = \"aix\" ]; then  gunzip \"${NODE_ARCHIVE}\" | tar -xvC \"${NVS_HOME}/cache\" \"${NODE_FULLNAME}/bin/${NODE_EXE}\" > /dev/null 2>&1;  else  tar $TAR_FLAGS \"${NODE_ARCHIVE}\" -C \"${NVS_HOME}/cache\" \"${NODE_FULLNAME}/bin/${NODE_EXE}\" > /dev/null 2>&1;  fi;  mv \"${NVS_HOME}/cache/${NODE_FULLNAME}/bin/${NODE_EXE}\" \"${NVS_HOME}/cache/${NODE_EXE}\" > /dev/null 2>&1;  rm -r \"${NVS_HOME}/cache/${NODE_FULLNAME}\" > /dev/null 2>&1;  fi;  if [ ! -f \"${NODE_PATH}\" ]; then  echo \"Failed to setup node binary.\";  return 1;  fi;  echo \"\";  fi;  local EXIT_CODE=0;  case \"$@\" in   \"cd\")  local DIR=$PWD;  while [ \"$DIR\" != \"\" -a ! \\( -e \"$DIR/.node-version\" -o -e \"$DIR/.nvmrc\" \\) ]; do  if [ \"$DIR\" = \"/\" ]; then  DIR=;  else  DIR=$(dirname \"$DIR\");  fi;  done;  if [ \"$DIR\" != \"$NVS_AUTO_DIRECTORY\" ]; then  command \"${NODE_PATH}\" \"${NVS_ROOT}/lib/index.js\" auto;  EXIT_CODE=$?;  fi;  export NVS_AUTO_DIRECTORY=$DIR  ;;  *)  command \"${NODE_PATH}\" \"${NVS_ROOT}/lib/index.js\" \"$@\";  EXIT_CODE=$?  ;;  esac;  if [ ${EXIT_CODE} = 2 ]; then  rm \"${NODE_PATH}\";  nvs $@;  fi;  if [ -f \"${NVS_POSTSCRIPT}\" ]; then  . \"${NVS_POSTSCRIPT}\";  command rm \"${NVS_POSTSCRIPT}\";  unset NVS_POSTSCRIPT;  fi;  return $EXIT_CODE }",
+      "BASH_FUNC_nvsudo%%": "() {  local NVS_CURRENT=`nvs which`;  if [ -n \"${NVS_CURRENT}\" ]; then  NVS_CURRENT=`dirname \"${NVS_CURRENT}\"`;  fi;  sudo \"NVS_CURRENT=${NVS_CURRENT}\" \"${NVS_ROOT}/nvs\" $* }",
+      "_": "/usr/bin/cat",
+      "CLOUDENV_ENVIRONMENT_ID": "11492341-3d17-488e-b898-ee834f119d17",
+      "CODESPACE_NAME": "********",
+      "GITHUB_SERVER_URL": "********",
+      "GITHUB_API_URL": "********",
+      "GITHUB_GRAPHQL_URL": "********",
+      "GITHUB_REPOSITORY": "********",
+      "INTERNAL_VSCS_TARGET_URL": "********",
+      "GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN": "********",
+      "GITHUB_CODESPACE_TOKEN": "********",
+      "GITHUB_TOKEN": "********",
+      "GITHUB_USER": "********",
+      "FEATURE_SPARK_POST_COMMIT_CREATE_ITERATION": "********"
+    }
+  }
+]
+[2026-08-03T02:33:43.220Z] Start: Run in container: readlink -f '/home/codespace/.vscode-remote/bin/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75'
+[2026-08-03T02:33:43.224Z] /vscode/bin/linux-x64/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75
+[2026-08-03T02:33:43.224Z] 
+[2026-08-03T02:33:43.224Z] Stop (4 ms): Run in container: readlink -f '/home/codespace/.vscode-remote/bin/e4c7e7b1d6d060162f4aa7f8225271b67ce1df75'
+[2026-08-03T02:33:43.224Z] Extension host agent is already running.
+[2026-08-03T02:33:43.224Z] Start: Run in container: cat '/home/codespace/.vscode-remote/data/Machine/.devport-e4c7e7b1d6d060162f4aa7f8225271b67ce1df75' 2>/dev/null
+[2026-08-03T02:33:43.240Z] 45625
+[2026-08-03T02:33:43.240Z] 
+[2026-08-03T02:33:43.240Z] Stop (16 ms): Run in container: cat '/home/codespace/.vscode-remote/data/Machine/.devport-e4c7e7b1d6d060162f4aa7f8225271b67ce1df75' 2>/dev/null
+[2026-08-03T02:33:43.240Z] Start: Run in container: cat '/home/codespace/.vscode-remote/data/Machine/.connection-token-e4c7e7b1d6d060162f4aa7f8225271b67ce1df75'
+[2026-08-03T02:33:43.252Z] c7782f7e-132b-41fc-b102-77a817d67484
+[2026-08-03T02:33:43.252Z] 
+[2026-08-03T02:33:43.252Z] Stop (12 ms): Run in container: cat '/home/codespace/.vscode-remote/data/Machine/.connection-token-e4c7e7b1d6d060162f4aa7f8225271b67ce1df75'
+[2026-08-03T02:33:43.252Z] Stop (1186 ms): Resolving Remote for VSC start

@@ -1,0 +1,430 @@
+2026-07-30 11:56:08.3725|INFO|Microsoft.Oryx.BuildScriptGeneratorCli.CommandBase|Oryx command line: /usr/local/buildscriptgen/GenerateBuildScript.dll build --manifest-dir /workspaces/.oryx --property packagedir=/home/codespace/.local/lib/python3.12/site-packages --property python_version=3.12.1 --log-file /workspaces/.oryx/build.log /workspaces/nano-vllm-ascend
+2026-07-30 11:56:08.8165|DEBUG|Microsoft.Oryx.BuildScriptGenerator.DefaultBuildScriptGenerator|Available checkers: 5
+2026-07-30 11:56:08.8238|DEBUG|Microsoft.Oryx.Detector.Node.NodeDetector|Could not find package.json/package-lock.json/yarn.lock in repo
+2026-07-30 11:56:08.8249|DEBUG|Microsoft.Oryx.Detector.Node.NodeDetector|Could not find typical Node.js files in repo
+2026-07-30 11:56:08.8249|DEBUG|Microsoft.Oryx.Detector.Node.NodeDetector|App in repo is not a NodeJS app
+2026-07-30 11:56:09.2751|ERROR|Microsoft.Oryx.Detector.Python.PythonDetector|Cound not find 726571756972656d656e74732e747874 at the root of the repo. More information: https://aka.ms/requirements-not-found
+2026-07-30 11:56:09.2751|INFO|Microsoft.Oryx.Detector.Python.PythonDetector|Found pyproject.toml at the root of the repo.
+2026-07-30 11:56:09.2758|ERROR|Microsoft.Oryx.Detector.Python.PythonDetector|Missing setup.py at the root of the repo. More information: https://aka.ms/requirements-not-found
+2026-07-30 11:56:09.2758|ERROR|Microsoft.Oryx.Detector.Python.PythonDetector|Missing uv.lock at the root of the repo. More information: https://aka.ms/requirements-not-found
+2026-07-30 11:56:09.3033|DEBUG|Microsoft.Oryx.Detector.Python.PythonDetector|Could not find file 'runtime.txt' in source repo
+2026-07-30 11:56:09.3335|DEBUG|Microsoft.Oryx.BuildScriptGenerator.Python.PythonSdkStorageVersionProvider|Getting list of available versions for platform python.
+2026-07-30 11:56:09.4370|DEBUG|Microsoft.Oryx.BuildScriptGenerator.Python.PythonSdkStorageVersionProvider|Using the Sdk storage url https://oryx-cdn.microsoft.io.
+2026-07-30 11:56:09.4483|INFO|System.Net.Http.HttpClient.general.LogicalHandler|Start processing HTTP request GET https://oryx-cdn.microsoft.io/python?restype=container&comp=list&include=metadata&marker=
+2026-07-30 11:56:09.4595|TRACE|System.Net.Http.HttpClient.general.LogicalHandler|Request Headers:
+User-Agent: oryx/1.0
+
+2026-07-30 11:56:09.4680|INFO|System.Net.Http.HttpClient.general.ClientHandler|Sending HTTP request GET https://oryx-cdn.microsoft.io/python?restype=container&comp=list&include=metadata&marker=
+2026-07-30 11:56:09.4680|TRACE|System.Net.Http.HttpClient.general.ClientHandler|Request Headers:
+User-Agent: oryx/1.0
+
+2026-07-30 11:56:11.2203|INFO|System.Net.Http.HttpClient.general.ClientHandler|Received HTTP response headers after 1744.121ms - 200
+2026-07-30 11:56:11.2221|TRACE|System.Net.Http.HttpClient.general.ClientHandler|Response Headers:
+Date: Thu, 30 Jul 2026 11:56:11 GMT
+Transfer-Encoding: chunked
+Connection: keep-alive
+x-ms-request-id: 72cde909-201e-0027-371a-20597e000000
+x-ms-version: 2009-09-19
+x-azure-ref: 20260730T115610Z-1785b97dbd5d5wqrhC1SG19ea400000007q0000000006czg
+X-Cache: CONFIG_NOCACHE
+Content-Type: application/xml
+
+2026-07-30 11:56:11.2253|INFO|System.Net.Http.HttpClient.general.LogicalHandler|End processing HTTP request after 1782.5515ms - 200
+2026-07-30 11:56:11.2253|TRACE|System.Net.Http.HttpClient.general.LogicalHandler|Response Headers:
+Date: Thu, 30 Jul 2026 11:56:11 GMT
+Transfer-Encoding: chunked
+Connection: keep-alive
+x-ms-request-id: 72cde909-201e-0027-371a-20597e000000
+x-ms-version: 2009-09-19
+x-azure-ref: 20260730T115610Z-1785b97dbd5d5wqrhC1SG19ea400000007q0000000006czg
+X-Cache: CONFIG_NOCACHE
+Content-Type: application/xml
+
+2026-07-30 11:56:11.8521|INFO|System.Net.Http.HttpClient.general.LogicalHandler|Start processing HTTP request GET https://oryx-cdn.microsoft.io/python?restype=container&comp=list&include=metadata&marker=
+2026-07-30 11:56:11.8521|TRACE|System.Net.Http.HttpClient.general.LogicalHandler|Request Headers:
+User-Agent: oryx/1.0
+
+2026-07-30 11:56:11.8521|INFO|System.Net.Http.HttpClient.general.ClientHandler|Sending HTTP request GET https://oryx-cdn.microsoft.io/python?restype=container&comp=list&include=metadata&marker=
+2026-07-30 11:56:11.8521|TRACE|System.Net.Http.HttpClient.general.ClientHandler|Request Headers:
+User-Agent: oryx/1.0
+
+2026-07-30 11:56:12.7292|INFO|System.Net.Http.HttpClient.general.ClientHandler|Received HTTP response headers after 876.5272ms - 200
+2026-07-30 11:56:12.7292|TRACE|System.Net.Http.HttpClient.general.ClientHandler|Response Headers:
+Date: Thu, 30 Jul 2026 11:56:12 GMT
+Transfer-Encoding: chunked
+Connection: keep-alive
+x-ms-request-id: 3cee7608-c01e-002e-801a-20f263000000
+x-ms-version: 2009-09-19
+x-azure-ref: 20260730T115611Z-1785b97dbd5d5wqrhC1SG19ea400000007q0000000006d17
+X-Cache: CONFIG_NOCACHE
+Content-Type: application/xml
+
+2026-07-30 11:56:12.7301|INFO|System.Net.Http.HttpClient.general.LogicalHandler|End processing HTTP request after 877.9792ms - 200
+2026-07-30 11:56:12.7309|TRACE|System.Net.Http.HttpClient.general.LogicalHandler|Response Headers:
+Date: Thu, 30 Jul 2026 11:56:12 GMT
+Transfer-Encoding: chunked
+Connection: keep-alive
+x-ms-request-id: 3cee7608-c01e-002e-801a-20f263000000
+x-ms-version: 2009-09-19
+x-azure-ref: 20260730T115611Z-1785b97dbd5d5wqrhC1SG19ea400000007q0000000006d17
+X-Cache: CONFIG_NOCACHE
+Content-Type: application/xml
+
+2026-07-30 11:56:13.4005|DEBUG|Microsoft.Oryx.BuildScriptGenerator.Python.PythonSdkStorageVersionProvider|Getting the default version from url https://oryx-cdn.microsoft.io/python/defaultVersion.focal-scm.txt.
+2026-07-30 11:56:13.4005|INFO|System.Net.Http.HttpClient.general.LogicalHandler|Start processing HTTP request GET https://oryx-cdn.microsoft.io/python/defaultVersion.focal-scm.txt
+2026-07-30 11:56:13.4011|TRACE|System.Net.Http.HttpClient.general.LogicalHandler|Request Headers:
+User-Agent: oryx/1.0
+
+2026-07-30 11:56:13.4011|INFO|System.Net.Http.HttpClient.general.ClientHandler|Sending HTTP request GET https://oryx-cdn.microsoft.io/python/defaultVersion.focal-scm.txt
+2026-07-30 11:56:13.4011|TRACE|System.Net.Http.HttpClient.general.ClientHandler|Request Headers:
+User-Agent: oryx/1.0
+
+2026-07-30 11:56:13.4061|INFO|System.Net.Http.HttpClient.general.ClientHandler|Received HTTP response headers after 4.8916ms - 200
+2026-07-30 11:56:13.4069|TRACE|System.Net.Http.HttpClient.general.ClientHandler|Response Headers:
+Date: Thu, 30 Jul 2026 11:56:13 GMT
+Connection: keep-alive
+ETag: 0x8DE831F6F6AC59E
+x-ms-request-id: 60622282-801e-0016-5ad4-1c0a83000000
+x-ms-version: 2009-09-19
+x-ms-meta-checksum: 67c9d6451af9c2a2b930090cb94b4b174eccaa62131e42323ac279f5b6bdcfb850fa241256dca1c6bcd94a4fad114a3d1050bb610bbee5293a9b0b9572d63c70
+x-ms-meta-commit: 400d5dcf2c39764cedb6076778f5c65019729c6e
+x-ms-meta-branch: refresh-python-versions-feb24
+x-ms-meta-buildnumber: 20240227.1
+x-ms-lease-status: unlocked
+x-ms-blob-type: BlockBlob
+x-azure-ref: 20260730T115613Z-1785b97dbd5d5wqrhC1SG19ea400000007q0000000006d41
+X-Cache: TCP_HIT
+x-fd-int-roxy-purgeid: 84133770
+Accept-Ranges: bytes
+Content-Type: text/plain
+Content-Length: 4
+Last-Modified: Mon, 16 Mar 2026 05:46:56 GMT
+
+2026-07-30 11:56:13.4069|INFO|System.Net.Http.HttpClient.general.LogicalHandler|End processing HTTP request after 6.3725ms - 200
+2026-07-30 11:56:13.4069|TRACE|System.Net.Http.HttpClient.general.LogicalHandler|Response Headers:
+Date: Thu, 30 Jul 2026 11:56:13 GMT
+Connection: keep-alive
+ETag: 0x8DE831F6F6AC59E
+x-ms-request-id: 60622282-801e-0016-5ad4-1c0a83000000
+x-ms-version: 2009-09-19
+x-ms-meta-checksum: 67c9d6451af9c2a2b930090cb94b4b174eccaa62131e42323ac279f5b6bdcfb850fa241256dca1c6bcd94a4fad114a3d1050bb610bbee5293a9b0b9572d63c70
+x-ms-meta-commit: 400d5dcf2c39764cedb6076778f5c65019729c6e
+x-ms-meta-branch: refresh-python-versions-feb24
+x-ms-meta-buildnumber: 20240227.1
+x-ms-lease-status: unlocked
+x-ms-blob-type: BlockBlob
+x-azure-ref: 20260730T115613Z-1785b97dbd5d5wqrhC1SG19ea400000007q0000000006d41
+X-Cache: TCP_HIT
+x-fd-int-roxy-purgeid: 84133770
+Accept-Ranges: bytes
+Content-Type: text/plain
+Content-Length: 4
+Last-Modified: Mon, 16 Mar 2026 05:46:56 GMT
+
+2026-07-30 11:56:13.7166|DEBUG|Microsoft.Oryx.BuildScriptGenerator.Python.PythonSdkStorageVersionProvider|Got the default version for python as 3.8.
+2026-07-30 11:56:13.7404|DEBUG|Microsoft.Oryx.Detector.DotNetCore.ExplicitProjectFileProvider|No request to build a particular project file explicitly using the PROJECT environment variable
+2026-07-30 11:56:13.7477|DEBUG|Microsoft.Oryx.Detector.DotNetCore.ProbeAndFindProjectFileProvider|Could not find any files with extension 'csproj' in repo.
+2026-07-30 11:56:13.7516|DEBUG|Microsoft.Oryx.Detector.DotNetCore.ProbeAndFindProjectFileProvider|Could not find any files with extension 'fsproj' in repo.
+2026-07-30 11:56:13.7524|DEBUG|Microsoft.Oryx.Detector.Php.PhpDetector|File 'composer.json' does not exist in source repo
+2026-07-30 11:56:13.7575|INFO|Microsoft.Oryx.Detector.Php.PhpDetector|Could not find any file with extension '*.php' in the repo.
+2026-07-30 11:56:13.7587|DEBUG|Microsoft.Oryx.Detector.Ruby.RubyDetector|Could not find Gemfile in repo
+2026-07-30 11:56:13.7587|DEBUG|Microsoft.Oryx.Detector.Ruby.RubyDetector|Could not find typical Ruby files in repo
+2026-07-30 11:56:13.7588|DEBUG|Microsoft.Oryx.Detector.Ruby.RubyDetector|App in repo is not a Ruby app
+2026-07-30 11:56:13.7588|ERROR|Microsoft.Oryx.Detector.Golang.GolangDetector|Could not find go.mod in repo
+2026-07-30 11:56:13.7723|DEBUG|Microsoft.Oryx.Detector.Java.JavaDetector|Could not find any files with the following extensions in the repo: java, jsp
+2026-07-30 11:56:13.7746|DEBUG|Microsoft.Oryx.BuildScriptGenerator.Python.PythonPlatform|Dynamic install is enabled.
+2026-07-30 11:56:13.7772|DEBUG|Microsoft.Oryx.BuildScriptGenerator.Python.PythonPlatformInstaller|Version 3.12.1 is already installed at directory /opt/python/
+2026-07-30 11:56:13.7772|DEBUG|Microsoft.Oryx.BuildScriptGenerator.Python.PythonPlatform|Python version 3.12.1 is already installed. So skipping installing it again.
+2026-07-30 11:56:13.7772|INFO|Microsoft.Oryx.BuildScriptGenerator.DefaultBuildScriptGenerator|If python is not set as environment, it'll be set to 3.12.1 via benv
+2026-07-30 11:56:13.7797|DEBUG|Microsoft.Oryx.BuildScriptGenerator.DefaultCompatiblePlatformDetector|Detecting platform using 'nodejs'...
+2026-07-30 11:56:13.7807|ERROR|Microsoft.Oryx.BuildScriptGenerator.DefaultCompatiblePlatformDetector|Platform 'nodejs' was not detected in the given repository.
+2026-07-30 11:56:13.7808|DEBUG|Microsoft.Oryx.BuildScriptGenerator.DefaultCompatiblePlatformDetector|Detecting platform using 'hugo'...
+2026-07-30 11:56:13.7808|ERROR|Microsoft.Oryx.BuildScriptGenerator.DefaultCompatiblePlatformDetector|Platform 'hugo' was not detected in the given repository.
+2026-07-30 11:56:13.7808|DEBUG|Microsoft.Oryx.BuildScriptGenerator.DefaultCompatiblePlatformDetector|Detecting platform using 'python'...
+2026-07-30 11:56:13.7808|DEBUG|Microsoft.Oryx.BuildScriptGenerator.DefaultCompatiblePlatformDetector|Detected platform 'python' with version '3.12.1'.
+2026-07-30 11:56:13.7822|DEBUG|Microsoft.Oryx.BuildScriptGenerator.DefaultBuildScriptGenerator|Repo is clean for python
+2026-07-30 11:56:13.7830|INFO|Microsoft.Oryx.BuildScriptGenerator.Python.PythonPlatform|context buildcommandsfilename: oryx-build-commands.txt
+2026-07-30 11:56:13.7830|INFO|Microsoft.Oryx.BuildScriptGenerator.Python.PythonPlatform|common option buildcommandsfilename: oryx-build-commands.txt
+2026-07-30 11:56:13.7830|DEBUG|Microsoft.Oryx.BuildScriptGenerator.Python.PythonPlatform|Selected Python version: 3.12.1
+2026-07-30 11:56:13.9393|DEBUG|Microsoft.Oryx.BuildScriptGenerator.DefaultBuildScriptGenerator|Platform python with version 3.12.1 was used.
+2026-07-30 11:56:13.9393|DEBUG|Microsoft.Oryx.BuildScriptGenerator.DefaultBuildScriptGenerator|Running checkers
+2026-07-30 11:56:13.9414|INFO|Microsoft.Oryx.BuildScriptGenerator.DefaultBuildScriptGenerator|Running 1 applicable checkers for 1 tools: python
+2026-07-30 11:56:13.9425|DEBUG|Microsoft.Oryx.BuildScriptGenerator.Python.PythonVersionChecker|SemanticVersionResolver.CompareVersions returned 1
+2026-07-30 11:56:13.9425|DEBUG|Microsoft.Oryx.BuildScriptGenerator.Python.PythonVersionChecker|SemanticVersionResolver.CompareVersions returned 1
+2026-07-30 11:56:13.9494|INFO|Microsoft.Oryx.BuildScriptGenerator.DefaultBuildScriptGenerator|Build Property Key:PlatformName value: python is written into manifest
+2026-07-30 11:56:13.9622|DEBUG|Microsoft.Oryx.BuildScriptGenerator.DefaultBuildScriptGenerator|Path to appsvc.yaml /workspaces/nano-vllm-ascend/appsvc.yaml
+2026-07-30 11:56:13.9622|DEBUG|Microsoft.Oryx.BuildScriptGenerator.DefaultBuildScriptGenerator|No appsvc.yaml found
+2026-07-30 11:56:13.9769|DEBUG|Microsoft.Oryx.BuildScriptGeneratorCli.BuildCommand|No checker messages emitted
+2026-07-30 11:58:09.4343|DEBUG|Microsoft.Extensions.Http.DefaultHttpClientFactory|HttpMessageHandler expired after 120000ms for client 'general'
+2026-07-30 11:58:19.9007|DEBUG|Microsoft.Extensions.Http.DefaultHttpClientFactory|Starting HttpMessageHandler cleanup cycle with 1 items
+2026-07-30 11:58:19.9034|DEBUG|Microsoft.Extensions.Http.DefaultHttpClientFactory|Ending HttpMessageHandler cleanup cycle after 0.0249ms - processed: 0 items - remaining: 1 items
+2026-07-30 11:58:29.9051|DEBUG|Microsoft.Extensions.Http.DefaultHttpClientFactory|Starting HttpMessageHandler cleanup cycle with 1 items
+2026-07-30 11:58:29.9051|DEBUG|Microsoft.Extensions.Http.DefaultHttpClientFactory|Ending HttpMessageHandler cleanup cycle after 0.0024ms - processed: 0 items - remaining: 1 items
+2026-07-30 11:58:39.9055|DEBUG|Microsoft.Extensions.Http.DefaultHttpClientFactory|Starting HttpMessageHandler cleanup cycle with 1 items
+2026-07-30 11:58:40.0429|DEBUG|Microsoft.Extensions.Http.DefaultHttpClientFactory|Ending HttpMessageHandler cleanup cycle after 0.0063ms - processed: 0 items - remaining: 1 items
+2026-07-30 11:58:50.0439|DEBUG|Microsoft.Extensions.Http.DefaultHttpClientFactory|Starting HttpMessageHandler cleanup cycle with 1 items
+2026-07-30 11:58:50.0456|DEBUG|Microsoft.Extensions.Http.DefaultHttpClientFactory|Ending HttpMessageHandler cleanup cycle after 0.0031ms - processed: 0 items - remaining: 1 items
+2026-07-30 11:59:00.0461|DEBUG|Microsoft.Extensions.Http.DefaultHttpClientFactory|Starting HttpMessageHandler cleanup cycle with 1 items
+2026-07-30 11:59:00.0506|DEBUG|Microsoft.Extensions.Http.DefaultHttpClientFactory|Ending HttpMessageHandler cleanup cycle after 0.0042ms - processed: 0 items - remaining: 1 items
+2026-07-30 11:59:10.0567|DEBUG|Microsoft.Extensions.Http.DefaultHttpClientFactory|Starting HttpMessageHandler cleanup cycle with 1 items
+2026-07-30 11:59:10.0569|DEBUG|Microsoft.Extensions.Http.DefaultHttpClientFactory|Ending HttpMessageHandler cleanup cycle after 0.0032ms - processed: 0 items - remaining: 1 items
+2026-07-30 11:59:20.0589|DEBUG|Microsoft.Extensions.Http.DefaultHttpClientFactory|Starting HttpMessageHandler cleanup cycle with 1 items
+2026-07-30 11:59:20.0600|DEBUG|Microsoft.Extensions.Http.DefaultHttpClientFactory|Ending HttpMessageHandler cleanup cycle after 0.0029ms - processed: 0 items - remaining: 1 items
+2026-07-30 11:59:30.0611|DEBUG|Microsoft.Extensions.Http.DefaultHttpClientFactory|Starting HttpMessageHandler cleanup cycle with 1 items
+2026-07-30 11:59:30.0644|DEBUG|Microsoft.Extensions.Http.DefaultHttpClientFactory|Ending HttpMessageHandler cleanup cycle after 0.0034ms - processed: 0 items - remaining: 1 items
+2026-07-30 11:59:40.0668|DEBUG|Microsoft.Extensions.Http.DefaultHttpClientFactory|Starting HttpMessageHandler cleanup cycle with 1 items
+2026-07-30 11:59:40.0727|DEBUG|Microsoft.Extensions.Http.DefaultHttpClientFactory|Ending HttpMessageHandler cleanup cycle after 0.0033ms - processed: 0 items - remaining: 1 items
+2026-07-30 11:59:50.1511|DEBUG|Microsoft.Extensions.Http.DefaultHttpClientFactory|Starting HttpMessageHandler cleanup cycle with 1 items
+2026-07-30 11:59:50.1511|DEBUG|Microsoft.Extensions.Http.DefaultHttpClientFactory|Ending HttpMessageHandler cleanup cycle after 0.003ms - processed: 0 items - remaining: 1 items
+2026-07-30 12:00:00.1513|DEBUG|Microsoft.Extensions.Http.DefaultHttpClientFactory|Starting HttpMessageHandler cleanup cycle with 1 items
+2026-07-30 12:00:00.1513|DEBUG|Microsoft.Extensions.Http.DefaultHttpClientFactory|Ending HttpMessageHandler cleanup cycle after 0.0026ms - processed: 0 items - remaining: 1 items
+2026-07-30 12:00:10.1537|DEBUG|Microsoft.Extensions.Http.DefaultHttpClientFactory|Starting HttpMessageHandler cleanup cycle with 1 items
+2026-07-30 12:00:10.1538|DEBUG|Microsoft.Extensions.Http.DefaultHttpClientFactory|Ending HttpMessageHandler cleanup cycle after 0.0026ms - processed: 0 items - remaining: 1 items
+2026-07-30 12:00:20.1547|DEBUG|Microsoft.Extensions.Http.DefaultHttpClientFactory|Starting HttpMessageHandler cleanup cycle with 1 items
+2026-07-30 12:00:20.1721|DEBUG|Microsoft.Extensions.Http.DefaultHttpClientFactory|Ending HttpMessageHandler cleanup cycle after 0.0053ms - processed: 0 items - remaining: 1 items
+2026-07-30 12:00:30.1732|DEBUG|Microsoft.Extensions.Http.DefaultHttpClientFactory|Starting HttpMessageHandler cleanup cycle with 1 items
+2026-07-30 12:00:30.1741|DEBUG|Microsoft.Extensions.Http.DefaultHttpClientFactory|Ending HttpMessageHandler cleanup cycle after 0.0028ms - processed: 0 items - remaining: 1 items
+2026-07-30 12:00:40.1758|DEBUG|Microsoft.Extensions.Http.DefaultHttpClientFactory|Starting HttpMessageHandler cleanup cycle with 1 items
+2026-07-30 12:00:40.4975|DEBUG|Microsoft.Extensions.Http.DefaultHttpClientFactory|Ending HttpMessageHandler cleanup cycle after 0.0055ms - processed: 0 items - remaining: 1 items
+2026-07-30 12:00:50.5034|DEBUG|Microsoft.Extensions.Http.DefaultHttpClientFactory|Starting HttpMessageHandler cleanup cycle with 1 items
+2026-07-30 12:00:50.5121|DEBUG|Microsoft.Extensions.Http.DefaultHttpClientFactory|Ending HttpMessageHandler cleanup cycle after 0.0054ms - processed: 0 items - remaining: 1 items
+2026-07-30 12:01:00.5131|DEBUG|Microsoft.Extensions.Http.DefaultHttpClientFactory|Starting HttpMessageHandler cleanup cycle with 1 items
+2026-07-30 12:01:00.5715|DEBUG|Microsoft.Extensions.Http.DefaultHttpClientFactory|Ending HttpMessageHandler cleanup cycle after 0.0055ms - processed: 0 items - remaining: 1 items
+2026-07-30 12:01:10.5716|DEBUG|Microsoft.Extensions.Http.DefaultHttpClientFactory|Starting HttpMessageHandler cleanup cycle with 1 items
+2026-07-30 12:01:10.5728|DEBUG|Microsoft.Extensions.Http.DefaultHttpClientFactory|Ending HttpMessageHandler cleanup cycle after 0.0034ms - processed: 0 items - remaining: 1 items
+2026-07-30 12:01:20.5809|DEBUG|Microsoft.Extensions.Http.DefaultHttpClientFactory|Starting HttpMessageHandler cleanup cycle with 1 items
+2026-07-30 12:01:21.4833|DEBUG|Microsoft.Extensions.Http.DefaultHttpClientFactory|Ending HttpMessageHandler cleanup cycle after 0.0055ms - processed: 0 items - remaining: 1 items
+2026-07-30 12:01:31.4836|DEBUG|Microsoft.Extensions.Http.DefaultHttpClientFactory|Starting HttpMessageHandler cleanup cycle with 1 items
+2026-07-30 12:01:31.4873|DEBUG|Microsoft.Extensions.Http.DefaultHttpClientFactory|Ending HttpMessageHandler cleanup cycle after 0.004ms - processed: 0 items - remaining: 1 items
+2026-07-30 12:01:41.4884|DEBUG|Microsoft.Extensions.Http.DefaultHttpClientFactory|Starting HttpMessageHandler cleanup cycle with 1 items
+2026-07-30 12:01:41.5289|DEBUG|Microsoft.Extensions.Http.DefaultHttpClientFactory|Ending HttpMessageHandler cleanup cycle after 0.0605ms - processed: 0 items - remaining: 1 items
+2026-07-30 12:01:51.5750|DEBUG|Microsoft.Extensions.Http.DefaultHttpClientFactory|Starting HttpMessageHandler cleanup cycle with 1 items
+2026-07-30 12:01:51.5750|DEBUG|Microsoft.Extensions.Http.DefaultHttpClientFactory|Ending HttpMessageHandler cleanup cycle after 0.0036ms - processed: 0 items - remaining: 1 items
+2026-07-30 12:02:01.5753|DEBUG|Microsoft.Extensions.Http.DefaultHttpClientFactory|Starting HttpMessageHandler cleanup cycle with 1 items
+2026-07-30 12:02:01.5759|DEBUG|Microsoft.Extensions.Http.DefaultHttpClientFactory|Ending HttpMessageHandler cleanup cycle after 0.254ms - processed: 0 items - remaining: 1 items
+2026-07-30 12:02:11.5765|DEBUG|Microsoft.Extensions.Http.DefaultHttpClientFactory|Starting HttpMessageHandler cleanup cycle with 1 items
+2026-07-30 12:02:11.5765|DEBUG|Microsoft.Extensions.Http.DefaultHttpClientFactory|Ending HttpMessageHandler cleanup cycle after 0.0032ms - processed: 0 items - remaining: 1 items
+2026-07-30 12:02:21.5762|DEBUG|Microsoft.Extensions.Http.DefaultHttpClientFactory|Starting HttpMessageHandler cleanup cycle with 1 items
+2026-07-30 12:02:21.5762|DEBUG|Microsoft.Extensions.Http.DefaultHttpClientFactory|Ending HttpMessageHandler cleanup cycle after 0.0037ms - processed: 0 items - remaining: 1 items
+2026-07-30 12:02:25.3514|ERROR|Microsoft.Oryx.BuildScriptGeneratorCli.BuildCommand|Error running build script (1/1):
+
+Source directory     : /workspaces/nano-vllm-ascend
+Destination directory: /workspaces/nano-vllm-ascend
+
+Running build script snippets...
+Python Version: /opt/python/3.12.1/bin/python3.12
+Creating directory for command manifest file if it does not exist
+Removing existing manifest file
+Running pip install poetry...
+Collecting poetry
+  Downloading poetry-2.4.1-py3-none-any.whl.metadata (7.5 kB)
+Collecting build<2.0.0,>=1.2.1 (from poetry)
+  Downloading build-1.5.0-py3-none-any.whl.metadata (5.7 kB)
+Collecting cachecontrol<0.15.0,>=0.14.0 (from cachecontrol[filecache]<0.15.0,>=0.14.0->poetry)
+  Downloading cachecontrol-0.14.4-py3-none-any.whl.metadata (3.1 kB)
+Collecting cleo<3.0.0,>=2.1.0 (from poetry)
+  Downloading cleo-2.1.0-py3-none-any.whl.metadata (12 kB)
+Collecting dulwich<2,>=0.25.0 (from poetry)
+  Downloading dulwich-1.2.12-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (6.0 kB)
+Requirement already satisfied: fastjsonschema<3.0.0,>=2.18.0 in /home/codespace/.local/lib/python3.12/site-packages (from poetry) (2.21.2)
+Collecting findpython<0.9.0,>=0.6.2 (from poetry)
+  Downloading findpython-0.8.0-py3-none-any.whl.metadata (5.4 kB)
+Collecting installer<2.0.0,>=0.7.0 (from poetry)
+  Downloading installer-1.0.1-py3-none-any.whl.metadata (1.2 kB)
+Collecting keyring<26.0.0,>=25.1.0 (from poetry)
+  Downloading keyring-25.7.0-py3-none-any.whl.metadata (21 kB)
+Requirement already satisfied: packaging>=24.2 in /home/codespace/.local/lib/python3.12/site-packages (from poetry) (26.0)
+Collecting pbs-installer>=2025.6.10 (from pbs-installer[download,install]>=2025.6.10->poetry)
+  Downloading pbs_installer-2026.7.28-py3-none-any.whl.metadata (1.2 kB)
+Collecting pkginfo<2.0,>=1.12 (from poetry)
+  Downloading pkginfo-1.12.1.2-py3-none-any.whl.metadata (13 kB)
+Requirement already satisfied: platformdirs<5,>=3.0.0 in /home/codespace/.local/lib/python3.12/site-packages (from poetry) (4.9.4)
+Collecting poetry-core==2.4.0 (from poetry)
+  Downloading poetry_core-2.4.0-py3-none-any.whl.metadata (3.8 kB)
+Collecting pyproject-hooks<2.0.0,>=1.0.0 (from poetry)
+  Downloading pyproject_hooks-1.2.0-py3-none-any.whl.metadata (1.3 kB)
+Requirement already satisfied: requests<3.0,>=2.26 in /home/codespace/.local/lib/python3.12/site-packages (from poetry) (2.32.5)
+Collecting requests-toolbelt<2.0.0,>=1.0.0 (from poetry)
+  Downloading requests_toolbelt-1.0.0-py2.py3-none-any.whl.metadata (14 kB)
+Collecting shellingham<2.0,>=1.5 (from poetry)
+  Downloading shellingham-1.5.4-py2.py3-none-any.whl.metadata (3.5 kB)
+Collecting tomlkit<1.0.0,>=0.11.4 (from poetry)
+  Downloading tomlkit-0.15.1-py3-none-any.whl.metadata (3.3 kB)
+Collecting trove-classifiers>=2022.5.19 (from poetry)
+  Downloading trove_classifiers-2026.6.1.19-py3-none-any.whl.metadata (2.3 kB)
+Collecting virtualenv>=20.26.6 (from poetry)
+  Downloading virtualenv-21.7.0-py3-none-any.whl.metadata (3.5 kB)
+Collecting msgpack<2.0.0,>=0.5.2 (from cachecontrol<0.15.0,>=0.14.0->cachecontrol[filecache]<0.15.0,>=0.14.0->poetry)
+  Downloading msgpack-1.2.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.3 kB)
+Collecting filelock>=3.8.0 (from cachecontrol[filecache]<0.15.0,>=0.14.0->poetry)
+  Downloading filelock-3.32.2-py3-none-any.whl.metadata (2.0 kB)
+Collecting crashtest<0.5.0,>=0.4.1 (from cleo<3.0.0,>=2.1.0->poetry)
+  Downloading crashtest-0.4.1-py3-none-any.whl.metadata (1.1 kB)
+Collecting rapidfuzz<4.0.0,>=3.0.0 (from cleo<3.0.0,>=2.1.0->poetry)
+  Downloading rapidfuzz-3.14.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (12 kB)
+Requirement already satisfied: urllib3>=2.2.2 in /home/codespace/.local/lib/python3.12/site-packages (from dulwich<2,>=0.25.0->poetry) (2.6.3)
+Collecting SecretStorage>=3.2 (from keyring<26.0.0,>=25.1.0->poetry)
+  Downloading secretstorage-3.5.0-py3-none-any.whl.metadata (4.0 kB)
+Collecting jeepney>=0.4.2 (from keyring<26.0.0,>=25.1.0->poetry)
+  Downloading jeepney-0.9.0-py3-none-any.whl.metadata (1.2 kB)
+Collecting jaraco.classes (from keyring<26.0.0,>=25.1.0->poetry)
+  Downloading jaraco.classes-3.4.0-py3-none-any.whl.metadata (2.6 kB)
+Collecting jaraco.functools (from keyring<26.0.0,>=25.1.0->poetry)
+  Downloading jaraco_functools-4.6.0-py3-none-any.whl.metadata (2.9 kB)
+Collecting jaraco.context (from keyring<26.0.0,>=25.1.0->poetry)
+  Downloading jaraco_context-6.1.2-py3-none-any.whl.metadata (4.2 kB)
+Requirement already satisfied: charset_normalizer<4,>=2 in /home/codespace/.local/lib/python3.12/site-packages (from requests<3.0,>=2.26->poetry) (3.4.5)
+Requirement already satisfied: idna<4,>=2.5 in /home/codespace/.local/lib/python3.12/site-packages (from requests<3.0,>=2.26->poetry) (3.11)
+Requirement already satisfied: certifi>=2017.4.17 in /home/codespace/.local/lib/python3.12/site-packages (from requests<3.0,>=2.26->poetry) (2026.2.25)
+Requirement already satisfied: httpx<1,>=0.27.0 in /home/codespace/.local/lib/python3.12/site-packages (from pbs-installer[download,install]>=2025.6.10->poetry) (0.28.1)
+Collecting backports.zstd>=1.0.0 (from pbs-installer[download,install]>=2025.6.10->poetry)
+  Downloading backports_zstd-1.6.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (6.8 kB)
+Requirement already satisfied: anyio in /home/codespace/.local/lib/python3.12/site-packages (from httpx<1,>=0.27.0->pbs-installer[download,install]>=2025.6.10->poetry) (4.12.1)
+Requirement already satisfied: httpcore==1.* in /home/codespace/.local/lib/python3.12/site-packages (from httpx<1,>=0.27.0->pbs-installer[download,install]>=2025.6.10->poetry) (1.0.9)
+Requirement already satisfied: h11>=0.16 in /home/codespace/.local/lib/python3.12/site-packages (from httpcore==1.*->httpx<1,>=0.27.0->pbs-installer[download,install]>=2025.6.10->poetry) (0.16.0)
+Collecting cryptography>=2.0 (from SecretStorage>=3.2->keyring<26.0.0,>=25.1.0->poetry)
+  Downloading cryptography-49.0.0-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.3 kB)
+Requirement already satisfied: cffi>=2.0.0 in /home/codespace/.local/lib/python3.12/site-packages (from cryptography>=2.0->SecretStorage>=3.2->keyring<26.0.0,>=25.1.0->poetry) (2.0.0)
+Requirement already satisfied: pycparser in /home/codespace/.local/lib/python3.12/site-packages (from cffi>=2.0.0->cryptography>=2.0->SecretStorage>=3.2->keyring<26.0.0,>=25.1.0->poetry) (3.0)
+Collecting distlib<1,>=0.3.7 (from virtualenv>=20.26.6->poetry)
+  Downloading distlib-0.4.3-py2.py3-none-any.whl.metadata (5.3 kB)
+Collecting python-discovery>=1.4.2 (from virtualenv>=20.26.6->poetry)
+  Downloading python_discovery-1.5.0-py3-none-any.whl.metadata (5.0 kB)
+Requirement already satisfied: typing_extensions>=4.5 in /home/codespace/.local/lib/python3.12/site-packages (from anyio->httpx<1,>=0.27.0->pbs-installer[download,install]>=2025.6.10->poetry) (4.15.0)
+Collecting more-itertools (from jaraco.classes->keyring<26.0.0,>=25.1.0->poetry)
+  Downloading more_itertools-11.1.0-py3-none-any.whl.metadata (41 kB)
+Downloading poetry-2.4.1-py3-none-any.whl (292 kB)
+Downloading poetry_core-2.4.0-py3-none-any.whl (374 kB)
+Downloading build-1.5.0-py3-none-any.whl (26 kB)
+Downloading cachecontrol-0.14.4-py3-none-any.whl (22 kB)
+Downloading cleo-2.1.0-py3-none-any.whl (78 kB)
+Downloading crashtest-0.4.1-py3-none-any.whl (7.6 kB)
+Downloading dulwich-1.2.12-cp312-cp312-manylinux_2_28_x86_64.whl (1.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.5/1.5 MB 18.5 MB/s  0:00:00
+Downloading findpython-0.8.0-py3-none-any.whl (21 kB)
+Downloading installer-1.0.1-py3-none-any.whl (464 kB)
+Downloading keyring-25.7.0-py3-none-any.whl (39 kB)
+Downloading msgpack-1.2.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (419 kB)
+Downloading pkginfo-1.12.1.2-py3-none-any.whl (32 kB)
+Downloading pyproject_hooks-1.2.0-py3-none-any.whl (10 kB)
+Downloading rapidfuzz-3.14.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (3.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.1/3.1 MB 16.1 MB/s  0:00:00
+Downloading requests_toolbelt-1.0.0-py2.py3-none-any.whl (54 kB)
+Downloading shellingham-1.5.4-py2.py3-none-any.whl (9.8 kB)
+Downloading tomlkit-0.15.1-py3-none-any.whl (49 kB)
+Downloading filelock-3.32.2-py3-none-any.whl (98 kB)
+Downloading jeepney-0.9.0-py3-none-any.whl (49 kB)
+Downloading pbs_installer-2026.7.28-py3-none-any.whl (75 kB)
+Downloading backports_zstd-1.6.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (495 kB)
+Downloading secretstorage-3.5.0-py3-none-any.whl (15 kB)
+Downloading cryptography-49.0.0-cp311-abi3-manylinux_2_34_x86_64.whl (4.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.7/4.7 MB 10.9 MB/s  0:00:00
+Downloading trove_classifiers-2026.6.1.19-py3-none-any.whl (14 kB)
+Downloading virtualenv-21.7.0-py3-none-any.whl (5.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.5/5.5 MB 17.2 MB/s  0:00:00
+Downloading distlib-0.4.3-py2.py3-none-any.whl (470 kB)
+Downloading python_discovery-1.5.0-py3-none-any.whl (34 kB)
+Downloading jaraco.classes-3.4.0-py3-none-any.whl (6.8 kB)
+Downloading jaraco_context-6.1.2-py3-none-any.whl (7.9 kB)
+Downloading jaraco_functools-4.6.0-py3-none-any.whl (11 kB)
+Downloading more_itertools-11.1.0-py3-none-any.whl (72 kB)
+Installing collected packages: trove-classifiers, distlib, tomlkit, shellingham, rapidfuzz, pyproject-hooks, poetry-core, pkginfo, pbs-installer, msgpack, more-itertools, jeepney, jaraco.context, installer, findpython, filelock, dulwich, crashtest, backports.zstd, requests-toolbelt, python-discovery, jaraco.functools, jaraco.classes, cryptography, cleo, cachecontrol, build, virtualenv, SecretStorage, keyring, poetry
+
+Successfully installed SecretStorage-3.5.0 backports.zstd-1.6.0 build-1.5.0 cachecontrol-0.14.4 cleo-2.1.0 crashtest-0.4.1 cryptography-49.0.0 distlib-0.4.3 dulwich-1.2.12 filelock-3.32.2 findpython-0.8.0 installer-1.0.1 jaraco.classes-3.4.0 jaraco.context-6.1.2 jaraco.functools-4.6.0 jeepney-0.9.0 keyring-25.7.0 more-itertools-11.1.0 msgpack-1.2.1 pbs-installer-2026.7.28 pkginfo-1.12.1.2 poetry-2.4.1 poetry-core-2.4.0 pyproject-hooks-1.2.0 python-discovery-1.5.0 rapidfuzz-3.14.5 requests-toolbelt-1.0.0 shellingham-1.5.4 tomlkit-0.15.1 trove-classifiers-2026.6.1.19 virtualenv-21.7.0
+
+[notice] A new release of pip is available: 26.0.1 -> 26.2
+[notice] To update, run: python3 -m pip install --upgrade pip
+Running poetry install...
+poetry install failed with --only main flag, falling back to --no-dev
+Collecting poetry==1.8.5
+  Downloading poetry-1.8.5-py3-none-any.whl.metadata (6.9 kB)
+Requirement already satisfied: build<2.0.0,>=1.0.3 in /usr/local/python/3.12.1/lib/python3.12/site-packages (from poetry==1.8.5) (1.5.0)
+Requirement already satisfied: cachecontrol<0.15.0,>=0.14.0 in /usr/local/python/3.12.1/lib/python3.12/site-packages (from cachecontrol[filecache]<0.15.0,>=0.14.0->poetry==1.8.5) (0.14.4)
+Requirement already satisfied: cleo<3.0.0,>=2.1.0 in /usr/local/python/3.12.1/lib/python3.12/site-packages (from poetry==1.8.5) (2.1.0)
+Requirement already satisfied: crashtest<0.5.0,>=0.4.1 in /usr/local/python/3.12.1/lib/python3.12/site-packages (from poetry==1.8.5) (0.4.1)
+Collecting dulwich<0.22.0,>=0.21.2 (from poetry==1.8.5)
+  Downloading dulwich-0.21.7-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.3 kB)
+Requirement already satisfied: fastjsonschema<3.0.0,>=2.18.0 in /home/codespace/.local/lib/python3.12/site-packages (from poetry==1.8.5) (2.21.2)
+Collecting installer<0.8.0,>=0.7.0 (from poetry==1.8.5)
+  Downloading installer-0.7.0-py3-none-any.whl.metadata (936 bytes)
+Collecting keyring<25.0.0,>=24.0.0 (from poetry==1.8.5)
+  Downloading keyring-24.3.1-py3-none-any.whl.metadata (20 kB)
+Requirement already satisfied: packaging>=23.1 in /home/codespace/.local/lib/python3.12/site-packages (from poetry==1.8.5) (26.0)
+Requirement already satisfied: pexpect<5.0.0,>=4.7.0 in /home/codespace/.local/lib/python3.12/site-packages (from poetry==1.8.5) (4.9.0)
+Requirement already satisfied: pkginfo<2.0,>=1.12 in /usr/local/python/3.12.1/lib/python3.12/site-packages (from poetry==1.8.5) (1.12.1.2)
+Requirement already satisfied: platformdirs<5,>=3.0.0 in /home/codespace/.local/lib/python3.12/site-packages (from poetry==1.8.5) (4.9.4)
+Collecting poetry-core==1.9.1 (from poetry==1.8.5)
+  Downloading poetry_core-1.9.1-py3-none-any.whl.metadata (3.5 kB)
+Collecting poetry-plugin-export<2.0.0,>=1.6.0 (from poetry==1.8.5)
+  Downloading poetry_plugin_export-1.10.0-py3-none-any.whl.metadata (3.6 kB)
+Requirement already satisfied: pyproject-hooks<2.0.0,>=1.0.0 in /usr/local/python/3.12.1/lib/python3.12/site-packages (from poetry==1.8.5) (1.2.0)
+Requirement already satisfied: requests<3.0,>=2.26 in /home/codespace/.local/lib/python3.12/site-packages (from poetry==1.8.5) (2.32.5)
+Requirement already satisfied: requests-toolbelt<2.0.0,>=1.0.0 in /usr/local/python/3.12.1/lib/python3.12/site-packages (from poetry==1.8.5) (1.0.0)
+Requirement already satisfied: shellingham<2.0,>=1.5 in /usr/local/python/3.12.1/lib/python3.12/site-packages (from poetry==1.8.5) (1.5.4)
+Requirement already satisfied: tomlkit<1.0.0,>=0.11.4 in /usr/local/python/3.12.1/lib/python3.12/site-packages (from poetry==1.8.5) (0.15.1)
+Requirement already satisfied: trove-classifiers>=2022.5.19 in /usr/local/python/3.12.1/lib/python3.12/site-packages (from poetry==1.8.5) (2026.6.1.19)
+Collecting virtualenv<21.0.0,>=20.26.6 (from poetry==1.8.5)
+  Downloading virtualenv-20.39.1-py3-none-any.whl.metadata (3.5 kB)
+Requirement already satisfied: msgpack<2.0.0,>=0.5.2 in /usr/local/python/3.12.1/lib/python3.12/site-packages (from cachecontrol<0.15.0,>=0.14.0->cachecontrol[filecache]<0.15.0,>=0.14.0->poetry==1.8.5) (1.2.1)
+Requirement already satisfied: filelock>=3.8.0 in /usr/local/python/3.12.1/lib/python3.12/site-packages (from cachecontrol[filecache]<0.15.0,>=0.14.0->poetry==1.8.5) (3.32.2)
+Requirement already satisfied: rapidfuzz<4.0.0,>=3.0.0 in /usr/local/python/3.12.1/lib/python3.12/site-packages (from cleo<3.0.0,>=2.1.0->poetry==1.8.5) (3.14.5)
+Requirement already satisfied: urllib3>=1.25 in /home/codespace/.local/lib/python3.12/site-packages (from dulwich<0.22.0,>=0.21.2->poetry==1.8.5) (2.6.3)
+Requirement already satisfied: jaraco.classes in /usr/local/python/3.12.1/lib/python3.12/site-packages (from keyring<25.0.0,>=24.0.0->poetry==1.8.5) (3.4.0)
+Requirement already satisfied: SecretStorage>=3.2 in /usr/local/python/3.12.1/lib/python3.12/site-packages (from keyring<25.0.0,>=24.0.0->poetry==1.8.5) (3.5.0)
+Requirement already satisfied: jeepney>=0.4.2 in /usr/local/python/3.12.1/lib/python3.12/site-packages (from keyring<25.0.0,>=24.0.0->poetry==1.8.5) (0.9.0)
+Requirement already satisfied: ptyprocess>=0.5 in /home/codespace/.local/lib/python3.12/site-packages (from pexpect<5.0.0,>=4.7.0->poetry==1.8.5) (0.7.0)
+INFO: pip is looking at multiple versions of poetry-plugin-export to determine which version is compatible with other requirements. This could take a while.
+Collecting poetry-plugin-export<2.0.0,>=1.6.0 (from poetry==1.8.5)
+  Downloading poetry_plugin_export-1.9.0-py3-none-any.whl.metadata (3.1 kB)
+  Downloading poetry_plugin_export-1.8.0-py3-none-any.whl.metadata (2.8 kB)
+Requirement already satisfied: charset_normalizer<4,>=2 in /home/codespace/.local/lib/python3.12/site-packages (from requests<3.0,>=2.26->poetry==1.8.5) (3.4.5)
+Requirement already satisfied: idna<4,>=2.5 in /home/codespace/.local/lib/python3.12/site-packages (from requests<3.0,>=2.26->poetry==1.8.5) (3.11)
+Requirement already satisfied: certifi>=2017.4.17 in /home/codespace/.local/lib/python3.12/site-packages (from requests<3.0,>=2.26->poetry==1.8.5) (2026.2.25)
+Requirement already satisfied: distlib<1,>=0.3.7 in /usr/local/python/3.12.1/lib/python3.12/site-packages (from virtualenv<21.0.0,>=20.26.6->poetry==1.8.5) (0.4.3)
+Requirement already satisfied: cryptography>=2.0 in /usr/local/python/3.12.1/lib/python3.12/site-packages (from SecretStorage>=3.2->keyring<25.0.0,>=24.0.0->poetry==1.8.5) (49.0.0)
+Requirement already satisfied: cffi>=2.0.0 in /home/codespace/.local/lib/python3.12/site-packages (from cryptography>=2.0->SecretStorage>=3.2->keyring<25.0.0,>=24.0.0->poetry==1.8.5) (2.0.0)
+Requirement already satisfied: pycparser in /home/codespace/.local/lib/python3.12/site-packages (from cffi>=2.0.0->cryptography>=2.0->SecretStorage>=3.2->keyring<25.0.0,>=24.0.0->poetry==1.8.5) (3.0)
+Requirement already satisfied: more-itertools in /usr/local/python/3.12.1/lib/python3.12/site-packages (from jaraco.classes->keyring<25.0.0,>=24.0.0->poetry==1.8.5) (11.1.0)
+Downloading poetry-1.8.5-py3-none-any.whl (249 kB)
+Downloading poetry_core-1.9.1-py3-none-any.whl (309 kB)
+Downloading dulwich-0.21.7-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (519 kB)
+Downloading installer-0.7.0-py3-none-any.whl (453 kB)
+Downloading keyring-24.3.1-py3-none-any.whl (38 kB)
+Downloading poetry_plugin_export-1.8.0-py3-none-any.whl (10 kB)
+Downloading virtualenv-20.39.1-py3-none-any.whl (5.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.8/5.8 MB 47.4 MB/s  0:00:00
+Installing collected packages: virtualenv, poetry-core, installer, dulwich, keyring, poetry-plugin-export, poetry
+  Attempting uninstall: virtualenv
+    Found existing installation: virtualenv 21.7.0
+    Uninstalling virtualenv-21.7.0:
+      Successfully uninstalled virtualenv-21.7.0
+  Attempting uninstall: poetry-core
+    Found existing installation: poetry-core 2.4.0
+    Uninstalling poetry-core-2.4.0:
+      Successfully uninstalled poetry-core-2.4.0
+  Attempting uninstall: installer
+    Found existing installation: installer 1.0.1
+    Uninstalling installer-1.0.1:
+      Successfully uninstalled installer-1.0.1
+  Attempting uninstall: dulwich
+    Found existing installation: dulwich 1.2.12
+    Uninstalling dulwich-1.2.12:
+      Successfully uninstalled dulwich-1.2.12
+  Attempting uninstall: keyring
+    Found existing installation: keyring 25.7.0
+    Uninstalling keyring-25.7.0:
+      Successfully uninstalled keyring-25.7.0
+  Attempting uninstall: poetry
+    Found existing installation: poetry 2.4.1
+    Uninstalling poetry-2.4.1:
+      Successfully uninstalled poetry-2.4.1
+
+Successfully installed dulwich-0.21.7 installer-0.7.0 keyring-24.3.1 poetry-1.8.5 poetry-core-1.9.1 poetry-plugin-export-1.8.0 virtualenv-20.39.1
+
+[notice] A new release of pip is available: 26.0.1 -> 26.2
+[notice] To update, run: python3 -m pip install --upgrade pip
+
+[tool.poetry] section not found in /workspaces/nano-vllm-ascend/pyproject.toml
+"2026-07-30 12:02:25"|WARNING|
+[tool.poetry] section not found in /workspaces/nano-vllm-ascend/pyproject.toml | Exit code: 1 | Please review message | More information: https://aka.ms/troubleshoot-python
+

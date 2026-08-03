@@ -45,6 +45,7 @@ class BlockManager:
         self.non_cache_token_ids: set[int] = set(non_cache_token_ids or [])
         # UMM KV offload：由外部注入（llm_engine），None 表示关闭
         self.offloader = None
+        self._pending_spill: list = []   # defer_spill 收集槽（flush_spill 冲刷）
 
     @classmethod
     def compute_hash(cls, token_ids: list[int], prefix: int = -1):
@@ -54,19 +55,32 @@ class BlockManager:
         h.update(np.array(token_ids).tobytes())
         return h.intdigest()
 
-    def _allocate_block(self, block_id: int) -> Block:
+    def _allocate_block(self, block_id: int, defer_spill: bool = False) -> Block:
         block = self.blocks[block_id]
         assert block.ref_count == 0
         # ★ UMM offload 钩子A（spill）：块内容即将被覆写，若有有效 hash
         # （整块且登记过），先下沉到 offload tier。
         # 时序：本函数在 schedule 阶段执行，KV 覆写在随后的 run 阶段，先 spill
         # 后覆写顺序天然正确；且全部发生在两次 graph replay 之间（图外）。
+        # defer_spill=True 时只收集到 _pending_spill，由调用方在批量末尾
+        # flush_spill() 一次 spill_batch——逐块 spill 每块一次 synchronize
+        # 护栏 + 单块调用（~22ms/块，E4 实测 qB 26 块 ≈ 590ms 隐性开销），
+        # 合一后摊薄到 ~5ms/块。hash/token_ids 必须在 reset 前捕获。
         if block.hash != -1 and self.offloader is not None:
-            self.offloader.spill(block_id, block.hash, block.token_ids)
+            if defer_spill:
+                self._pending_spill.append((block_id, block.hash, block.token_ids))
+            else:
+                self.offloader.spill(block_id, block.hash, block.token_ids)
         block.reset()
         self.free_block_ids.remove(block_id)
         self.used_block_ids.add(block_id)
         return self.blocks[block_id]
+
+    def flush_spill(self):
+        """批量 spill 冲刷：allocate 末尾调用一次（其余单块路径无需）。"""
+        if getattr(self, "_pending_spill", None):
+            pending, self._pending_spill = self._pending_spill, []
+            self.offloader.spill_batch(pending)
 
     def _deallocate_block(self, block_id: int):
         assert self.blocks[block_id].ref_count == 0
@@ -80,6 +94,11 @@ class BlockManager:
         assert not seq.block_table
         h = -1
         cache_miss = False
+        # restore 合一：循环内只收集 (h, dst)，循环末一次 restore_batch。
+        # 原逐块 restore 每块一次 synchronize 护栏 + 单块 batch 调用
+        # （~39ms/块，E4 实测），合一后摊薄到 ~5ms/块（readb 口径）。
+        # 时序等价：读回数据到 run 阶段才被消费，全部发生在调度阶段（图外）。
+        restore_pairs: list = []
         for i in range(seq.num_blocks):
             token_ids = seq.block(i)
             # adapter vl
@@ -93,8 +112,8 @@ class BlockManager:
             if not hbm_hit and h != -1 and self.offloader is not None \
                     and self.offloader.contains(h, token_ids):
                 ssd_bid = self.free_block_ids[0]
-                self._allocate_block(ssd_bid)
-                self.offloader.restore(h, ssd_bid)
+                self._allocate_block(ssd_bid, defer_spill=True)
+                restore_pairs.append((h, ssd_bid))   # 延迟到循环末合一读回
                 # _allocate_block 已将 ref_count 置 1 并移入 used；下方命中分支
                 # 会再 ref_count += 1，先对冲归零使最终 ref_count == 1
                 self.blocks[ssd_bid].ref_count = 0
@@ -105,18 +124,21 @@ class BlockManager:
                 cache_miss = True
             if cache_miss:
                 block_id = self.free_block_ids[0]
-                block = self._allocate_block(block_id)
+                block = self._allocate_block(block_id, defer_spill=True)
             else:
                 seq.num_cached_tokens += self.block_size
                 if block_id in self.used_block_ids:
                     block = self.blocks[block_id]
                     block.ref_count += 1
                 else:
-                    block = self._allocate_block(block_id)
+                    block = self._allocate_block(block_id, defer_spill=True)
             if h != -1:
                 block.update(h, token_ids)
                 self.hash_to_block_id[h] = block_id
             seq.block_table.append(block_id)
+        self.flush_spill()   # 先合一 spill（写），再合一 restore（读）
+        if restore_pairs:
+            self.offloader.restore_batch(restore_pairs)   # 一次护栏 + 一次 batch 读
 
     def deallocate(self, seq: Sequence):
         for block_id in reversed(seq.block_table):

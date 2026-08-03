@@ -6,6 +6,7 @@
     python3 bench_offload.py e3     # 常驻开销（offload 开、容量充足、零 spill）
     python3 bench_offload.py e4     # 收益实验（HBM命中 / SSD restore / 重算 三向 TTFT）
     python3 bench_offload.py e5     # 稀疏每步开销（gather / gather-remap 占 decode 步时比例）
+    python3 bench_offload.py e7sparse # 稀疏度扫描（topk 34/17/8/4/0 的 TPOT/吞吐曲线）
 
 env（与 test_sparse.py 同口径）：
     BACKEND 文件内常量；ENFORCE_EAGER=0 NUM_KV_BLOCKS=300 HCCL_PORT=28123 → 图模式（E6）
@@ -173,8 +174,11 @@ def test_e4(n_fill=120):
         results["recompute_cost_per_block_ms"] = round(recompute_per_blk, 2)
         print(f"[E4] restore 相对重算加速比 = {speedup:.2f}x "
               f"(HBM命中 {results['hbm_hit_ttft_ms']:.2f} ms 为理想下界)")
-        print(f"[E4] 盈亏平衡: 重算 {recompute_per_blk:.2f} ms/块 vs restore ~73 ms/块（nds）"
-              f" → {'restore 更优' if recompute_per_blk > 73 else '重算更优（小模型 eager 固定成本主导，offload 收益在大模型/长上下文/容量强制淘汰场景）'}")
+        # E8/E9 后 nds restore 口径：合一读 64 块 4.71 ms/块（5.8GB/s），
+        # 加写回与杂项按 ~10 ms/块估（旧口径 73+78 ms/块已过时）
+        restore_blk = 10.0
+        print(f"[E4] 盈亏平衡: 重算 {recompute_per_blk:.2f} ms/块 vs restore ~{restore_blk:.0f} ms/块（nds, E8/E9 后）"
+              f" → {'restore 更优' if recompute_per_blk > restore_blk else '重算更优（小模型 eager 固定成本主导）'}")
     _dump("e4", results)
 
 
@@ -232,6 +236,66 @@ def test_e5(mode="gather"):
                              "ratio_pct": round(ratio, 1), "stats": st})
 
 
+# ============================================================
+# E7S：稀疏度扫描——固定长序列，取回比例 100%→0% 的 TPOT/吞吐曲线
+# 口径：step_ms 含 gather_remap + step + unmap（取回开销计入 TPOT）。
+# 注意：topk < 全块数时 dummy 块参与 attention，输出文本不可信——
+#       本实验只测性能，不测精度（精度待真 selector 接入）。
+# ============================================================
+def test_e7sparse(topks=(34, 17, 8, 4, 0), steps=32):
+    from nanovllm.engine.sequence import SequenceStatus
+    from nanovllm.engine.sparse_retriever import SparseRetriever
+
+    prompt = UNIT * 300 + " 请用一句话总结上文。"    # ~12000 tok（数十整块，按实际 hn 计）
+    llm = _make_llm(offload=True, port_delta=3, capacity=64,
+                    num_blocks=max(NUM_KV_BLOCKS, 128), window_blocks=64)
+    bm = llm.scheduler.block_manager
+    rt = SparseRetriever(llm.offloader, topk_blocks=0, selector="all",
+                         window_ids=list(bm.window_block_ids),
+                         dummy_id=bm.num_blocks)
+    rows = []
+    for tk in topks:
+        llm.add_request(prompt, _greedy(max_tokens=steps + 4))
+        seq = llm.scheduler.waiting[-1]
+        offloaded, step_ms = False, []
+        g0 = dict(rt.stats)
+        hn = 0
+        while len(step_ms) < steps:
+            if seq.status == SequenceStatus.RUNNING and not offloaded:
+                rt.offload_seq(seq, bm)
+                offloaded = True
+                hn = sum(1 for h, _ in rt.seq_hashes[id(seq)] if h != -1)  # 已下沉整块数
+            # recency 式确定性选择：最近 tk 个整块（oracle 占位，仅造取回负载）
+            do_remap = (offloaded and tk > 0
+                        and seq.status == SequenceStatus.RUNNING)
+            idxs = list(range(max(0, hn - tk), hn)) if do_remap else None
+            t0 = time.perf_counter()
+            if do_remap:
+                rt.gather_remap(seq, block_idx_list=idxs)
+            outputs, _ = llm.step()
+            dt = (time.perf_counter() - t0) * 1e3
+            if do_remap:
+                rt.unmap(seq)
+            if seq.status == SequenceStatus.FINISHED:
+                break
+            step_ms.append(dt)
+        g1 = dict(rt.stats)
+        nst = max(1, len(step_ms))
+        nblk = (g1["gather_blocks"] - g0["gather_blocks"]) / nst
+        gms = (g1["gather_ms"] - g0["gather_ms"]) / nst
+        tpot = sum(step_ms[2:]) / max(1, len(step_ms) - 2)
+        thr = 1000.0 / tpot if tpot else 0.0
+        pct = tk / hn * 100 if hn else 0.0
+        rows.append({"topk": tk, "full_blocks": hn, "fetch_pct": round(pct, 1),
+                     "tpot_ms": round(tpot, 2), "throughput_tok_s": round(thr, 1),
+                     "gather_blocks_per_step": round(nblk, 2),
+                     "gather_ms_per_step": round(gms, 2)})
+        print(f"[E7S] topk={tk:>2}/{hn} ({pct:5.1f}%) | TPOT {tpot:7.2f} ms | "
+              f"吞吐 {thr:6.1f} tok/s | gather {nblk:5.2f} 块/步 {gms:7.2f} ms/步")
+    llm.exit()
+    _dump("e7sparse", rows)
+
+
 def _dump(name, obj):
     fn = f"bench_result_{name}.json"
     with open(fn, "w") as f:
@@ -251,6 +315,8 @@ if __name__ == "__main__":
         test_e5("gather")
     elif which == "e5remap":
         test_e5("remap")
+    elif which == "e7sparse":
+        test_e7sparse()
     elif which == "all":
         print("[warn] all 模式下 e5 只跑 gather（remap 需单独进程: python3 bench_offload.py e5remap）")
         test_e5("gather")
